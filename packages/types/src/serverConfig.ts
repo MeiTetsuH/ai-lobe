@@ -18,12 +18,12 @@ import type {
  * existing `as Record<string, unknown>` conversions keep compiling.
  */
 export type IFeatureFlagsState = {
-  enableAgentOnboarding: boolean | undefined;
   /**
    * Agent Share capability: may this user publish an Agent as a shared link AND
    * open/chat on an already-live shared agent. One allowlist gates both sides.
    */
   enableAgentShare: boolean | undefined;
+  enableArtboard: boolean | undefined;
   enableAuthCaptcha: boolean | undefined;
   /**
    * Multi-agent Channels (`channel`). Off by default: the sidebar section and Channel pages are
@@ -92,12 +92,6 @@ export type IFeatureFlagsState = {
   enableOnboardingV2: boolean | undefined;
   enableRAGEval: boolean | undefined;
   enableSTT: boolean | undefined;
-  /**
-   * Keep the immutable `operationToolSet` out of the per-step agent state blob
-   * and in its own Redis key (`agent_runtime_strip_operation_toolset`). Server
-   * only; `AGENT_RUNTIME_STRIP_OPERATION_TOOLSET` (`0` / `1`) overrides it.
-   */
-  enableStripOperationToolset: boolean | undefined;
   /**
    * Leave copies of the operation tool set (and the deprecated top-level
    * `expertise` mirror) out of the persisted agent state blob and restore them

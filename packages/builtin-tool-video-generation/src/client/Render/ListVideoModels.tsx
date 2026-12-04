@@ -182,7 +182,7 @@ const ProviderSection = memo<{ provider: VideoGenerationProviderModels }>(({ pro
           <Button
             icon={expanded ? ChevronUp : ChevronDown}
             size={'small'}
-            type={'text'}
+            variant={'ghost'}
             onClick={() => setExpanded((value) => !value)}
           >
             {expanded

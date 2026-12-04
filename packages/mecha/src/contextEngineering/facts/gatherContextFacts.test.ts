@@ -103,7 +103,16 @@ describe('gatherContextFacts', () => {
       expect(facts.step.planTodo?.todos?.items.map((t) => t.text)).toEqual(['from history']);
     });
 
-    it('does not read the plan document without lobe-agent', async () => {
+    it('keeps an existing topic plan available before Lobe Agent is activated', async () => {
+      const facts = await gatherContextFacts(
+        request({ discoverableTools: [{ identifier: 'lobe-agent' }] }),
+        providers,
+      );
+
+      expect(facts.step.planTodo?.plan?.goal).toBe('Ship it');
+    });
+
+    it('does not read the plan document when Lobe Agent is unavailable', async () => {
       const getPlanDocument = vi.fn(providers.getPlanDocument);
       const facts = await gatherContextFacts(request(), { getPlanDocument });
 
@@ -138,10 +147,23 @@ describe('gatherContextFacts', () => {
       expect(off.variables.COMPOSIO_SERVICES_LIST).toBe('');
 
       const on = await gatherContextFacts(
-        request({ disabledPluginIds: ['slack'], enabledToolIds: ['lobe-creds'] }),
+        request({ disabledPluginIds: ['slack'], enabledToolIds: ['lobe-creds', 'gmail'] }),
         { listConnectedConnectorIds },
       );
       const list = on.variables.COMPOSIO_SERVICES_LIST as string;
+      expect(list).toContain('gmail');
+      expect(list).not.toContain('slack');
+    });
+
+    it('lists connected Composio services available for this run to activate', async () => {
+      const listConnectedConnectorIds = vi.fn(async () => ['gmail', 'slack']);
+
+      const facts = await gatherContextFacts(
+        request({ enabledToolIds: ['lobe-creds'], discoverableTools: [{ identifier: 'gmail' }] }),
+        { listConnectedConnectorIds },
+      );
+      const list = facts.variables.COMPOSIO_SERVICES_LIST as string;
+
       expect(list).toContain('gmail');
       expect(list).not.toContain('slack');
     });
@@ -205,23 +227,19 @@ describe('gatherContextFacts', () => {
   describe('share visitor gates', () => {
     const visitor = { agentId: 'agt_1', visitorUserId: 'visitor_1' };
 
-    it('hides documents, onboarding and workspace context from a visitor', async () => {
+    it('hides documents and workspace context from a visitor', async () => {
       const facts = await gatherContextFacts(
         request({
-          agent: { slug: 'web-onboarding' },
-          enabledToolIds: ['lobe-web-onboarding'],
           shareVisitor: visitor,
           workspaceId: 'ws_1',
         }),
         {
-          getOnboardingContext: async () => ({ phaseGuidance: 'go' }) as never,
           getWorkspaceContext: async () => ({ appUrl: 'https://x', slug: 'team' }),
           listAgentDocuments: async () => [{ id: 'd1' }] as never,
         },
       );
 
       expect(facts.agentDocuments).toBeUndefined();
-      expect(facts.step.onboardingContext).toBeUndefined();
       expect(facts.step.workspaceContext).toBeUndefined();
     });
 
@@ -301,23 +319,16 @@ describe('gatherContextFacts', () => {
     });
   });
 
-  it('skips topic references and onboarding already present in the messages', async () => {
+  it('skips topic references already present in the messages', async () => {
     const findTopic = vi.fn();
-    const getOnboardingContext = vi.fn();
     await gatherContextFacts(
       request({
-        enabledToolIds: ['lobe-web-onboarding'],
-        messages: [
-          message(
-            '<topic_reference_context>…</topic_reference_context> <onboarding_context>…</onboarding_context>',
-          ),
-        ],
+        messages: [message('<topic_reference_context>…</topic_reference_context>')],
       }),
-      { findTopic, getOnboardingContext },
+      { findTopic },
     );
     // The current topic is still looked up for its title; no referenced topic is.
     expect(findTopic.mock.calls.map(([id]) => id)).toEqual(['tpc_1']);
-    expect(getOnboardingContext).not.toHaveBeenCalled();
   });
 
   it('reads the documents of the agent being edited while the builder is active', async () => {
@@ -562,6 +573,16 @@ describe('which tool counts as reaching the sandbox', () => {
     await gatherContextFacts(request({ enabledToolIds: ['lobe-agent'] }), {
       resolveSandboxPersistence,
     });
+
+    expect(resolveSandboxPersistence).not.toHaveBeenCalled();
+  });
+
+  it('skips sandbox persistence lookup when lobe-skills is routed to a local device without cloud-sandbox', async () => {
+    const resolveSandboxPersistence = vi.fn(async () => persistence);
+    await gatherContextFacts(
+      request({ activeDeviceId: 'dev_1', enabledToolIds: ['lobe-skills'] }),
+      { resolveSandboxPersistence },
+    );
 
     expect(resolveSandboxPersistence).not.toHaveBeenCalled();
   });

@@ -16,11 +16,11 @@ const ChannelCard = memo<ChannelCardProps>(({ name, onCheckUpdate, onReconnect }
     <Flexbox horizontal align={'center'} justify={'space-between'}>
       <Text>{name}</Text>
       <Flexbox horizontal gap={8}>
-        <Button size={'small'} type={'primary'} onClick={onCheckUpdate}>
+        <Button size={'small'} variant={'primary'} onClick={onCheckUpdate}>
           {t('device.checkUpdate')}
         </Button>
         {/* alint-expect */}
-        <Button type={'primary'} onClick={onReconnect}>
+        <Button variant={'primary'} onClick={onReconnect}>
           {t('device.reconnect')}
         </Button>
       </Flexbox>

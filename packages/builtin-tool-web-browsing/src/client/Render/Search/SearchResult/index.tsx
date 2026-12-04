@@ -50,7 +50,7 @@ const SearchResult = memo<SearchResultProps>(
               <Button
                 icon={<Icon icon={Edit2Icon} />}
                 size={'small'}
-                type={'fill'}
+                variant={'secondary'}
                 onClick={() => {
                   setEditing(true);
                 }}

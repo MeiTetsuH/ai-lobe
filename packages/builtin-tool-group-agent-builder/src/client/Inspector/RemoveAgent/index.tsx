@@ -1,11 +1,12 @@
 'use client';
 
 import type { BuiltinInspectorProps } from '@lobechat/types';
-import { Avatar, createStaticStyles, cssVar, cx, Flexbox } from '@lobehub/ui';
+import { createStaticStyles, cssVar, cx, Flexbox } from '@lobehub/ui';
 import { Check } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import Avatar from '@/components/Avatar';
 import { shinyTextStyles } from '@/styles';
 
 import type { RemoveAgentParams, RemoveAgentState } from '../../../types';
