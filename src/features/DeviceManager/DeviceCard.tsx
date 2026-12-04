@@ -7,6 +7,7 @@ import {
   confirmModal,
   createStaticStyles,
   cssVar,
+  cx,
   DropdownMenu,
   Flexbox,
   Icon,
@@ -16,6 +17,7 @@ import {
 } from '@lobehub/ui';
 import { useInViewport } from 'ahooks';
 import {
+  CloudIcon,
   EyeOffIcon,
   GlobeIcon,
   MoreVerticalIcon,
@@ -26,10 +28,12 @@ import {
 import { memo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import PrivateLockIcon from '@/components/PrivateLockIcon';
 import UserAvatar from '@/components/UserAvatar';
 import VisibilityConfirmContent from '@/features/VisibilityConfirmContent';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
+import { densityVars } from '@/styles/densityVars';
 
 import { DeviceRunningSummaryValue } from './DeviceActivity/RunningUsers';
 import { canOfferDeviceShare, removeConfirmDescKey } from './deviceCardActions';
@@ -88,8 +92,9 @@ const styles = createStaticStyles(({ css }) => ({
     white-space: nowrap;
   `,
   footer: css`
+    min-height: 46px;
     margin-block-start: auto;
-    padding-block: 12px;
+    padding-block: ${densityVars.contentGap};
     padding-inline: 20px;
     border-block-start: 1px solid ${cssVar.colorBorderSecondary};
 
@@ -109,10 +114,14 @@ const styles = createStaticStyles(({ css }) => ({
 
     background: ${cssVar.colorFillTertiary};
   `,
+  iconTileCloud: css`
+    color: ${cssVar.colorInfoText};
+    background: ${cssVar.colorInfoBg};
+  `,
   infoGrid: css`
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 16px;
+    gap: ${densityVars.sectionGap};
   `,
   // Presence dot leading the footer's status text, so "online" reads as one
   // unit in the corner rather than a badge on the icon plus a label below.
@@ -240,7 +249,7 @@ const DeviceCard = memo<DeviceCardProps>(({ device, isCurrent, onOpen }) => {
     device.enroller?.fullName ||
     device.enroller?.username ||
     t('workspaceSetting.devices.unknownEnroller');
-  const platformLabel = getPlatformLabel(device.platform, device.architecture);
+  const platformLabel = getPlatformLabel(device.platform, device.architecture, device.metadata);
   const usage = latestUsageView({ data, error });
 
   return (
@@ -261,12 +270,19 @@ const DeviceCard = memo<DeviceCardProps>(({ device, isCurrent, onOpen }) => {
     >
       <Flexbox className={styles.body} gap={20}>
         <Flexbox horizontal align={'flex-start'} gap={16}>
-          <div className={styles.iconTile}>{getDeviceIcon(device.platform, 22)}</div>
+          <div className={cx(styles.iconTile, isManaged && styles.iconTileCloud)}>
+            {isManaged ? <Icon icon={CloudIcon} size={22} /> : getDeviceIcon(device.platform, 22)}
+          </div>
 
           <Flexbox flex={1} gap={4} style={{ minWidth: 0 }}>
-            <Text ellipsis fontSize={16} weight={600}>
-              {displayName}
-            </Text>
+            <Flexbox horizontal align={'center'} gap={6} style={{ minWidth: 0 }}>
+              <Text ellipsis fontSize={16} weight={600}>
+                {displayName}
+              </Text>
+              {device.scope === 'workspace' && device.visibility === 'private' && (
+                <PrivateLockIcon />
+              )}
+            </Flexbox>
             <Flexbox horizontal align={'center'} gap={6} wrap={'wrap'}>
               {platformLabel && (
                 <Text fontSize={13} type={'secondary'}>

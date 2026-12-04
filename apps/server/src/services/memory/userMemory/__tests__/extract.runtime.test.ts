@@ -485,7 +485,9 @@ describe('resolveRuntimeAgentConfig', () => {
   );
 
   it('preserves user credentials for the exact configured provider', () => {
-    const initialize = vi.spyOn(ModelRuntime, 'initializeWithProvider');
+    // User credentials go through the SSRF endpoint guard, which builds the bare
+    // provider runtime directly instead of calling initializeWithProvider.
+    const initialize = vi.spyOn(ModelRuntime, 'createProviderRuntime');
     const userCredentials = {
       apiKey: 'user-openai-key',
       baseURL: 'https://user-gateway.example.invalid/v1',
@@ -504,7 +506,7 @@ describe('resolveRuntimeAgentConfig', () => {
   });
 
   it('retains preferred provider selection without explicit system credentials', () => {
-    const initialize = vi.spyOn(ModelRuntime, 'initializeWithProvider');
+    const initialize = vi.spyOn(ModelRuntime, 'createProviderRuntime');
     const preferredCredentials = {
       apiKey: 'preferred-key',
       baseURL: 'https://preferred.example.invalid/v1',
@@ -523,7 +525,7 @@ describe('resolveRuntimeAgentConfig', () => {
   });
 
   it('retains alternative user provider fallback without explicit system credentials', () => {
-    const initialize = vi.spyOn(ModelRuntime, 'initializeWithProvider');
+    const initialize = vi.spyOn(ModelRuntime, 'createProviderRuntime');
     const alternativeCredentials = {
       apiKey: 'alternative-key',
       baseURL: 'https://alternative.example.invalid/v1',

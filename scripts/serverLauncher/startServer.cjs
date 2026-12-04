@@ -1,4 +1,3 @@
-/* oxlint-disable typescript/no-require-imports -- Docker launcher runs as CommonJS. */
 const dns = require('node:dns').promises;
 const fs = require('node:fs').promises;
 const path = require('node:path');

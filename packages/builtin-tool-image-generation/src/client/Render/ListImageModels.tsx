@@ -170,7 +170,7 @@ const ProviderSection = memo<{ provider: ImageGenerationProviderModels }>(({ pro
           <Button
             icon={expanded ? ChevronUp : ChevronDown}
             size={'small'}
-            type={'text'}
+            variant={'ghost'}
             onClick={() => setExpanded((value) => !value)}
           >
             {expanded

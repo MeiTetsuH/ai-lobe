@@ -1,4 +1,4 @@
-import type { AgentRunLlmExecutor } from '@lobechat/agent-runtime';
+import type { AgentRunLlmExecutor, AgentRunToolChoice } from '@lobechat/agent-runtime';
 import type { BotPlatformContext } from '@lobechat/context-engine';
 import type {
   AgentSenderMetadata,
@@ -10,6 +10,7 @@ import type {
   LobeAgentChatConfig,
   LobeAgentConfig,
   MessageMetadata,
+  RuntimeAdditionalContextFragment,
   RuntimeMentionedAgent,
   UserInterventionConfig,
   WorkingDirConfig,
@@ -99,6 +100,7 @@ export interface ExecRunContext {
  * This extends the public ExecAgentParams with server-side only options
  */
 export interface InternalExecAgentParams extends ExecAgentParams {
+  acceptsArtboardWorks?: boolean;
   /**
    * The calling client renders `file` Works in pushed snapshots, derived from
    * the `streamFeatures` it declared on `aiAgent.execAgent`. See
@@ -111,6 +113,12 @@ export interface InternalExecAgentParams extends ExecAgentParams {
    * `OperationCreationParams.acceptsMemberRuntimeEnd`.
    */
   acceptsMemberRuntimeEnd?: boolean;
+  /**
+   * Context the caller attaches to this run (`POST /api/v1/runs`): rendered
+   * into every step's request and never written to the conversation. Replaced
+   * mid-run through `redisService.agentRunContext`.
+   */
+  additionalContexts?: RuntimeAdditionalContextFragment[];
   /** Additional plugin IDs to inject (e.g., task tool during task execution) */
   additionalPluginIds?: string[];
   /** Trusted settings frozen by a durable dispatcher, never accepted from a client. */
@@ -122,6 +130,8 @@ export interface InternalExecAgentParams extends ExecAgentParams {
    * have settled and could no longer vouch for it. Never client-passable.
    */
   agentSender?: AgentSenderMetadata;
+  /** API key that authenticated the originating OpenAPI request; server-derived, never client input. */
+  apiKeyId?: string;
   /**
    * Server-authored generic intervention claim id. When present, the message
    * claim stores this exact id so a retry after dispatch-but-before-publish can
@@ -243,10 +253,14 @@ export interface InternalExecAgentParams extends ExecAgentParams {
    * instead of answering itself. Mirrors the client runtime's mention wiring.
    */
   mentionedAgents?: RuntimeMentionedAgent[];
+  /** OAuth client whose token authenticated the originating OpenAPI request; server-derived. */
+  oauthClientId?: string;
   /** Prepare dependent records after the operation is persisted, before any execution dispatch. */
   onOperationCreated?: (operationId: string) => Promise<void>;
   /** Parent message ID to continue from. Only takes effect when resume is true */
   parentMessageId?: string;
+  /** User turn already saved and verified by a trusted server dispatcher. */
+  persistedUserMessageId?: string;
   /**
    * A server-started turn that takes over where a finished run left off (the
    * server-side drain of queued follow-ups). Non-interactive thread starts
@@ -263,6 +277,8 @@ export interface InternalExecAgentParams extends ExecAgentParams {
    * device is a preference the target policy may override.
    */
   requireDevice?: boolean;
+  /** Stable assistant row for a worker dispatching a pre-persisted worktree turn. */
+  reservedAssistantMessageId?: string;
   /** An idle operation reserved by the dispatcher for this exact Agent, topic and requester. */
   reservedOperationId?: string;
   /** Whether to continue execution from an existing persisted message */
@@ -316,6 +332,7 @@ export interface InternalExecAgentParams extends ExecAgentParams {
     rejectionReason?: string;
     toolCallId: string;
   };
+  runtimePrompt?: 'none';
   /**
    * Skill identifiers the user selected for this message. Persisted on the
    * user message (`metadata.selectedSkillIds`) and, together with the ones
@@ -369,11 +386,17 @@ export interface InternalExecAgentParams extends ExecAgentParams {
   /** Task ID that triggered this execution (if trigger is 'task') */
   taskId?: string;
   /**
+   * Wall-clock budget in ms. Past it the run wraps up with a summary, like at
+   * `maxSteps` (`state.timeLimit`).
+   */
+  timeLimitMs?: number;
+  /**
    * Custom title for the topic.
    * When provided (including empty string), overrides the default prompt-based title.
    * When undefined, falls back to prompt.slice(0, 50).
    */
   title?: string;
+  toolChoice?: AgentRunToolChoice;
   /**
    * Force the effective `chatConfig.toolMode` for this run. Set by IM bot
    * conversations where the user explicitly switched mode via `/mode` —

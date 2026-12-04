@@ -46,7 +46,7 @@ const ToolItem = memo<ToolItemProps>(({ tool }) => {
     try {
       const isSuccess = await installMCPPlugin(tool.identifier);
       if (isSuccess) {
-        await togglePlugin(tool.identifier);
+        await togglePlugin(tool.identifier, true);
       }
     } finally {
       setLocalInstalling(false);
@@ -108,7 +108,7 @@ const ToolItem = memo<ToolItemProps>(({ tool }) => {
             <span style={{ fontSize: 12 }}>Installed</span>
           </Flexbox>
         ) : isInstalling ? (
-          <Button size="small" type="fill" onClick={handleCancel}>
+          <Button size="small" variant="secondary" onClick={handleCancel}>
             Cancel
           </Button>
         ) : (

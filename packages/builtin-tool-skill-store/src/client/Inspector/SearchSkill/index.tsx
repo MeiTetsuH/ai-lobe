@@ -14,7 +14,7 @@ export const SearchSkillInspector = memo<
 >(({ args, partialArgs, isArgumentsStreaming, isLoading, pluginState }) => {
   const { t } = useTranslation('plugin');
 
-  const query = args?.q || partialArgs?.q || '';
+  const query = args?.query || args?.q || partialArgs?.query || partialArgs?.q || '';
   const resultCount = pluginState?.items?.length ?? 0;
   const total = pluginState?.total ?? resultCount;
   const hasResults = resultCount > 0;

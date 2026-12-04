@@ -1,20 +1,11 @@
+import type { InputTokenRatioAnchor } from '@lobechat/context-engine';
 import { getSlicedMessages } from '@lobechat/context-engine';
-import type {
-  ConversationContext,
-  FollowUpMode,
-  OpenAIChatMessage,
-  UIChatMessage,
-} from '@lobechat/types';
+import type { FollowUpBehavior, OpenAIChatMessage, UIChatMessage } from '@lobechat/types';
 
 import type { PlaceholderVariant } from '@/features/ChatInput/InputEditor/Placeholder';
 import type { ContextWindow, SendButtonProps } from '@/features/ChatInput/store/initialState';
-import { operationSelectors } from '@/store/chat/selectors';
-import {
-  type QueuedMessage,
-  reconstructUploadFilesFromQueue,
-  SEND_NOW_CANCEL_REASON,
-} from '@/store/chat/slices/operation/types';
-import type { ChatStore } from '@/store/chat/store';
+import { type QueuedMessage } from '@/store/chat/slices/operation/types';
+import type { FileStore } from '@/store/file/store';
 import type { UploadFileItem } from '@/types/files/upload';
 import { isMachineErrorMessage } from '@/utils/machineErrorMessage';
 
@@ -85,12 +76,18 @@ export const createQueueSendNowGate = (): QueueSendNowGate => {
  */
 export const getQueuedHintKey = ({
   count,
-  mode = 'legacy',
+  mode,
+  restartsRun,
   waitsForRunEnd,
 }: {
   count: number;
-  /** The Follow-up behavior in effect (`legacy` while its lab is off). */
-  mode?: FollowUpMode;
+  /** The user's Follow-up behavior. */
+  mode: FollowUpBehavior;
+  /**
+   * The run can't take a steer and "restart agents that can't steer" is on, so
+   * the queue stops it and starts the next turn instead of waiting.
+   */
+  restartsRun?: boolean;
   waitsForRunEnd: boolean;
 }) => {
   const merged = count > 1;
@@ -99,16 +96,11 @@ export const getQueuedHintKey = ({
   if (mode === 'queue')
     return merged ? 'inputQueue.queuedOneByOneHint' : 'inputQueue.queuedRunEndHint';
   // Steer: joins the running turn, unless this run cannot take one mid-run.
-  if (mode === 'steer') {
-    if (waitsForRunEnd)
-      return merged ? 'inputQueue.steerUnsupportedMergeHint' : 'inputQueue.steerUnsupportedHint';
-    return merged ? 'inputQueue.steerMergeHint' : 'inputQueue.steerHint';
-  }
-
+  if (restartsRun)
+    return merged ? 'inputQueue.steerRestartMergeHint' : 'inputQueue.steerRestartHint';
   if (waitsForRunEnd)
-    return merged ? 'inputQueue.queuedRunEndMergeHint' : 'inputQueue.queuedRunEndHint';
-
-  return merged ? 'inputQueue.queuedMergeHint' : 'inputQueue.queuedHint';
+    return merged ? 'inputQueue.steerUnsupportedMergeHint' : 'inputQueue.steerUnsupportedHint';
+  return merged ? 'inputQueue.steerMergeHint' : 'inputQueue.steerHint';
 };
 
 const isSupportedChatInputMessage = (
@@ -167,6 +159,7 @@ export const getContextWindow = (
       request: {
         accounting,
         ...(inputTokens ? { inputTokens } : {}),
+        ...(message.metadata?.usageEstimated ? { inputTokensEstimated: true } : {}),
         ...(historyTruncated ? {} : { messages: messages.slice(index) }),
         model: message.model ?? undefined,
         provider: message.provider ?? undefined,
@@ -175,6 +168,31 @@ export const getContextWindow = (
   }
 
   return { history };
+};
+
+/**
+ * Picks the recorded request that calibrates estimates for the selected model.
+ *
+ * Use when:
+ * - Building the `anchor` for `resolveInputTokenRatio`.
+ *
+ * Returns:
+ * - The request's provider-reported input against its estimate, only when it went to exactly
+ *   this model and provider (another one measured another tokenizer or relay prompt) and its
+ *   input tokens are not the runtime's own estimate. Otherwise `undefined`.
+ */
+export const getInputTokenRatioAnchor = (
+  request: ContextWindow['request'],
+  selection: { model?: string; provider?: string },
+): InputTokenRatioAnchor | undefined => {
+  if (!request || request.inputTokensEstimated) return;
+  if (request.model !== selection.model || request.provider !== selection.provider) return;
+
+  return {
+    actualTokens: request.inputTokens,
+    estimatedTokens: request.accounting.total,
+    media: request.accounting.media,
+  };
 };
 
 export const getConversationSendButtonProps = (
@@ -207,6 +225,22 @@ export const partitionSendableUploads = <T extends Pick<UploadFileItem, 'status'
     else sendable.push(file);
   }
   return { failed, sendable };
+};
+
+/**
+ * Empty the composer of what a send took: the sent attachments and the context
+ * selections. A failed or cancelled upload was not sent, so it stays to retry or remove.
+ */
+export const clearSentAttachments = (
+  fileStore: Pick<FileStore, 'clearChatContextSelections' | 'clearChatUploadFileList'>,
+  contextKey: string,
+  sentFiles: Pick<UploadFileItem, 'id'>[],
+) => {
+  fileStore.clearChatUploadFileList(
+    contextKey,
+    sentFiles.map((file) => file.id),
+  );
+  fileStore.clearChatContextSelections(contextKey);
 };
 
 export interface ConversationChatInputUiState {
@@ -267,91 +301,6 @@ export const toDisplayableSendErrorMessage = (message?: string): string | undefi
   if (isMachineErrorMessage(trimmed)) return undefined;
 
   return trimmed;
-};
-
-/**
- * "Send now" for one queued message: take it out of the queue, stop every run
- * it waits behind, then send it as a steered turn.
- *
- * Withdrawn first: interrupting a run that already wrote it into the
- * conversation would leave that copy unanswered. One the run took but has not
- * written yet (a CLI agent only reads it between its own turns) still
- * interrupts: the stop returns it to this tab, and it is withdrawn again and
- * sent. Should the interrupt fail, a withdrawn item goes back to the tray,
- * held by this client only.
- *
- * @returns `'delivered'` when the run already has it, so nothing was sent
- */
-export const sendQueuedMessageNow = async ({
-  chat,
-  context,
-  contextKey,
-  isQueued,
-  msg,
-  withdraw,
-}: {
-  chat: ChatStore;
-  context: ConversationContext;
-  contextKey: string;
-  /** Reads the live queue: `chat` is a snapshot taken before any await. */
-  isQueued: (id: string) => boolean;
-  msg: QueuedMessage;
-  /** Throws when the server cannot be asked; `false` means the run has it. */
-  withdraw: (msg: QueuedMessage) => Promise<boolean>;
-}): Promise<'delivered' | 'sent'> => {
-  const index = chat.queuedMessages[contextKey]?.findIndex((queued) => queued.id === msg.id) ?? -1;
-  const withdrawn = await withdraw(msg);
-  // A `false` that leaves it in the tray means "taken, not yet written".
-  if (!withdrawn && !isQueued(msg.id)) return 'delivered';
-  // Back where it was, so the order the user queued in holds.
-  const putBack = () => {
-    if (!withdrawn) return;
-    chat.restoreQueuedMessage(
-      contextKey,
-      { ...msg, serverDelivery: undefined, serverUnconfirmed: undefined },
-      index < 0 ? Number.MAX_SAFE_INTEGER : index,
-    );
-  };
-
-  // Cancel EVERY running blocker the item could be queued behind, not just the
-  // first: matching one op would miss an interim blocker or the second of the
-  // two concurrent `regenerate` ops a delAndRegenerate/delAndResendThread retry
-  // runs (outer wrapper + inner regenerateUserMessage). Leaving any blocker
-  // running would make the sendMessage below re-enqueue the item, so "Send now"
-  // becomes a no-op. The selector shares the queue-blocking predicate with the
-  // enqueue check.
-  const runningOpIds = operationSelectors.getRunningQueueBlockingOperationIds(context)(chat);
-  const cancellationConfirmed = await Promise.all(
-    runningOpIds.map((id) => chat.cancelOperation(id, SEND_NOW_CANCEL_REASON)),
-  ).catch((error: unknown) => {
-    putBack();
-    throw error;
-  });
-  if (cancellationConfirmed.some((confirmed) => !confirmed)) {
-    putBack();
-    throw new Error('Running agent cancellation was not confirmed');
-  }
-  // The stop handed it back unless the run wrote it first.
-  if (!withdrawn && !(await withdraw(msg))) return 'delivered';
-
-  // Reconstruct UploadFileItem-shaped objects so the optimistic temp message
-  // can rebuild imageList/videoList from the snapshotted preview metadata.
-  const files = msg.filesPreview?.length
-    ? reconstructUploadFilesFromQueue(msg.filesPreview)
-    : msg.files?.length
-      ? (msg.files.map((id) => ({ id })) as any)
-      : undefined;
-  await chat.sendMessage({
-    context,
-    editorData: msg.editorData,
-    files,
-    // Keep the runtime the item was queued for (a task-run drawer forces the
-    // gateway), as the queue drain does.
-    ...(msg.forceRuntime ? { forceRuntime: msg.forceRuntime } : {}),
-    message: msg.content,
-    metadata: { ...msg.metadata, steer: true },
-  });
-  return 'sent';
 };
 
 /**

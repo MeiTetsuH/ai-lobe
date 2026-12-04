@@ -291,7 +291,7 @@ const CreateGoalIntervention = memo<BuiltinInterventionProps<CreateGoalParams>>(
               <Button
                 icon={<Icon icon={Plus} />}
                 size={'small'}
-                type={'text'}
+                variant={'ghost'}
                 onClick={() =>
                   openCriterionEditModal({
                     criterion: {

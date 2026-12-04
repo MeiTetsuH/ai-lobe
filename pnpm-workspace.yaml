@@ -39,9 +39,24 @@ minimumReleaseAgeExclude:
   - '@auv-js/cli@0.0.25'
   - '@auv-js/sdk@0.0.25'
   - '@lobehub/*'
+  - '@boxide/protocol-rbep@0.1.1'
+  - '@boxide/remote-exec@0.1.1'
+  - '@boxide/remote-fs@0.1.1'
+  - 'boxide-js@0.1.1'
   - virtua@0.53.5
   - baseline-browser-mapping@2.11.31
   - local-replica
+  - '@better-auth/core@1.7.16'
+  - '@better-auth/drizzle-adapter@1.7.16'
+  - '@better-auth/expo@1.7.16'
+  - '@better-auth/kysely-adapter@1.7.16'
+  - '@better-auth/memory-adapter@1.7.16'
+  - '@better-auth/mongo-adapter@1.7.16'
+  - '@better-auth/passkey@1.7.16'
+  - '@better-auth/prisma-adapter@1.7.16'
+  - '@better-auth/telemetry@1.7.16'
+  - better-auth@1.7.16
+  - better-call@1.4.5
 
 # Build scripts run one at a time. Several peer-variant copies of
 # @lobehub/editor resolve in this workspace and every copy's postinstall
@@ -67,9 +82,9 @@ allowBuilds:
 
 overrides:
   # Security fixes for compatible nested copies and workspace peers.
-  next: 16.4.2
+  next: 16.4.6
   sharp: 0.35.5
-  better-auth: 1.6.33
+  better-auth: 1.7.16
   'form-data@<2.5.6': 2.5.6
   dompurify: 3.4.17
   proxy-addr: 2.0.8
@@ -88,12 +103,14 @@ overrides:
   'jsondiffpatch@<0.7.6': 0.7.6
   'adm-zip@<0.6.1': 0.6.1
   '@opentelemetry/propagator-jaeger@<2.9.0': 2.12.0
+  # The matching tools/list pagination patch rejects an unterminated catalog before it can be persisted.
+  '@modelcontextprotocol/client@~2.4.0': 2.4.0
   # Keep workspace peers on the root UI version, including upstream major upgrades.
   '@lobehub/ui': $@lobehub/ui
   '@lobehub/icons': $@lobehub/icons
   # Exact: an editor release can move its lexical version, and the root pins
   # lexical; lift both together.
-  '@lobehub/editor': 7.2.1
+  '@lobehub/editor': 7.3.2
   '@lobehub/charts': $@lobehub/charts
   '@lobehub/fluent-emoji': ^5.0.0
   # Stay on the latest 1.9.x: @opentelemetry/*@2.x peers reject 1.10.0, and mixing both splits drizzle-orm into duplicate peer variants.
@@ -102,7 +119,7 @@ overrides:
   # 0.2.11 moved the optional `import('zod-openapi')` out of try/catch, which fails the Turbopack build.
   '@standard-community/standard-openapi': 0.2.10
   '@types/react': 19.2.13
-  '@vitest/coverage-v8': 5.0.5
+  '@vitest/coverage-v8': 5.1.2
   baseline-browser-mapping: 2.11.31
   drizzle-orm: ^0.45.2
   fast-xml-parser: 5.11.2
@@ -119,17 +136,17 @@ overrides:
   react: 19.2.7
   react-dom: 19.2.7
   's3rver>fast-xml-parser': 3.21.1
-  stylelint-config-clean-order: 7.0.0
   typescript: 6.0.3
   # 5.1 changes leading/trailing slash handling and breaks provider URL contracts.
   url-join: 5.0.0
-  vitest: 5.0.5
+  vitest: 5.1.2
   'zod@^4': 4.6.6
   # These parents explicitly support both Zod 3 and 4; keep them on the fixed line.
   '@modelcontextprotocol/sdk>zod': 4.6.6
   'zod-to-json-schema>zod': 4.6.6
 
 patchedDependencies:
+  '@modelcontextprotocol/client@2.4.0': patches/@modelcontextprotocol__client@2.4.0.patch
   '@upstash/qstash': patches/@upstash__qstash.patch
   micromark@4.0.3: patches/micromark@4.0.3.patch
   micromark-extension-gfm-autolink-literal@2.1.0: patches/micromark-extension-gfm-autolink-literal@2.1.0.patch

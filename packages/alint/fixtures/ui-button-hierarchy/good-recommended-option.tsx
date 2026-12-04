@@ -18,7 +18,7 @@ const DecisionBar = memo<DecisionBarProps>(({ onDecide, options, recommendedId }
     {options.map((option) => (
       <Button
         key={option.id}
-        type={option.id === recommendedId ? 'primary' : 'default'}
+        variant={option.id === recommendedId ? 'primary' : 'outline'}
         onClick={() => onDecide(option.id)}
       >
         {option.label}

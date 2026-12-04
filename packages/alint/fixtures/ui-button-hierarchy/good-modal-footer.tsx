@@ -15,13 +15,13 @@ const CreateFooter = memo<CreateFooterProps>(({ loading, onCancel, onCreate, onP
 
   return (
     <Flexbox horizontal gap={8} justify={'flex-end'}>
-      <Button type={'text'} onClick={onPreview}>
+      <Button variant={'ghost'} onClick={onPreview}>
         {t('preview')}
       </Button>
-      <Button type={'fill'} onClick={onCancel}>
+      <Button variant={'secondary'} onClick={onCancel}>
         {t('cancel')}
       </Button>
-      <Button loading={loading} type={'primary'} onClick={onCreate}>
+      <Button loading={loading} variant={'primary'} onClick={onCreate}>
         {t('create')}
       </Button>
     </Flexbox>

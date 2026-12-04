@@ -1,4 +1,5 @@
 packages:
+  - '../../packages/mcp-elicitation'
   - '../cli'
   - '../../packages/agent-gateway-client'
   - '../../packages/agent-tracing'
@@ -28,6 +29,7 @@ packages:
   - '../../packages/business/const'
   - '../../packages/types'
   - '../../packages/model-bank'
+  - '../../packages/token-estimator'
   - '../../packages/utils'
   - '.'
 
@@ -60,6 +62,10 @@ allowBuilds:
   node-mac-permissions: true
   protobufjs: false
 
+# Standalone installs relink the SDK used by the server's shared MCP client.
+patchedDependencies:
+  '@modelcontextprotocol/client@2.4.0': ../../patches/@modelcontextprotocol__client@2.4.0.patch
+
 overrides:
   # Keep each Undici major on the CVE-2026-109869 security patch.
   'undici@>=6 <6.29.1': 6.29.1
@@ -70,6 +76,7 @@ overrides:
   '@grpc/grpc-js@>=1.14 <1.14.5': 1.14.5
   'http-cache-semantics@>=4 <4.3.0': 4.3.0
   'vite@>=8.3 <8.3.3': 8.3.3
+  '@modelcontextprotocol/client@~2.4.0': 2.4.0
   '@modelcontextprotocol/sdk@>=1 <1.32.0': 1.32.0
   'dompurify@>=3 <3.4.17': 3.4.17
   'ip-address@>=10 <10.7.4': 10.7.4
@@ -80,7 +87,7 @@ overrides:
   node-gyp: ^12.4.0
   react: 19.2.7
   react-dom: 19.2.7
-  vitest: 5.0.3
+  vitest: 5.1.2
   'zod@^4': 4.6.6
 minimumReleaseAgeExclude:
   - '@auv-js/api-client@0.0.43'
@@ -94,3 +101,7 @@ minimumReleaseAgeExclude:
   - '@auv-js/sdk@0.0.43'
   - electron-sparkle-updater@0.5.3
   - '@lobehub/*'
+  - '@boxide/protocol-rbep@0.1.1'
+  - '@boxide/remote-exec@0.1.1'
+  - '@boxide/remote-fs@0.1.1'
+  - 'boxide-js@0.1.1'

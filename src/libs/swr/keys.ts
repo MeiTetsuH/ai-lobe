@@ -39,6 +39,7 @@ interface LocalFilePreviewKeyParams {
   resourceScope?: 'workspace';
   /** Topic scope when the previewed file lives in the topic's cloud sandbox. */
   sandboxTopicId?: string;
+  topicId?: string;
   workingDirectory: string;
 }
 
@@ -327,16 +328,6 @@ export const deviceKeys = {
     (workspaceId: string | null, deviceId: string, path?: string, cursor?: string) =>
       ['device:browseDirectory', workspaceId, deviceId, path, cursor] as const,
   ),
-  gitLinkedPR: def(
-    'device:gitLinkedPR',
-    (deviceId: string, path: string, branch: string, pullRequestNumber?: number) => [
-      'device:gitLinkedPR',
-      deviceId,
-      path,
-      branch,
-      ...(pullRequestNumber === undefined ? [] : [pullRequestNumber]),
-    ],
-  ),
   gitPullRequestDetail: def(
     'device:gitPullRequestDetail',
     (deviceId: string, path: string, number: number) => [
@@ -434,14 +425,20 @@ export const mcpAppKeys = {
         agentId,
         linkId,
         onThisDevice = false,
+        relayDeviceId,
+        relayWorkspaceId,
         server,
         toolArguments,
+        topicId,
       }: {
         agentId?: string;
         linkId?: string;
         onThisDevice?: boolean;
+        relayDeviceId?: string;
+        relayWorkspaceId?: string;
         server?: string;
         toolArguments?: string;
+        topicId?: string;
       },
     ) => [
       'mcpApp:resource',
@@ -452,6 +449,9 @@ export const mcpAppKeys = {
       server ?? null,
       toolArguments ?? null,
       linkId ?? null,
+      topicId ?? null,
+      relayDeviceId ?? null,
+      relayWorkspaceId ?? null,
     ],
   ),
 };
@@ -551,6 +551,7 @@ export const localFileKeys = {
       filePath,
       resourceScope,
       sandboxTopicId,
+      topicId,
       workingDirectory,
     }: LocalFilePreviewKeyParams) => [
       'localFile:preview',
@@ -560,6 +561,7 @@ export const localFileKeys = {
       accept ?? 'any',
       allowExternalFile ? 'external' : 'workspace',
       resourceScope ?? 'single-file',
+      ...(deviceId && topicId ? [topicId] : []),
     ],
   ),
   projectIndex: def('localFile:projectIndex', (deviceId: string | undefined, dirPath: string) => [
