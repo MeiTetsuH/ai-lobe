@@ -45,9 +45,9 @@ export const createMoveLocalFilesInspector = (translationKey: string) => {
           {!isLoading && successCount !== undefined && (
             <span style={{ marginInlineStart: 4 }}>
               {allSucceeded ? (
-                <Icon color={cssVar.colorSuccess} icon={Check} size={14} />
+                <Icon color={cssVar.colorSuccess} icon={Check} />
               ) : (
-                <Icon color={cssVar.colorError} icon={X} size={14} />
+                <Icon color={cssVar.colorError} icon={X} />
               )}
             </span>
           )}

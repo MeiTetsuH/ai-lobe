@@ -11,8 +11,8 @@ const PortalTitle = memo<BuiltinPortalTitleProps>(() => {
   const { t } = useTranslation('plugin');
 
   return (
-    <Flexbox horizontal align={'center'} gap={8}>
-      <Icon icon={Globe} size={16} />
+    <Flexbox horizontal align={'center'} gap={8} style={{ fontSize: 16 }}>
+      <Icon icon={Globe} />
       <Text style={{ fontSize: 16 }} type={'secondary'}>
         {t('search.title')}
       </Text>

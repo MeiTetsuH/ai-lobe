@@ -17,6 +17,8 @@ LobeHub 将你的助理汇聚在同一个工作空间。除了在 LobeHub 中创
 
 这不同于选择 AI 模型或添加 MCP 连接器：你接入的是一个助理运行环境，而不只是它使用的模型。
 
+运行在自己平台上、不在你设备上运行的 Agent，请用一次性配对码接入，见[配对远程 Agent](/zh/docs/usage/agent/remote-agents)。
+
 ## 使用条件
 
 - **可用的执行设备**：在目标电脑上使用 LobeHub 桌面应用，或通过 LobeHub CLI 连接该电脑。
@@ -59,6 +61,8 @@ LobeHub 将你的助理汇聚在同一个工作空间。除了在 LobeHub 中创
 
 OpenClaw 和 Hermes 与编程 CLI 使用同一个连接向导。LobeHub 可以读取它们已有的助理档案，预填可用的档案信息。
 
+Windows 设备也可接入 WSL 中的 OpenClaw 和 Hermes。使用 WSL 版 OpenClaw 时，请在同一个 Linux 发行版中安装 LobeHub CLI，供 OpenClaw 将回复发回对话。如果设备通过 Windows 上的 CLI 连接，请在 WSL 的 CLI 中登录同一个服务。
+
 <Callout type="info">
   接入清单中的产品前，请先安装对应软件，并确认账号有使用权限。操作系统支持、订阅、企业权限和地区可用性取决于外部产品。TRAE 的链接指向中文文档中的企业版 CLI 指南。
 </Callout>
@@ -71,7 +75,7 @@ OpenClaw 和 Hermes 与编程 CLI 使用同一个连接向导。LobeHub 可以�
 4. 先在该产品的终端界面中运行一个简单任务，检查是否可用。
 5. 回到 LobeHub，扫描该设备。
 
-安装编辑器后，可能还需要单独安装助理 CLI。本机助理也需要单独配置，即使你已经能使用服务商的聊天网站。
+安装编辑器后，可能还需要单独安装助理 CLI。用 `codebuddy --version` 验证 CodeBuddy Code CLI，`buddycn` 用于打开 CodeBuddy IDE。用 `qoder --version` 或 `qodercli --version` 验证 Qoder CLI。本机助理也需要单独配置，即使你已经能使用服务商的聊天网站。
 
 向导会检测已安装的助理，并在能获取版本时显示版本号。扫描完成后，请在开始任务前检查登录、模型访问和项目权限。
 
@@ -202,6 +206,8 @@ LobeHub 在对话中显示外部助理的回复。根据集成方式和助理返
 
 <Cards>
   <Card href={'/zh/docs/usage/getting-started/agent'} title={'助理'} />
+
+  <Card href={'/zh/docs/usage/agent/remote-agents'} title={'配对远程 Agent'} />
 
   <Card href={'/zh/docs/usage/agent/execution-devices'} title={'执行设备'} />
 

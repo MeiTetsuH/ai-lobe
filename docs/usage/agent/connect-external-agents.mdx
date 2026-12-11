@@ -17,6 +17,8 @@ Choose **Create Agent → Connect External Agents** to connect an agent that run
 
 This is different from selecting an AI model or adding an MCP connector. You connect an agent runtime, not just its underlying model.
 
+For an agent that runs on its own platform rather than on your devices, use a one-time pairing code instead. See [Pair a Remote Agent](/docs/usage/agent/remote-agents).
+
 ## Requirements
 
 - **An available execution device**: Use the LobeHub desktop app on the target computer, or a computer connected through the LobeHub CLI.
@@ -59,6 +61,8 @@ The connection catalog contains the following 15 agents: 13 coding CLIs and two 
 
 OpenClaw and Hermes appear in the same connection wizard as coding CLIs. LobeHub can read their existing agent profile to prefill available profile details.
 
+On Windows, you can also connect OpenClaw or Hermes installed in WSL. For OpenClaw, install the LobeHub CLI in the same Linux distribution so it can send replies back to the conversation. If the device connects through the Windows CLI, sign in to the same server from the CLI in WSL.
+
 <Callout type="info">
   Before connecting an entry, install its software and check that your account has access. Operating-system support, subscriptions, enterprise access, and regional availability depend on the external product. TRAE's linked guide describes the enterprise CLI in the Chinese documentation.
 </Callout>
@@ -71,7 +75,7 @@ OpenClaw and Hermes appear in the same connection wizard as coding CLIs. LobeHub
 4. Run a small task directly in its terminal interface to check that it works.
 5. Return to LobeHub and scan that device.
 
-Installing an editor does not necessarily install its agent CLI. Likewise, access to a provider's chat website does not prepare its local agent.
+Verify CodeBuddy Code CLI with `codebuddy --version`. The `buddycn` command opens the CodeBuddy IDE. Verify Qoder CLI with `qoder --version` or `qodercli --version`. The local agent needs its own setup even if you already use the editor or the provider's chat website.
 
 The wizard detects installed agents and can show their versions. After scanning, check sign-in, model access, and project permissions before starting a task.
 
@@ -202,6 +206,8 @@ After a device change, directory change, or interruption, check the runtime stat
 
 <Cards>
   <Card href={'/docs/usage/getting-started/agent'} title={'Agents'} />
+
+  <Card href={'/docs/usage/agent/remote-agents'} title={'Pair a Remote Agent'} />
 
   <Card href={'/docs/usage/agent/execution-devices'} title={'Execution Devices'} />
 

@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import type { HomeNewModelItem } from '@/business/client/hooks/useHomeNewModels';
 import { useHomeNewModels } from '@/business/client/hooks/useHomeNewModels';
 import { ModelIcon } from '@/components/LobeIcons';
+import { ICON_SIZE } from '@/const/iconSize';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
 
@@ -162,7 +163,7 @@ export const NewModelShortcuts = () => {
                     item.iconUrl ? (
                       <Avatar alt={''} avatar={item.iconUrl} size={16} />
                     ) : (
-                      <ModelIcon model={getShortcutIconModelId(item)} size={16} />
+                      <ModelIcon model={getShortcutIconModelId(item)} size={ICON_SIZE.md} />
                     )
                   }
                   onClick={() => handleClick(item)}

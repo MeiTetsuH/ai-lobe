@@ -678,7 +678,7 @@ describe('createServerAgentToolsEngine', () => {
     },
   );
 
-  it('rewrites lobe-skills exec descriptions when manifestContext.executionEnv is device-unrouted', () => {
+  it('rewrites builtin-skills exec descriptions when manifestContext.executionEnv is device-unrouted', () => {
     const context = createMockContext();
     const engine = createServerAgentToolsEngine(context, {
       agentConfig: { plugins: [] },
@@ -692,7 +692,7 @@ describe('createServerAgentToolsEngine', () => {
 
     const result = engine.generateToolsDetailed(deepseekToolInput());
 
-    // lobe-skills is always-on, so the resolved manifest is what the model sees.
+    // builtin-skills is always-on, so the resolved manifest is what the model sees.
     const skills = result.enabledManifests.find((m) => m.identifier === SkillsManifest.identifier);
     const runCommand = skills?.api.find((a) => a.name === SkillsApiName.runCommand);
     expect(runCommand?.description).toContain('local device but it is offline');

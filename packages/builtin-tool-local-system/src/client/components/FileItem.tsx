@@ -1,3 +1,4 @@
+import { ICON_SIZE } from '@lobechat/const/iconSize';
 import { useToolRenderCapabilities } from '@lobechat/shared-tool-ui';
 import { ActionIcon, createStaticStyles, Flexbox } from '@lobehub/ui';
 import dayjs from 'dayjs';
@@ -43,7 +44,7 @@ const styles = createStaticStyles(({ css, cssVar }) => ({
     overflow: hidden;
 
     font-size: 11px;
-    line-height: 1;
+    line-height: 1.3;
     color: ${cssVar.colorTextDescription};
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -115,7 +116,7 @@ const FileItem = memo<FileItemProps>(
           fileName={name || ''}
           fileType={type}
           isDirectory={isDirectory}
-          size={20}
+          size={ICON_SIZE.xl}
           variant={'raw'}
         />
         <Flexbox flex={1} gap={2} style={{ overflow: 'hidden', minWidth: 0 }}>

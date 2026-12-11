@@ -14,7 +14,9 @@ import { ImageIcon, Music, Video } from 'lucide-react';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ICON_SIZE } from '@/const/iconSize';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
+import { densityVars } from '@/styles/densityVars';
 
 type GenerationMediaMode = 'image' | 'music' | 'video';
 
@@ -37,7 +39,7 @@ const styles = createStaticStyles(({ css }) => ({
     line-height: 1.2;
   `,
   heroText: css`
-    font-size: 24px;
+    font-size: ${densityVars.headingFontSize};
     font-weight: 600;
     line-height: 1.2;
   `,
@@ -45,6 +47,11 @@ const styles = createStaticStyles(({ css }) => ({
     width: 30px;
     height: 30px;
     padding-inline: 0;
+
+    html[data-density='compact'] & {
+      width: 26px;
+      height: 26px;
+    }
   `,
   toolbarLabel: css`
     display: none;
@@ -92,19 +99,19 @@ const GenerationMediaModeSegment = memo<GenerationMediaModeSegmentProps>(
       () =>
         [
           {
-            icon: <Icon icon={ImageIcon} size={16} />,
+            icon: <Icon icon={ImageIcon} size={ICON_SIZE.md} />,
             label: t('tab.image'),
             title: t('tab.image'),
             value: 'image' as const,
           },
           {
-            icon: <Icon icon={Video} size={16} />,
+            icon: <Icon icon={Video} size={ICON_SIZE.md} />,
             label: t('tab.video'),
             title: t('tab.video'),
             value: 'video' as const,
           },
           {
-            icon: <Icon icon={Music} size={16} />,
+            icon: <Icon icon={Music} size={ICON_SIZE.md} />,
             label: t('tab.music'),
             title: t('tab.music'),
             value: 'music' as const,

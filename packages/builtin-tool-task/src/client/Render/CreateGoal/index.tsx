@@ -162,13 +162,12 @@ const CreateGoalRender = memo<BuiltinRenderProps<CreateGoalParams, CreateGoalSta
           horizontal
           align={'center'}
           gap={8}
-          style={{ cursor: 'pointer' }}
+          style={{ cursor: 'pointer', fontSize: 13 }}
           onClick={openGoal}
         >
           <Icon
             color={meta.color}
             icon={meta.icon}
-            size={15}
             spin={phase === 'running' || phase === 'verifying' || phase === 'repairing'}
           />
           <Flexbox flex={1} gap={2}>

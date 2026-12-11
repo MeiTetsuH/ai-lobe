@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 
+import { noStore } from '../middlewares/noStore';
 import { memoryExtractionWebhook } from './handlers/memoryExtraction';
 import { memoryUserMemoryChatTopicCancel } from './handlers/memoryUserMemoryChatTopicCancel';
 import { memoryUserMemoryConsolidation } from './handlers/memoryUserMemoryConsolidation';
@@ -7,6 +8,8 @@ import { memoryUserMemoryPersonaUpdateWriting } from './handlers/memoryUserMemor
 import { memoryWebhookAuth } from './middlewares/memoryWebhookAuth';
 
 const app = new Hono().basePath('/api/webhooks');
+
+app.use('*', noStore());
 
 // Memory pipeline webhooks — share the configured static-header guard.
 app.post('/memory-extraction', memoryWebhookAuth(), memoryExtractionWebhook);
