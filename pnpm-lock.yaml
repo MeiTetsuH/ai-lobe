@@ -185,8 +185,8 @@ overrides:
   adm-zip@<0.6.1: 0.6.1
   '@opentelemetry/propagator-jaeger@<2.9.0': 2.12.0
   '@modelcontextprotocol/client@~2.4.0': 2.4.0
-  '@lobehub/ui': ^6.27.3
-  '@lobehub/icons': ^6.15.2
+  '@lobehub/ui': ^6.29.2
+  '@lobehub/icons': ^6.21.0
   '@lobehub/editor': 7.3.2
   '@lobehub/charts': ^6.3.1
   '@lobehub/fluent-emoji': ^5.0.0
@@ -658,32 +658,32 @@ importers:
         specifier: workspace:*
         version: link:packages/widget-spec
       '@lobehub/a2ui':
-        specifier: ^1.4.0
-        version: 1.4.1(@lobehub/charts@6.3.2(@lobehub/ui@6.27.3)(@types/react@19.2.13)(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/ui@6.27.3)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: ^1.7.1
+        version: 1.8.1(@lobehub/charts@6.3.2(@lobehub/ui@6.29.6)(@types/react@19.2.13)(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/ui@6.29.6)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@lobehub/analytics':
         specifier: ^1.6.4
         version: 1.6.4(@types/react@19.2.13)(debug@4.4.3(supports-color@10.2.2))(preact-render-to-string@6.6.5)(react@19.2.7)(supports-color@10.2.2)
       '@lobehub/charts':
         specifier: ^6.3.1
-        version: 6.3.2(@lobehub/ui@6.27.3)(@types/react@19.2.13)(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        version: 6.3.2(@lobehub/ui@6.29.6)(@types/react@19.2.13)(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@lobehub/desktop-ipc-typings':
         specifier: workspace:*
         version: link:apps/desktop/src/main
       '@lobehub/editor':
         specifier: 7.3.2
-        version: 7.3.2(@lobehub/ui@6.27.3)(@types/mdast@4.0.4)(@types/react@19.2.13)(maplibre-gl@5.24.1)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(unified@11.0.5)
+        version: 7.3.2(@lobehub/ui@6.29.6)(@types/mdast@4.0.4)(@types/react@19.2.13)(maplibre-gl@5.24.1)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(unified@11.0.5)
       '@lobehub/icons':
-        specifier: ^6.15.2
-        version: 6.18.0(@lobehub/ui@6.27.3)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: ^6.21.0
+        version: 6.21.0(@lobehub/ui@6.29.6)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@lobehub/market-sdk':
         specifier: 0.46.0
         version: 0.46.0(supports-color@10.2.2)(zod@4.6.6)
       '@lobehub/tts':
         specifier: ^6.1.0
-        version: 6.1.0(@aws-sdk/credential-provider-node@3.972.83)(@lobehub/ui@6.27.3)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(ws@8.21.3)(zod@4.6.6)
+        version: 6.1.0(@aws-sdk/credential-provider-node@3.972.83)(@lobehub/ui@6.29.6)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(ws@8.21.3)(zod@4.6.6)
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       '@modelcontextprotocol/client':
         specifier: 2.4.0
         version: 2.4.0(patch_hash=30da141e3b84d3ad8e18fc36fc9e320b23623f34f6a9cffe217613255d4ae401)
@@ -868,7 +868,7 @@ importers:
         specifier: ^3.1.3
         version: 3.1.3
       fflate:
-        specifier: ^0.8.3
+        specifier: 0.8.3
         version: 0.8.3
       ffmpeg-static:
         specifier: ^5.3.0
@@ -1534,6 +1534,9 @@ importers:
       isbot:
         specifier: ^5.1.32
         version: 5.2.2
+      vite:
+        specifier: 8.4.0
+        version: 8.4.0(@types/node@24.13.4)(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.13)(yaml@2.8.3)
       vite-tsconfig-paths:
         specifier: ^6.1.1
         version: 6.1.1(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.0)
@@ -1882,11 +1885,11 @@ importers:
         specifier: workspace:*
         version: link:../shared-tool-ui
       '@lobehub/a2ui':
-        specifier: ^1.4.0
-        version: 1.4.1(@lobehub/charts@6.3.2(@lobehub/ui@6.27.3)(@types/react@19.2.13)(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/ui@6.27.3)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: ^1.7.1
+        version: 1.8.1(@lobehub/charts@6.3.2(@lobehub/ui@6.29.6)(@types/react@19.2.13)(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/ui@6.29.6)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       react:
         specifier: 19.2.7
         version: 19.2.7
@@ -1938,8 +1941,8 @@ importers:
         specifier: workspace:*
         version: link:../utils
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react:
         specifier: '*'
         version: 1.86.0(@types/react@19.2.13)(react@19.2.7)
@@ -1962,12 +1965,15 @@ importers:
 
   packages/builtin-tool-agent-documents:
     dependencies:
+      '@lobechat/const':
+        specifier: workspace:*
+        version: link:../const
       '@lobechat/prompts':
         specifier: workspace:*
         version: link:../prompts
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react:
         specifier: '*'
         version: 1.86.0(@types/react@19.2.13)(react@19.2.7)
@@ -2019,8 +2025,8 @@ importers:
   packages/builtin-tool-artboard:
     dependencies:
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       '@stylexjs/stylex':
         specifier: '*'
         version: 0.19.1
@@ -2069,6 +2075,9 @@ importers:
 
   packages/builtin-tool-browser:
     dependencies:
+      '@lobechat/const':
+        specifier: workspace:*
+        version: link:../const
       '@lobechat/electron-client-ipc':
         specifier: workspace:*
         version: link:../electron-client-ipc
@@ -2076,8 +2085,8 @@ importers:
         specifier: workspace:*
         version: link:../shared-tool-ui
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react:
         specifier: '*'
         version: 1.86.0(@types/react@19.2.13)(react@19.2.7)
@@ -2098,8 +2107,8 @@ importers:
         specifier: workspace:*
         version: link:../prompts
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       '@thi.ng/base-n':
         specifier: ^2.7.71
         version: 2.7.73
@@ -2129,8 +2138,8 @@ importers:
         specifier: workspace:*
         version: link:../canvas
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       '@stylexjs/stylex':
         specifier: '*'
         version: 0.19.1
@@ -2150,6 +2159,9 @@ importers:
 
   packages/builtin-tool-claude-code:
     dependencies:
+      '@lobechat/const':
+        specifier: workspace:*
+        version: link:../const
       '@lobechat/heterogeneous-agents':
         specifier: workspace:*
         version: link:../heterogeneous-agents
@@ -2157,8 +2169,8 @@ importers:
         specifier: workspace:*
         version: link:../shared-tool-ui
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react:
         specifier: '*'
         version: 1.86.0(@types/react@19.2.13)(react@19.2.7)
@@ -2178,6 +2190,9 @@ importers:
       '@lobechat/builtin-tool-local-system':
         specifier: workspace:*
         version: link:../builtin-tool-local-system
+      '@lobechat/const':
+        specifier: workspace:*
+        version: link:../const
       '@lobechat/prompts':
         specifier: workspace:*
         version: link:../prompts
@@ -2188,8 +2203,8 @@ importers:
         specifier: workspace:*
         version: link:../tool-runtime
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react:
         specifier: '*'
         version: 1.86.0(@types/react@19.2.13)(react@19.2.7)
@@ -2210,8 +2225,8 @@ importers:
         specifier: workspace:*
         version: link:../shared-tool-ui
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       react:
         specifier: 19.2.7
         version: 19.2.7
@@ -2222,12 +2237,15 @@ importers:
 
   packages/builtin-tool-dashboard:
     dependencies:
+      '@lobechat/const':
+        specifier: workspace:*
+        version: link:../const
       '@lobechat/widget-spec':
         specifier: workspace:*
         version: link:../widget-spec
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react:
         specifier: '*'
         version: 1.86.0(@types/react@19.2.13)(react@19.2.7)
@@ -2269,9 +2287,12 @@ importers:
       '@lobechat/business-const':
         specifier: workspace:*
         version: link:../business/const
+      '@lobechat/const':
+        specifier: workspace:*
+        version: link:../const
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react:
         specifier: '*'
         version: 1.86.0(@types/react@19.2.13)(react@19.2.7)
@@ -2299,8 +2320,8 @@ importers:
   packages/builtin-tool-image-generation:
     dependencies:
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react:
         specifier: '*'
         version: 1.86.0(@types/react@19.2.13)(react@19.2.7)
@@ -2320,12 +2341,15 @@ importers:
 
   packages/builtin-tool-knowledge-base:
     dependencies:
+      '@lobechat/const':
+        specifier: workspace:*
+        version: link:../const
       '@lobechat/prompts':
         specifier: workspace:*
         version: link:../prompts
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       polished:
         specifier: '*'
         version: 4.3.1
@@ -2359,10 +2383,10 @@ importers:
         version: link:../utils
       '@lobehub/editor':
         specifier: 7.3.2
-        version: 7.3.2(@lobehub/ui@6.27.3)(@types/mdast@4.0.4)(@types/react@19.2.13)(maplibre-gl@5.24.1)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(unified@11.0.5)
+        version: 7.3.2(@lobehub/ui@6.29.6)(@types/mdast@4.0.4)(@types/react@19.2.13)(maplibre-gl@5.24.1)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(unified@11.0.5)
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react:
         specifier: '*'
         version: 1.86.0(@types/react@19.2.13)(react@19.2.7)
@@ -2376,6 +2400,9 @@ importers:
 
   packages/builtin-tool-local-system:
     dependencies:
+      '@lobechat/const':
+        specifier: workspace:*
+        version: link:../const
       '@lobechat/electron-client-ipc':
         specifier: workspace:*
         version: link:../electron-client-ipc
@@ -2386,8 +2413,8 @@ importers:
         specifier: workspace:*
         version: link:../tool-runtime
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react:
         specifier: '*'
         version: 1.86.0(@types/react@19.2.13)(react@19.2.7)
@@ -2407,9 +2434,12 @@ importers:
 
   packages/builtin-tool-mcp-events:
     dependencies:
+      '@lobechat/const':
+        specifier: workspace:*
+        version: link:../const
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       react:
         specifier: 19.2.7
         version: 19.2.7
@@ -2423,6 +2453,9 @@ importers:
 
   packages/builtin-tool-memory:
     dependencies:
+      '@lobechat/const':
+        specifier: workspace:*
+        version: link:../const
       '@lobechat/memory-user-memory':
         specifier: workspace:*
         version: link:../memory-user-memory
@@ -2430,8 +2463,8 @@ importers:
         specifier: workspace:*
         version: link:../prompts
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react:
         specifier: '*'
         version: 1.86.0(@types/react@19.2.13)(react@19.2.7)
@@ -2455,8 +2488,8 @@ importers:
         specifier: workspace:*
         version: link:../business/const
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react:
         specifier: '*'
         version: 1.86.0(@types/react@19.2.13)(react@19.2.7)
@@ -2483,6 +2516,9 @@ importers:
 
   packages/builtin-tool-page-agent:
     dependencies:
+      '@lobechat/const':
+        specifier: workspace:*
+        version: link:../const
       '@lobechat/editor-runtime':
         specifier: workspace:*
         version: link:../editor-runtime
@@ -2493,8 +2529,8 @@ importers:
         specifier: workspace:*
         version: link:../shared-tool-ui
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       debug:
         specifier: '*'
         version: 4.4.3(supports-color@10.2.2)
@@ -2518,8 +2554,8 @@ importers:
   packages/builtin-tool-project:
     dependencies:
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       '@stylexjs/stylex':
         specifier: '*'
         version: 0.19.1
@@ -2536,6 +2572,9 @@ importers:
 
   packages/builtin-tool-remote-device:
     dependencies:
+      '@lobechat/const':
+        specifier: workspace:*
+        version: link:../const
       '@lobechat/prompts':
         specifier: workspace:*
         version: link:../prompts
@@ -2546,9 +2585,12 @@ importers:
 
   packages/builtin-tool-self-iteration:
     dependencies:
+      '@lobechat/const':
+        specifier: workspace:*
+        version: link:../const
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react:
         specifier: '*'
         version: 1.86.0(@types/react@19.2.13)(react@19.2.7)
@@ -2574,9 +2616,12 @@ importers:
 
   packages/builtin-tool-skill-store:
     dependencies:
+      '@lobechat/const':
+        specifier: workspace:*
+        version: link:../const
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       react:
         specifier: 19.2.7
         version: 19.2.7
@@ -2600,8 +2645,8 @@ importers:
         specifier: workspace:*
         version: link:../shared-tool-ui
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       react:
         specifier: 19.2.7
         version: 19.2.7
@@ -2625,8 +2670,8 @@ importers:
         specifier: workspace:*
         version: link:../utils
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react:
         specifier: '*'
         version: 1.86.0(@types/react@19.2.13)(react@19.2.7)
@@ -2643,12 +2688,15 @@ importers:
 
   packages/builtin-tool-user-interaction:
     dependencies:
+      '@lobechat/const':
+        specifier: workspace:*
+        version: link:../const
       '@lobechat/shared-tool-ui':
         specifier: workspace:*
         version: link:../shared-tool-ui
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react:
         specifier: '*'
         version: 1.86.0(@types/react@19.2.13)(react@19.2.7)
@@ -2669,8 +2717,8 @@ importers:
   packages/builtin-tool-video-generation:
     dependencies:
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react:
         specifier: '*'
         version: 1.86.0(@types/react@19.2.13)(react@19.2.7)
@@ -2690,6 +2738,9 @@ importers:
 
   packages/builtin-tool-web-browsing:
     dependencies:
+      '@lobechat/const':
+        specifier: workspace:*
+        version: link:../const
       '@lobechat/desktop-bridge':
         specifier: workspace:*
         version: link:../desktop-bridge
@@ -2697,8 +2748,8 @@ importers:
         specifier: workspace:*
         version: link:../prompts
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react:
         specifier: '*'
         version: 1.86.0(@types/react@19.2.13)(react@19.2.7)
@@ -2715,9 +2766,12 @@ importers:
 
   packages/builtin-tool-webhook:
     dependencies:
+      '@lobechat/const':
+        specifier: workspace:*
+        version: link:../const
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       react:
         specifier: 19.2.7
         version: 19.2.7
@@ -2732,8 +2786,8 @@ importers:
   packages/builtin-tool-work:
     dependencies:
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       react:
         specifier: 19.2.7
         version: 19.2.7
@@ -2886,11 +2940,11 @@ importers:
         specifier: workspace:*
         version: link:../const
       '@lobehub/icons':
-        specifier: ^6.15.2
-        version: 6.18.0(@lobehub/ui@6.27.3)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: ^6.21.0
+        version: 6.21.0(@lobehub/ui@6.29.6)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react:
         specifier: '*'
         version: 1.86.0(@types/react@19.2.13)(react@19.2.7)
@@ -2919,6 +2973,9 @@ importers:
       '@lobechat/database':
         specifier: workspace:*
         version: link:../database
+      '@lobechat/heterogeneous-agents':
+        specifier: workspace:*
+        version: link:../heterogeneous-agents
       '@lobechat/model-runtime':
         specifier: workspace:*
         version: link:../model-runtime
@@ -2969,6 +3026,9 @@ importers:
 
   packages/canvas:
     dependencies:
+      '@lobehub/a2ui':
+        specifier: ^1.7.1
+        version: 1.8.1(@lobehub/charts@6.3.2(@lobehub/ui@6.29.6)(@types/react@19.2.13)(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/ui@6.29.6)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       acorn:
         specifier: ^8.19.0
         version: 8.19.0
@@ -2990,9 +3050,15 @@ importers:
       '@lobechat/canvas':
         specifier: workspace:*
         version: link:../canvas
+      '@lobehub/a2ui':
+        specifier: ^1.7.1
+        version: 1.8.1(@lobehub/charts@6.3.2(@lobehub/ui@6.29.6)(@types/react@19.2.13)(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/ui@6.29.6)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@pierre/highlights':
         specifier: ^0.2.0
         version: 0.2.0
+      katex:
+        specifier: ^0.19.1
+        version: 0.19.1
       pele:
         specifier: ^1.6.0
         version: 1.8.0
@@ -3198,8 +3264,8 @@ importers:
         specifier: workspace:*
         version: link:../business/const
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       query-string:
         specifier: ^9.4.1
         version: 9.5.1
@@ -3262,6 +3328,9 @@ importers:
       '@types/debug':
         specifier: ^4.1.13
         version: 4.1.13
+      model-bank:
+        specifier: workspace:*
+        version: link:../model-bank
 
   packages/conversation-flow:
     dependencies:
@@ -3471,7 +3540,7 @@ importers:
         version: link:../prompts
       '@lobehub/editor':
         specifier: 7.3.2
-        version: 7.3.2(@lobehub/ui@6.27.3)(@types/mdast@4.0.4)(@types/react@19.2.13)(maplibre-gl@5.24.1)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(unified@11.0.5)
+        version: 7.3.2(@lobehub/ui@6.29.6)(@types/mdast@4.0.4)(@types/react@19.2.13)(maplibre-gl@5.24.1)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(unified@11.0.5)
       debug:
         specifier: '*'
         version: 4.4.3(supports-color@10.2.2)
@@ -3681,8 +3750,8 @@ importers:
         specifier: workspace:*
         version: link:../utils
       '@lobehub/icons':
-        specifier: ^6.15.2
-        version: 6.18.0(@lobehub/ui@6.27.3)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: ^6.21.0
+        version: 6.21.0(@lobehub/ui@6.29.6)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@modelcontextprotocol/node':
         specifier: ~2.1.2
         version: 2.1.2(@modelcontextprotocol/server@2.4.0)
@@ -4282,6 +4351,9 @@ importers:
 
   packages/shared-tool-ui:
     dependencies:
+      '@lobechat/const':
+        specifier: workspace:*
+        version: link:../const
       '@lobechat/tool-runtime':
         specifier: workspace:*
         version: link:../tool-runtime
@@ -4289,8 +4361,8 @@ importers:
         specifier: workspace:*
         version: link:../utils
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       anser:
         specifier: ^2.3.5
         version: 2.3.5
@@ -4336,8 +4408,8 @@ importers:
   packages/style-equivalence:
     dependencies:
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       '@playwright/test':
         specifier: ^1.62.1
         version: 1.63.0
@@ -4469,8 +4541,8 @@ importers:
         specifier: workspace:*
         version: link:../business/const
       '@lobehub/a2ui':
-        specifier: ^1.4.0
-        version: 1.4.1(@lobehub/charts@6.3.2(@lobehub/ui@6.27.3)(@types/react@19.2.13)(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/ui@6.27.3)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: ^1.7.1
+        version: 1.8.1(@lobehub/charts@6.3.2(@lobehub/ui@6.29.6)(@types/react@19.2.13)(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/ui@6.29.6)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@lobehub/market-sdk':
         specifier: 0.46.0
         version: 0.46.0(supports-color@10.2.2)(zod@4.6.6)
@@ -4478,8 +4550,8 @@ importers:
         specifier: ^1.19.0
         version: 1.22.0
       '@lobehub/ui':
-        specifier: ^6.27.3
-        version: 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^6.29.2
+        version: 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       '@modelcontextprotocol/client':
         specifier: 2.4.0
         version: 2.4.0(patch_hash=30da141e3b84d3ad8e18fc36fc9e320b23623f34f6a9cffe217613255d4ae401)
@@ -8296,11 +8368,11 @@ packages:
   '@lit/reactive-element@2.1.2':
     resolution: {integrity: sha512-pbCDiVMnne1lYUIaYNN5wrwQXDtHaYtg7YEFPeW+hws6U47WeFvISGUWekPGKWOP1ygrs0ef0o1VJMk1exos5A==}
 
-  '@lobehub/a2ui@1.4.1':
-    resolution: {integrity: sha512-FR7tmeE0tmgH+Fytlh+eqNPGuKE9t+VRacj9b7AtsrDZ2sna/WJpORYBL+F3auXnPLGjQMSNKBgNtUZm9Y2KTA==}
+  '@lobehub/a2ui@1.8.1':
+    resolution: {integrity: sha512-rckzBBKtn6VnyxwBfyU9DQ/sALBsI+1Jy2zy/yvcO2kgsW3dGTNP0XxKJcpn4ap41rYPd1MUiMS2Q8GKZCIZIg==}
     peerDependencies:
       '@lobehub/charts': ^6.3.1
-      '@lobehub/ui': ^6.27.3
+      '@lobehub/ui': ^6.29.2
       lucide-react: ^1.55.0
       maplibre-gl: ^5.0.0
       react: 19.2.7
@@ -8320,7 +8392,7 @@ packages:
   '@lobehub/charts@6.3.2':
     resolution: {integrity: sha512-QKRqh09Gi8aEwUapK/vyDp9tu9yyzO/iQhlUPUkFcsuEvLKVL032yUp4UxWrE4MgGmAAy4o6uatqOK29DQgE4g==}
     peerDependencies:
-      '@lobehub/ui': ^6.27.3
+      '@lobehub/ui': ^6.29.2
       maplibre-gl: ^5.0.0 || ^6.0.0
       react: 19.2.7
       react-dom: 19.2.7
@@ -8344,7 +8416,7 @@ packages:
   '@lobehub/editor@7.3.2':
     resolution: {integrity: sha512-33W04cKXGiAaRghtCYxcLZ8bdos1tl0xqk2K09/mWPCdihKDr7DrXYPUfzAy9DQmwSh960MSzKYLAiedqsiGrQ==}
     peerDependencies:
-      '@lobehub/ui': ^6.27.3
+      '@lobehub/ui': ^6.29.2
       motion: ^13.0.0
       react: 19.2.7
       react-dom: 19.2.7
@@ -8363,10 +8435,10 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  '@lobehub/icons@6.18.0':
-    resolution: {integrity: sha512-naIh0E+AFGeOpQqOV4cQGQtgsikq08v0sDxbgOKf2amrax0qNdDX/uX/WRGlBQfVIudPszK5u7GF0Pn5aOJb5Q==}
+  '@lobehub/icons@6.21.0':
+    resolution: {integrity: sha512-ANEV7R18wYm9rdgFsBItzF/hJeUVbNhjTeZ+xRTqkNTVm8utkSDU77YtByi/TeGmeDo3zi4VUHCtQsBJ7WfbJw==}
     peerDependencies:
-      '@lobehub/ui': ^6.27.3
+      '@lobehub/ui': ^6.29.2
       lucide-react: ^0.469.0 || ^1.0.0
       react: 19.2.7
       react-dom: 19.2.7
@@ -8429,18 +8501,18 @@ packages:
   '@lobehub/tts@6.1.0':
     resolution: {integrity: sha512-xHV5Ipjl4geqQnSwjkdh1RUmmY8DvB3wT20TU9UvM82psyYfDZzZU0X6dwa8MPFmW7oYbe0+15jV4eBFW7NBeA==}
     peerDependencies:
-      '@lobehub/ui': ^6.27.3
+      '@lobehub/ui': ^6.29.2
       react: 19.2.7
       react-dom: 19.2.7
 
-  '@lobehub/ui@6.27.3':
-    resolution: {integrity: sha512-JPklRv2dJFSwhQcdlp0rsmJo9gxUVliUaKubFeTZwgf6IRaqk2NiwVm98V/PCCoNNNDytMH9k65RNMFpunA8eQ==}
+  '@lobehub/ui@6.29.6':
+    resolution: {integrity: sha512-iGPDqpXSB42AVQJqIldwASR3yuAKYmj1J9Wf3jSCnS0yWdLaROIMnWc5SnZSvYvUfaccr4A0S4zQMsrAcvNpSA==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       '@lobehub/fluent-emoji': ^5.0.0
-      '@lobehub/icons': ^6.15.2
+      '@lobehub/icons': ^6.21.0
       '@splinetool/runtime': ^1.12.0
-      motion: ^13.0.0 || ^14.0.0
+      motion: ^13.0.0 || ^14.0.0 || ^15.0.0
       react: 19.2.7
       react-dom: 19.2.7
     peerDependenciesMeta:
@@ -10827,6 +10899,12 @@ packages:
 
   '@radix-ui/rect@1.1.3':
     resolution: {integrity: sha512-JtyZR+mqgBibTo8xea3B6ZRmzZiM/YeVBtUkas6zMuXjAlfIFIW2FgqeM9eLyvEaYX66vr6DJMK+4U6LV0KhNw==}
+
+  '@ramka/react@0.1.0':
+    resolution: {integrity: sha512-m/zSsCGk6LLbZJ0ePi+1LvLEyQVDj7FhPmMdzSD34QfYVNPZ/LqnrUYzoWBZc2OHtbQGEJuYdg8RXjRibqYz9g==}
+    peerDependencies:
+      react: 19.2.7
+      react-dom: 19.2.7
 
   '@react-grab/cli@0.2.0':
     resolution: {integrity: sha512-LVfA+j5cFT0Szd958WRD8W/B8ucCtz4ViiveDKWLqAwBkZFW9VRW1ZvwOUhp/M3SmVPtjDaRkW12GvAuTArP+Q==}
@@ -14166,9 +14244,6 @@ packages:
     resolution: {integrity: sha512-ezmVcLR3xAVp8kYOm4GS45ZLLgIE6SPAFoduLr6hTDajwb3KZ2F46gulK3XpcwRFb5KKGCSezCBAY4Dw4HsyXA==}
     engines: {node: '>=18'}
 
-  colord@2.10.0:
-    resolution: {integrity: sha512-AidJptpBJmjTclAp9BkLwJi0T93fo5epJnbaZslpg6QVzpHjAiveF55mE9AcUJiGMqRHgMDY8soMsQtuNYMHfw==}
-
   colord@2.14.1:
     resolution: {integrity: sha512-oAnRdUZtIoONz9y5JZEM/Ogg4m/eYIvpCvzFZIFOPfraLqVYTmevf61yeIhcLq/9EXztGOwF4O36pCu143BqGw==}
 
@@ -15173,6 +15248,7 @@ packages:
   dts-resolver@2.1.3:
     resolution: {integrity: sha512-bihc7jPC90VrosXNzK0LTE2cuLP6jr0Ro8jk+kMugHReJVLIpHz/xadeq3MhuwyO4TD4OA3L1Q8pBBFRc08Tsw==}
     engines: {node: '>=20.19.0'}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -16143,6 +16219,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
@@ -17317,6 +17394,10 @@ packages:
 
   katex@0.19.0:
     resolution: {integrity: sha512-v6Tznz3zJ7u3niRCoDTsumM2+HA2XXcCu+WAacCeHD2z3p9A9Ks987o5FzfTGBN0e8A0vjEgIDvLbICrXpdw/Q==}
+    hasBin: true
+
+  katex@0.19.1:
+    resolution: {integrity: sha512-jG8uKntjSEcm2EpQOh0XturpPuuC9r3Sq5HLHdsFdWZT27E672SF19QEi+of0/YeOy15lDgRhKvr5614uRrEfA==}
     hasBin: true
 
   kdbush@4.1.0:
@@ -27694,12 +27775,12 @@ snapshots:
     dependencies:
       '@lit-labs/ssr-dom-shim': 1.6.0
 
-  '@lobehub/a2ui@1.4.1(@lobehub/charts@6.3.2(@lobehub/ui@6.27.3)(@types/react@19.2.13)(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/ui@6.27.3)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+  '@lobehub/a2ui@1.8.1(@lobehub/charts@6.3.2(@lobehub/ui@6.29.6)(@types/react@19.2.13)(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/ui@6.29.6)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     dependencies:
       '@a2ui/react': 0.16.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(zod@3.25.76)
       '@a2ui/web_core': 0.16.1
-      '@lobehub/charts': 6.3.2(@lobehub/ui@6.27.3)(@types/react@19.2.13)(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@lobehub/ui': 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@lobehub/charts': 6.3.2(@lobehub/ui@6.29.6)(@types/react@19.2.13)(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@lobehub/ui': 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       lucide-react: 1.86.0(@types/react@19.2.13)(react@19.2.7)
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)
@@ -27719,9 +27800,9 @@ snapshots:
       - preact-render-to-string
       - supports-color
 
-  '@lobehub/charts@6.3.2(@lobehub/ui@6.27.3)(@types/react@19.2.13)(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+  '@lobehub/charts@6.3.2(@lobehub/ui@6.29.6)(@types/react@19.2.13)(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     dependencies:
-      '@lobehub/ui': 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@lobehub/ui': 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       ahooks: 3.10.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       chroma-js: 3.3.0
       date-fns: 4.4.0
@@ -27761,7 +27842,7 @@ snapshots:
 
   '@lobehub/edge-contract@0.2.0': {}
 
-  '@lobehub/editor@7.3.2(@lobehub/ui@6.27.3)(@types/mdast@4.0.4)(@types/react@19.2.13)(maplibre-gl@5.24.1)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(unified@11.0.5)':
+  '@lobehub/editor@7.3.2(@lobehub/ui@6.29.6)(@types/mdast@4.0.4)(@types/react@19.2.13)(maplibre-gl@5.24.1)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(unified@11.0.5)':
     dependencies:
       '@floating-ui/dom': 1.8.0
       '@floating-ui/react': 0.27.20(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -27777,8 +27858,8 @@ snapshots:
       '@lexical/table': 0.42.0
       '@lexical/utils': 0.42.0
       '@lexical/yjs': 0.42.0(yjs@13.6.33)
-      '@lobehub/charts': 6.3.2(@lobehub/ui@6.27.3)(@types/react@19.2.13)(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@lobehub/ui': 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@lobehub/charts': 6.3.2(@lobehub/ui@6.29.6)(@types/react@19.2.13)(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@lobehub/ui': 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       '@pierre/highlights': 0.2.0
       '@xmldom/xmldom': 0.9.12
       ahooks: 3.10.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -27874,9 +27955,9 @@ snapshots:
       - ws
       - zod
 
-  '@lobehub/icons@6.18.0(@lobehub/ui@6.27.3)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+  '@lobehub/icons@6.21.0(@lobehub/ui@6.29.6)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     dependencies:
-      '@lobehub/ui': 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@lobehub/ui': 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       es-toolkit: 1.53.2
       lucide-react: 1.86.0(@types/react@19.2.13)(react@19.2.7)
       polished: 4.3.1
@@ -28034,9 +28115,9 @@ snapshots:
     transitivePeerDependencies:
       - postcss
 
-  '@lobehub/tts@6.1.0(@aws-sdk/credential-provider-node@3.972.83)(@lobehub/ui@6.27.3)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(ws@8.21.3)(zod@4.6.6)':
+  '@lobehub/tts@6.1.0(@aws-sdk/credential-provider-node@3.972.83)(@lobehub/ui@6.29.6)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(ws@8.21.3)(zod@4.6.6)':
     dependencies:
-      '@lobehub/ui': 6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@lobehub/ui': 6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
       es-toolkit: 1.53.2
       lucide-react: 0.469.0(react@19.2.7)
       markdown-to-txt: 2.0.1
@@ -28059,7 +28140,7 @@ snapshots:
       - ws
       - zod
 
-  '@lobehub/ui@6.27.3(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.18.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))':
+  '@lobehub/ui@6.29.6(@lobehub/fluent-emoji@5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@lobehub/icons@6.21.0)(@shikijs/themes@4.4.3)(@splinetool/runtime@1.12.98)(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(date-fns@4.4.0)(micromark-util-types@2.0.2)(micromark@4.0.3(patch_hash=c60385b8a8a0e37b5b4fe922f5b3548144cebbfb662875a6d28ab87dd6810f29)(supports-color@10.2.2))(motion@14.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))':
     dependencies:
       '@base-ui/react': 1.9.0(@types/react@19.2.13)(date-fns@4.4.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@dnd-kit/core': 6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -28072,11 +28153,12 @@ snapshots:
       '@emotion/serialize': 1.3.3
       '@giscus/react': 3.1.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@lobehub/fluent-emoji': 5.0.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@lobehub/icons': 6.18.0(@lobehub/ui@6.27.3)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@lobehub/icons': 6.21.0(@lobehub/ui@6.29.6)(lucide-react@1.86.0(@types/react@19.2.13)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@lobehub/streamdown': 1.4.4(@types/react@19.2.13)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@10.2.2)
       '@mdx-js/mdx': 3.1.1(supports-color@10.2.2)
       '@pierre/diffs': 1.7.1(@shikijs/themes@4.4.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@pierre/highlights': 0.5.2
+      '@ramka/react': 0.1.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@stylexjs/stylex': 0.19.2
       '@tanstack/form-core': 1.33.5
       '@tanstack/react-table': 9.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -28116,7 +28198,7 @@ snapshots:
       remark-rehype: 11.1.2
       unified: 11.0.5
       unist-util-visit: 5.2.0
-      unist-util-visit-parents: 6.0.2
+      unist-util-visit-parents: 6.1.0
       uqr: 0.1.3
       vfile: 6.0.3
       virtua: 0.55.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(vue@3.5.42(typescript@6.0.3))
@@ -30730,6 +30812,11 @@ snapshots:
 
   '@radix-ui/rect@1.1.3': {}
 
+  '@ramka/react@0.1.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+    dependencies:
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
+
   '@react-grab/cli@0.2.0':
     dependencies:
       agent-install: 0.0.6
@@ -30922,7 +31009,7 @@ snapshots:
       semver: 7.8.5
       tinyglobby: 0.2.17
       valibot: 1.5.0(typescript@6.0.3)
-      vite: 8.4.0(@types/node@24.13.4)(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.13)(yaml@2.9.1)
+      vite: 8.4.0(@types/node@24.13.4)(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.13)(yaml@2.8.3)
     optionalDependencies:
       typescript: 6.0.3
       wrangler: 4.130.0(@types/node@24.13.4)
@@ -34185,8 +34272,6 @@ snapshots:
     dependencies:
       color-convert: 3.1.3
       color-string: 2.1.4
-
-  colord@2.10.0: {}
 
   colord@2.14.1: {}
 
@@ -37747,6 +37832,10 @@ snapshots:
     dependencies:
       commander: 15.0.0
 
+  katex@0.19.1:
+    dependencies:
+      commander: 15.0.0
+
   kdbush@4.1.0: {}
 
   keygrip@1.1.0:
@@ -37892,7 +37981,7 @@ snapshots:
       '@radix-ui/react-tooltip': 1.2.16(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@stitches/react': 1.2.8(react@19.2.7)
       '@use-gesture/react': 10.3.1(react@19.2.7)
-      colord: 2.10.0
+      colord: 2.14.1
       dequal: 2.0.3
       merge-value: 1.0.0
       react: 19.2.7
@@ -38444,7 +38533,7 @@ snapshots:
       '@types/mdast': 4.0.4
       escape-string-regexp: 5.0.0
       unist-util-is: 6.0.1
-      unist-util-visit-parents: 6.0.2
+      unist-util-visit-parents: 6.1.0
 
   mdast-util-from-markdown@2.0.3(supports-color@10.2.2):
     dependencies:

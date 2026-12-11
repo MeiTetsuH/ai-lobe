@@ -100,7 +100,7 @@ export const BatchCreateAgentsInspector = memo<
         </>
       )}
       {!isLoading && isSuccess && (
-        <Check className={styles.statusIcon} color={cssVar.colorSuccess} size={14} />
+        <Check className={styles.statusIcon} color={cssVar.colorSuccess} size="1em" />
       )}
     </Flexbox>
   );

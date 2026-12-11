@@ -78,7 +78,7 @@ const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginPar
             padding: 16,
           }}
         >
-          <CheckCircle size={20} style={{ color: 'var(--lobe-success-6)' }} />
+          <CheckCircle size="1em" style={{ color: 'var(--lobe-success-6)' }} />
           <Flexbox gap={4}>
             <span style={{ fontWeight: 600 }}>
               {isComposio || isLobehubSkill

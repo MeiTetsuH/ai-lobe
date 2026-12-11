@@ -1,5 +1,6 @@
 'use client';
 
+import { ICON_SIZE } from '@lobechat/const/iconSize';
 import {
   Alert,
   createStaticStyles,
@@ -79,7 +80,7 @@ const FileCard = memo<FileCardProps>(({ file }) => {
           <Flexbox horizontal align={'center'} className={styles.titleRow} gap={8}>
             <MaterialFileTypeIcon
               filename={file.filename}
-              size={16}
+              size={ICON_SIZE.sm}
               type={'file'}
               variant={'raw'}
             />
@@ -97,7 +98,12 @@ const FileCard = memo<FileCardProps>(({ file }) => {
     <Flexbox className={styles.container} justify={'space-between'}>
       <Flexbox className={styles.cardBody} gap={8}>
         <Flexbox horizontal align={'center'} className={styles.titleRow} gap={8}>
-          <MaterialFileTypeIcon filename={file.filename} size={16} type={'file'} variant={'raw'} />
+          <MaterialFileTypeIcon
+            filename={file.filename}
+            size={ICON_SIZE.sm}
+            type={'file'}
+            variant={'raw'}
+          />
           <div className={styles.title}>{file.filename}</div>
         </Flexbox>
         {file.preview && (

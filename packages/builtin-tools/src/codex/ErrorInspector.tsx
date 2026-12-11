@@ -46,7 +46,7 @@ const ErrorInspector = memo<BuiltinInspectorProps<CodexErrorArgs>>(
         className={cx(inspectorTextStyles.root, styles.root)}
         data-testid="codex-error-inspector"
       >
-        <Icon className={styles.icon} icon={AlertTriangle} size={14} />
+        <Icon className={styles.icon} icon={AlertTriangle} />
         <span
           className={cx(
             styles.message,

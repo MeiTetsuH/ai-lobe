@@ -62,7 +62,7 @@ export const CreateAgentInspector = memo<
       {avatar && <Avatar avatar={avatar} shape={'square'} size={20} title={title || undefined} />}
       {title && <span>{title}</span>}
       {!isLoading && isSuccess && (
-        <Check className={styles.statusIcon} color={cssVar.colorSuccess} size={14} />
+        <Check className={styles.statusIcon} color={cssVar.colorSuccess} size="1em" />
       )}
     </Flexbox>
   );

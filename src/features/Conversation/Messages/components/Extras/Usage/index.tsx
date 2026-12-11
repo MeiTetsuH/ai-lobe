@@ -1,7 +1,4 @@
-import {
-  HETEROGENEOUS_TYPE_LABELS,
-  isRemoteHeterogeneousType,
-} from '@lobechat/heterogeneous-agents';
+import { HETEROGENEOUS_TYPE_LABELS, isExternalAgentType } from '@lobechat/heterogeneous-agents';
 import type { ModelPerformance, ModelUsage } from '@lobechat/types';
 import {
   isServerDefaultHeterogeneousReportedModel,
@@ -27,6 +24,7 @@ import { formatNumber } from '@/utils/format';
 import { contextSelectors, useConversationStore } from '../../../../store';
 import TokenDetail from './UsageDetail';
 import { canShowUsageCost } from './UsageDetail/cost';
+import { usageModelVars } from './vars.stylex';
 
 export const styles = stylex.create({
   container: {
@@ -34,6 +32,17 @@ export const styles = stylex.create({
     color: cssVar.colorTextQuaternary,
     fontVariantNumeric: 'tabular-nums',
     whiteSpace: 'nowrap',
+  },
+  model: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: usageModelVars.iconGap,
+  },
+  modelIcon: {
+    display: 'flex',
+    flexShrink: 0,
+    justifyContent: 'center',
+    width: usageModelVars.iconSlot,
   },
 });
 
@@ -85,9 +94,7 @@ const Usage = memo<UsageProps>(({ model, usage, performance, provider }) => {
   // (or the legacy `lobehub-default` alias); unwrap to the catalog id so this
   // footer matches what the user selected.
   const heteroName =
-    provider && isRemoteHeterogeneousType(provider)
-      ? HETEROGENEOUS_TYPE_LABELS[provider]
-      : undefined;
+    provider && isExternalAgentType(provider) ? HETEROGENEOUS_TYPE_LABELS[provider] : undefined;
 
   return (
     <Flexbox
@@ -104,14 +111,16 @@ const Usage = memo<UsageProps>(({ model, usage, performance, provider }) => {
           TTFT rides in the hover instead of taking a second inline slot — it's a
           diagnostic, not an at-a-glance metric. */}
       <Center horizontal gap={6} style={{ fontSize: 12 }}>
-        <Center horizontal gap={4}>
+        <div {...stylex.props(styles.model)}>
           {heteroName || (
             <>
-              <ModelIcon model={displayModel} type={'mono'} />
+              <span {...stylex.props(styles.modelIcon)}>
+                <ModelIcon model={displayModel} type={'mono'} />
+              </span>
               {modelCard?.displayName || displayModel}
             </>
           )}
-        </Center>
+        </div>
         {!!performance?.tps && (
           <>
             <span>·</span>

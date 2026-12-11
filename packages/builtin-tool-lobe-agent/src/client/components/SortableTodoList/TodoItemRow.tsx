@@ -1,5 +1,6 @@
 'use client';
 
+import { ICON_SIZE } from '@lobechat/const/iconSize';
 import {
   ActionIcon,
   Checkbox,
@@ -133,7 +134,7 @@ const TodoItemRow = memo<TodoItemRowProps>(({ id, placeholder }) => {
       {isProcessing ? (
         <Icon
           icon={CircleArrowRight}
-          size={16}
+          size={ICON_SIZE.md}
           style={{ color: cssVar.colorInfo, cursor: 'pointer', flexShrink: 0 }}
           onClick={handleToggle}
         />

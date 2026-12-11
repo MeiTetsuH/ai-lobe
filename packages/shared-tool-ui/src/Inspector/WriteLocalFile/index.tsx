@@ -62,7 +62,7 @@ export const createWriteLocalFileInspector = (translationKey: string) => {
             <>
               {' '}
               <Text code as={'span'} color={cssVar.colorSuccess} fontSize={12}>
-                <Icon icon={Plus} size={12} />
+                <Icon icon={Plus} />
                 {lineCount}
               </Text>
             </>

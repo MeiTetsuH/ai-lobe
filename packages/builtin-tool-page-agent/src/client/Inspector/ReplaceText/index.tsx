@@ -55,7 +55,7 @@ export const ReplaceTextInspector = memo<BuiltinInspectorProps<ReplaceTextArgs, 
         {hasResult && (
           <>
             <span className={styles.from}>{from}</span>
-            <Icon className={styles.arrow} icon={ArrowRight} size={12} />
+            <Icon className={styles.arrow} icon={ArrowRight} />
             <span className={highlightTextStyles.gold}>
               {to || t('builtins.lobe-page-agent.apiName.replaceText.empty')}
             </span>
