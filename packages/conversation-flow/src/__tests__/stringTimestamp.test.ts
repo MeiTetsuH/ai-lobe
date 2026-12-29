@@ -13,7 +13,9 @@ import type { Message } from '../types/shared';
  * bottom of the list. All ordering sites now coerce through `toTime`.
  */
 const iso = (minutesAgo: number) =>
-  new Date(Date.UTC(2026, 9, 10, 12, 0, 0) - minutesAgo * 60_000).toISOString();
+  new Date(
+    Date.UTC(2026, 9, 10, 12, 0, 0) - minutesAgo * 60_000,
+  ).toISOString() as unknown as number;
 
 const base = (overrides: Partial<Message> & { id: string }): Message =>
   ({

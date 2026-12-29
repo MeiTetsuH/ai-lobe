@@ -83,7 +83,7 @@ describe('chat completion requests', () => {
     });
     const history = messages();
     await chatService.getChatCompletion({ messages: history, model: 'test-model' });
-    const body = JSON.parse(vi.mocked(fetchSSE).mock.calls[0][1].body as string);
+    const body = JSON.parse(vi.mocked(fetchSSE).mock.calls[0][1]!.body as string);
     expect(body.messages[0].content[0].image_url.url).toBe(signedUrl);
     expect(history).toEqual(messages());
   });

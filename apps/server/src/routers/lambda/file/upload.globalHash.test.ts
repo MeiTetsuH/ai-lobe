@@ -46,6 +46,8 @@ vi.mock('@/database/models/file', () => ({
       checkAccessibleHash: mocks.checkAccessibleHash,
       checkHash: mocks.checkHash,
       create: mocks.create,
+      // The file its upload settled into, under the same content hash.
+      findById: vi.fn().mockResolvedValue({ fileHash: 'test-hash' }),
       updateGlobalFile: mocks.updateGlobalFile,
     };
   }),
