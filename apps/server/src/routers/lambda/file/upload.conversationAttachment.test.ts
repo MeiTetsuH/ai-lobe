@@ -38,10 +38,12 @@ vi.mock('@/database/repositories/knowledge', () => ({ KnowledgeRepo: vi.fn() }))
 vi.mock('@/server/services/document', () => ({ DocumentService: vi.fn() }));
 vi.mock('@/database/models/file', () => ({
   FileModel: vi.fn(function () {
+    const findById = vi.fn().mockResolvedValue({ fileHash: 'attachment-hash' });
     return {
       checkAccessibleHash: mocks.checkAccessibleHash,
       checkHash: mocks.checkHash,
       create: mocks.create,
+      findById,
     };
   }),
 }));

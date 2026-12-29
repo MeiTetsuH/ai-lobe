@@ -52,16 +52,6 @@ const mockCreateHeaderWithAuth = vi.hoisted(() =>
   vi.fn(async ({ headers }: { headers: Record<string, string> }) => headers),
 );
 
-// Helper to compute expected date content from SystemDateProvider
-const getCurrentDateContent = () => {
-  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const today = new Date();
-  const year = today.toLocaleString('en-US', { timeZone: tz, year: 'numeric' });
-  const month = today.toLocaleString('en-US', { month: '2-digit', timeZone: tz });
-  const day = today.toLocaleString('en-US', { day: '2-digit', timeZone: tz });
-  return `Current date: ${year}-${month}-${day} (${tz})`;
-};
-
 /**
  * Default mock resolvedAgentConfig for tests
  */
@@ -365,14 +355,15 @@ describe('ChatService', () => {
 
         const calledMessages = getChatCompletionSpy.mock.calls[0][0].messages as any[];
 
-        // System date + (2 history messages + 1 current user message)
+        // System context + (2 history messages + 1 current user message)
         expect(calledMessages).toHaveLength(4);
         expect(calledMessages[0]).toEqual(
           expect.objectContaining({
-            content: expect.stringContaining(getCurrentDateContent()),
+            content: expect.stringContaining('<workspace_context>'),
             role: 'system',
           }),
         );
+        expect(calledMessages[0].content).not.toContain('Current date');
         expect(calledMessages.slice(1)).toEqual([
           expect.objectContaining({ content: 'History 2', role: 'user' }),
           expect.objectContaining({ content: 'Response 2', role: 'assistant' }),
@@ -419,11 +410,11 @@ describe('ChatService', () => {
 
         const calledMessages = getChatCompletionSpy.mock.calls[0][0].messages as any[];
 
-        // System date + current user message only
+        // System context + current user message only
         expect(calledMessages).toHaveLength(2);
         expect(calledMessages[0]).toEqual(
           expect.objectContaining({
-            content: expect.stringContaining(getCurrentDateContent()),
+            content: expect.stringContaining('<workspace_context>'),
             role: 'system',
           }),
         );
@@ -471,11 +462,11 @@ describe('ChatService', () => {
 
         const calledMessages = getChatCompletionSpy.mock.calls[0][0].messages as any[];
 
-        // System date + all original messages
+        // System context + all original messages
         expect(calledMessages).toHaveLength(4);
         expect(calledMessages[0]).toEqual(
           expect.objectContaining({
-            content: expect.stringContaining(getCurrentDateContent()),
+            content: expect.stringContaining('<workspace_context>'),
             role: 'system',
           }),
         );
@@ -643,7 +634,7 @@ describe('ChatService', () => {
           {
             messages: [
               expect.objectContaining({
-                content: expect.stringContaining('Current date:'),
+                content: expect.stringContaining('<workspace_context>'),
                 role: 'system',
               }),
               {
@@ -706,7 +697,7 @@ describe('ChatService', () => {
             enabledSearch: undefined,
             messages: [
               expect.objectContaining({
-                content: expect.stringContaining('Current date:'),
+                content: expect.stringContaining('<workspace_context>'),
                 role: 'system',
               }),
               { content: 'Hello', role: 'user' },
@@ -795,7 +786,7 @@ describe('ChatService', () => {
           {
             messages: [
               expect.objectContaining({
-                content: expect.stringContaining('Current date:'),
+                content: expect.stringContaining('<workspace_context>'),
                 role: 'system',
               }),
               {
@@ -896,7 +887,7 @@ describe('ChatService', () => {
           {
             messages: [
               expect.objectContaining({
-                content: expect.stringContaining('Current date:'),
+                content: expect.stringContaining('<workspace_context>'),
                 role: 'system',
               }),
               {
@@ -1092,7 +1083,7 @@ describe('ChatService', () => {
 
         expect(requestMessages[0]).toEqual(
           expect.objectContaining({
-            content: expect.stringContaining(getCurrentDateContent()),
+            content: expect.stringContaining('<workspace_context>'),
             role: 'system',
           }),
         );
@@ -1176,7 +1167,7 @@ describe('ChatService', () => {
 
         expect(requestMessages[0]).toEqual(
           expect.objectContaining({
-            content: expect.stringContaining('system\n\n' + getCurrentDateContent()),
+            content: expect.stringContaining('system\n\nNative media input capabilities'),
             role: 'system',
           }),
         );
@@ -1228,7 +1219,7 @@ describe('ChatService', () => {
 
         expect(requestMessages[0]).toEqual(
           expect.objectContaining({
-            content: expect.stringContaining('system\n\n' + getCurrentDateContent()),
+            content: expect.stringContaining('system\n\nNative media input capabilities'),
             role: 'system',
           }),
         );

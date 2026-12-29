@@ -2,7 +2,6 @@ import {
   ActivityMemoryItemSchema,
   AddIdentityActionSchema,
   ContextMemoryItemSchema,
-  ExperienceMemoryItemSchema,
   PreferenceMemoryItemSchema,
 } from '@lobechat/memory-user-memory/schemas';
 import type { EvalMemoryFixture } from '@lobechat/types';
@@ -28,7 +27,6 @@ const nativeEvalMemoryFixtureSchema = z
   .object({
     activities: z.array(ActivityMemoryItemSchema.strict()).max(50).optional(),
     contexts: z.array(ContextMemoryItemSchema.strict()).max(50).optional(),
-    experiences: z.array(ExperienceMemoryItemSchema.strict()).max(50).optional(),
     identities: z.array(AddIdentityActionSchema).max(50).optional(),
     persona: z
       .object({ narrative: z.string().max(50_000), tagline: z.string().max(2000).optional() })

@@ -37,7 +37,6 @@ export const SearchUserMemoryInspector = memo<
     (pluginState
       ? (pluginState.activities?.length ?? 0) +
         (pluginState.contexts?.length ?? 0) +
-        (pluginState.experiences?.length ?? 0) +
         (pluginState.identities?.length ?? 0) +
         (pluginState.preferences?.length ?? 0)
       : 0);

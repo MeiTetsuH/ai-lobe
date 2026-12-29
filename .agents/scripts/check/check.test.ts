@@ -19,7 +19,7 @@ import {
   scenarioTestLookup,
   stylelintApplies,
 } from './routing';
-import { filterMergeCommitFiles } from './sizeGate';
+import { mergeOwnFiles } from './sizeGate';
 import type { RepoMount } from './types';
 import { compactVitestOutput } from './vitest';
 
@@ -268,13 +268,27 @@ describe('checkFileSizes', () => {
   });
 });
 
-describe('filterMergeCommitFiles', () => {
-  it('excludes untouched upstream files during a merge commit while keeping ordinary commits whole', () => {
-    const staged = ['packages/model-bank/src/aiModels/qwen/index.ts', 'src/forkPatch.ts'];
-    expect(filterMergeCommitFiles(staged)).toEqual(staged);
-    expect(filterMergeCommitFiles(staged, ['src/forkPatch.ts', 'FORK_MAINTENANCE.md'])).toEqual([
-      'src/forkPatch.ts',
+describe('mergeOwnFiles', () => {
+  const staged = ['src/Resolved.ts', 'src/FromBase.ts', 'src/Mine.ts'];
+
+  it('drops files staged exactly as a merged parent has them', () => {
+    expect(mergeOwnFiles(staged, [['src/Resolved.ts', 'src/Mine.ts', 'src/Other.ts']])).toEqual([
+      'src/Resolved.ts',
+      'src/Mine.ts',
     ]);
+  });
+
+  it('keeps only files that differ from every parent of an octopus merge', () => {
+    expect(
+      mergeOwnFiles(staged, [
+        ['src/Resolved.ts', 'src/Mine.ts'],
+        ['src/Resolved.ts', 'src/FromBase.ts'],
+      ]),
+    ).toEqual(['src/Resolved.ts']);
+  });
+
+  it('keeps every staged file outside a merge', () => {
+    expect(mergeOwnFiles(staged, [])).toEqual(staged);
   });
 });
 

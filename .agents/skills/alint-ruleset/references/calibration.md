@@ -69,12 +69,13 @@ prompt:
 >    **TP** (a real violation the owner would want changed, per the rule text),
 >    **FP** (not a violation — name the exclusion or the misread),
 >    **DUP** (same issue already reported by another finding in the sample).
->    Note repo conventions: UI comes from `@lobehub/ui/base-ui`; styles use `createStaticStyles`
->    - `cssVar`.
->      Report per rule: counts TP/FP/DUP and precision = TP/(TP+FP); one line per finding
->      (index, verdict, 1-sentence reason); the **recurring FP patterns, each phrased as a concrete
->      "do not report X" sentence**; and the 3 most valuable TPs (file:line and what is wrong).
->      Under 900 words.
+>    Follow the `react` skill for UI conventions. New SPA styles use StyleX and lobe-ui tokens.
+>    Account for existing files still on Emotion.
+>
+> Report per rule: counts TP/FP/DUP and precision = TP/(TP+FP); one line per finding
+> (index, verdict, 1-sentence reason); the **recurring FP patterns, each phrased as a concrete
+> "do not report X" sentence**; and the 3 most valuable TPs (file:line and what is wrong).
+> Under 900 words.
 
 For a rule about links or routes, the classifier must check the real router
 (`src/spa/router/*`, redirects in `src/libs/next/config/define-config.ts`) — a link is only a

@@ -131,7 +131,7 @@ describe('ragEvalRouter.runRecordEvaluation', () => {
         },
       ],
       usage: { input_tokens: 5, output_tokens: 4, total_tokens: 9 },
-    } as OpenAI.Responses.Response);
+    } as unknown as OpenAI.Responses.Response);
     mocks.chat.mockImplementation(runtime.chat.bind(runtime));
     mocks.initModelRuntimeFromDB.mockResolvedValue({ chat: mocks.chat });
 

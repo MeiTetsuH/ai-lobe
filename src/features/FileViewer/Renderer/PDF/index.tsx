@@ -1,26 +1,14 @@
 'use client';
 
-import 'react-pdf/dist/Page/AnnotationLayer.css';
-import 'react-pdf/dist/Page/TextLayer.css';
-
 import { Flexbox, Spin } from '@lobehub/ui';
-import { Fragment, memo, useCallback, useState } from 'react';
+import { type ComponentProps, memo } from 'react';
 
 import AsyncError from '@/components/AsyncError';
-import { Document, Page, pdfjs } from '@/libs/pdfjs';
 
 import HighlightLayer from './HighlightLayer';
-import { styles } from './style';
+import PdfDocument from './PdfDocument';
 import { useChunkHighlights } from './useChunkHighlights';
 import { useFetchPDFUrl } from './useFetchPDFUrl';
-import useResizeObserver from './useResizeObserver';
-
-const options = {
-  cMapUrl: `https://registry.npmmirror.com/pdfjs-dist/${pdfjs.version}/files/cmaps/`,
-  standardFontDataUrl: `https://registry.npmmirror.com/pdfjs-dist/${pdfjs.version}/files/standard_fonts/`,
-};
-
-const maxWidth = 1200;
 
 export interface PDFViewerProps {
   fileId: string;
@@ -33,29 +21,26 @@ export interface PDFViewerProps {
   url: string | null;
 }
 
+// A disabled tRPC query still reads its provider. Only library previews mount this component.
+const HighlightedDocument = ({
+  fileId,
+  ...props
+}: ComponentProps<typeof PdfDocument> & { fileId: string }) => {
+  const dataSource = useChunkHighlights(fileId);
+
+  return (
+    <PdfDocument
+      {...props}
+      renderOverlay={(pageNumber, width) => (
+        <HighlightLayer dataSource={dataSource} pageNumber={pageNumber} width={width} />
+      )}
+    />
+  );
+};
+
 const PDFViewer = memo<PDFViewerProps>(({ url, fileId, showChunkHighlights = true }) => {
   const readablePDF = useFetchPDFUrl(url);
-  const [numPages, setNumPages] = useState<number>(0);
-  const [containerRef, setContainerRef] = useState<HTMLElement | null>(null);
-  const [containerWidth, setContainerWidth] = useState<number>();
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  const onResize = useCallback<ResizeObserverCallback>((entries) => {
-    const [entry] = entries;
-
-    if (entry) {
-      setContainerWidth(entry.contentRect.width);
-    }
-  }, []);
-
-  useResizeObserver(containerRef, onResize);
-
-  const onDocumentLoadSuccess = (document: unknown) => {
-    setNumPages((document as { numPages: number }).numPages);
-    setIsLoaded(true);
-  };
-
-  const dataSource = useChunkHighlights(fileId, showChunkHighlights);
+  const loading = <Spin size="large" />;
 
   if (readablePDF.error && !readablePDF.url)
     return (
@@ -71,40 +56,14 @@ const PDFViewer = memo<PDFViewerProps>(({ url, fileId, showChunkHighlights = tru
   if (readablePDF.isLoading)
     return (
       <Flexbox align={'center'} justify={'center'} padding={24}>
-        <Spin size="large" />
+        {loading}
       </Flexbox>
     );
 
-  return (
-    <Flexbox className={styles.container}>
-      <Flexbox
-        align={'center'}
-        className={styles.documentContainer}
-        justify={isLoaded ? undefined : 'center'}
-        padding={24}
-        ref={setContainerRef}
-      >
-        <Document
-          className={styles.document}
-          file={readablePDF.url}
-          loading={<Spin size="large" />}
-          options={options}
-          onLoadSuccess={onDocumentLoadSuccess}
-        >
-          {Array.from({ length: numPages }, (_, index) => {
-            const width = containerWidth ? Math.min(containerWidth, maxWidth) : maxWidth;
-
-            return (
-              <Fragment key={`page_${index + 1}`}>
-                <Page className={styles.page} pageNumber={index + 1} width={width}>
-                  <HighlightLayer dataSource={dataSource} pageNumber={index + 1} width={width} />
-                </Page>
-              </Fragment>
-            );
-          })}
-        </Document>
-      </Flexbox>
-    </Flexbox>
+  return showChunkHighlights ? (
+    <HighlightedDocument file={readablePDF.url} fileId={fileId} loading={loading} />
+  ) : (
+    <PdfDocument file={readablePDF.url} loading={loading} />
   );
 });
 

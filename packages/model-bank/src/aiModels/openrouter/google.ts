@@ -1,7 +1,46 @@
-import type { AIChatModelCard } from '../../types/aiModel';
+import type { AIChatModelCard, AIEmbeddingModelCard } from '../../types/aiModel';
 
 /** Google models served through OpenRouter, kept in list order where `index.ts` spreads them. */
 export const openrouterGoogleModels: AIChatModelCard[] = [
+  {
+    abilities: {
+      audio: true,
+      functionCall: true,
+      reasoning: true,
+      search: true,
+      structuredOutput: true,
+      video: true,
+      vision: true,
+    },
+    contextWindowTokens: 1_048_576,
+    description:
+      'Gemini Helium succeeds Gemini 4 Hydrogen, delivering high intelligence with speed and efficiency for high-volume workloads, parallel subagents, coding, and complex everyday tasks.',
+    displayName: 'Gemini Helium',
+    enabled: true,
+    family: 'gemini',
+    id: 'google/gemini-helium',
+    knowledgeCutoff: '2026-03',
+    maxOutput: 65_536,
+    // https://openrouter.ai/api/v1/models/google/gemini-helium/endpoints
+    pricing: {
+      units: [
+        { name: 'textInput_cacheRead', rate: 0.075, strategy: 'fixed', unit: 'millionTokens' },
+        { name: 'textInput', rate: 1.5, strategy: 'fixed', unit: 'millionTokens' },
+        { name: 'imageInput', rate: 1.5, strategy: 'fixed', unit: 'millionTokens' },
+        { name: 'audioInput', rate: 1.5, strategy: 'fixed', unit: 'millionTokens' },
+        { name: 'textOutput', rate: 7.5, strategy: 'fixed', unit: 'millionTokens' },
+      ],
+    },
+    releasedAt: '2026-12-18',
+    // OpenRouter forwards `thinkingLevel` as `reasoning.effort`, including `minimal` and `xhigh`.
+    // `urlContext` is a Gemini API tool OpenRouter does not proxy, so it is left out.
+    settings: {
+      disabledParams: ['temperature', 'top_p'],
+      reasoningEffort: { default: 'high', levels: ['minimal', 'low', 'medium', 'high', 'xhigh'] },
+      searchImpl: 'params',
+    },
+    type: 'chat',
+  },
   {
     abilities: {
       functionCall: true,
@@ -71,6 +110,44 @@ export const openrouterGoogleModels: AIChatModelCard[] = [
     releasedAt: '2026-11-18',
     // OpenRouter forwards `thinkingLevel` as `reasoning.effort`, including `xhigh`. `urlContext`
     // is a Gemini API tool OpenRouter does not proxy, so it is left out.
+    settings: {
+      disabledParams: ['temperature', 'top_p'],
+      reasoningEffort: { default: 'high', levels: ['low', 'medium', 'high', 'xhigh'] },
+      searchImpl: 'params',
+    },
+    type: 'chat',
+  },
+  {
+    abilities: {
+      audio: true,
+      functionCall: true,
+      reasoning: true,
+      search: true,
+      structuredOutput: true,
+      video: true,
+      vision: true,
+    },
+    contextWindowTokens: 1_048_576,
+    description:
+      'Always redirects to the latest model in the Gemini Neon family on OpenRouter, bringing near-Carbon quality to complex software engineering, knowledge work and science workflows.',
+    displayName: 'Gemini Neon Latest',
+    enabled: false,
+    family: 'gemini',
+    generation: 'gemini-4',
+    id: '~google/gemini-neon-latest',
+    maxOutput: 65_536,
+    // Mirrors google/gemini-4-neon pricing on OpenRouter until the alias routes to a new release.
+    pricing: {
+      units: [
+        { name: 'textInput_cacheRead', rate: 0.15, strategy: 'fixed', unit: 'millionTokens' },
+        { name: 'textInput', rate: 3, strategy: 'fixed', unit: 'millionTokens' },
+        { name: 'imageInput', rate: 3, strategy: 'fixed', unit: 'millionTokens' },
+        { name: 'audioInput', rate: 3, strategy: 'fixed', unit: 'millionTokens' },
+        { name: 'textOutput', rate: 15, strategy: 'fixed', unit: 'millionTokens' },
+        { name: 'textInput_cacheWrite', rate: 0.0833, strategy: 'fixed', unit: 'millionTokens' },
+      ],
+    },
+    releasedAt: '2026-11-18',
     settings: {
       disabledParams: ['temperature', 'top_p'],
       reasoningEffort: { default: 'high', levels: ['low', 'medium', 'high', 'xhigh'] },
@@ -193,5 +270,22 @@ export const openrouterGoogleModels: AIChatModelCard[] = [
       extendParams: ['imageAspectRatio', 'imageResolution'],
     },
     type: 'chat',
+  },
+];
+
+export const openrouterGoogleEmbeddingModels: AIEmbeddingModelCard[] = [
+  {
+    contextWindowTokens: 8192,
+    description:
+      'Gemini Embedding 2 is Google’s multimodal embedding model supporting text, images, documents, audio, and video with flexible output dimensions up to 3,072.',
+    displayName: 'Gemini Embedding 2',
+    id: 'google/gemini-embedding-2',
+    maxDimension: 3072,
+    pricing: {
+      currency: 'USD',
+      units: [{ name: 'textInput', rate: 0.2, strategy: 'fixed', unit: 'millionTokens' }],
+    },
+    releasedAt: '2026-04-22',
+    type: 'embedding',
   },
 ];
