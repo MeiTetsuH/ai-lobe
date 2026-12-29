@@ -817,6 +817,40 @@ describe('Gemini 4 Neon pricing', () => {
   });
 });
 
+describe('OpenRouter deployment alias and embedding cards', () => {
+  it('exposes ~google/gemini-neon-latest with Neon capabilities and pricing', () => {
+    const model = LOBE_DEFAULT_MODEL_LIST.find(
+      (entry) => entry.providerId === 'openrouter' && entry.id === '~google/gemini-neon-latest',
+    );
+    expect(model).toMatchObject({
+      contextWindowTokens: 1_048_576,
+      displayName: 'Gemini Neon Latest',
+      enabled: false,
+      family: 'gemini',
+      generation: 'gemini-4',
+      maxOutput: 65_536,
+      settings: {
+        disabledParams: ['temperature', 'top_p'],
+        reasoningEffort: { default: 'high', levels: ['low', 'medium', 'high', 'xhigh'] },
+        searchImpl: 'params',
+      },
+      type: 'chat',
+    });
+  });
+
+  it('exposes google/gemini-embedding-2 with 8192 context and 3072 maxDimension', () => {
+    const model = LOBE_DEFAULT_MODEL_LIST.find(
+      (entry) => entry.providerId === 'openrouter' && entry.id === 'google/gemini-embedding-2',
+    );
+    expect(model).toMatchObject({
+      contextWindowTokens: 8192,
+      displayName: 'Gemini Embedding 2',
+      maxDimension: 3072,
+      type: 'embedding',
+    });
+  });
+});
+
 describe('reasoning effort declarations', () => {
   it('declares levels on every card and only a default those levels offer', () => {
     const invalid = LOBE_DEFAULT_MODEL_LIST.filter((model) => {

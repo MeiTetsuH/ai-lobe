@@ -1,7 +1,7 @@
 import type { AIChatModelCard } from '../../types/aiModel';
 import { openrouterCnVendorModels } from './cnVendors';
 import { openrouterDecisionModels } from './decision';
-import { openrouterGoogleModels } from './google';
+import { openrouterGoogleEmbeddingModels, openrouterGoogleModels } from './google';
 import { openrouterGpt62Models } from './gpt62';
 import { openrouterGpt63Models } from './gpt63';
 import { openrouterLegacyChatModels } from './legacyChat';
@@ -630,5 +630,6 @@ export const allModels = [
   ...openrouterChatModels,
   ...openrouterLegacyChatModels,
   ...openrouterDecisionModels,
+  ...openrouterGoogleEmbeddingModels,
 ];
 export default allModels;
