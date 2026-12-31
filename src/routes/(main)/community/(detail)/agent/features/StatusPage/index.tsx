@@ -3,7 +3,7 @@
 import { Button, FluentEmoji, Result, Text } from '@lobehub/ui';
 import { CircleAlertIcon, FolderOpenIcon } from 'lucide-react';
 import { memo } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import { ICON_DISPLAY_SIZE } from '@/const/iconSize';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
@@ -39,17 +39,6 @@ const StatusPage = memo<StatusPageProps>(({ status }) => {
             <Button size={'large'} variant="primary" onClick={handleBackToMarket}>
               {t('assistants.status.backToMarket')}
             </Button>
-          }
-          subTitle={
-            <Text fontSize={16} type={'secondary'}>
-              <Trans
-                i18nKey="assistants.status.unpublished.subtitle"
-                ns="discover"
-                components={{
-                  email: <a href="mailto:support@lobehub.com">support@lobehub.com</a>,
-                }}
-              />
-            </Text>
           }
           title={
             <Text fontSize={28} weight={'bold'}>
@@ -96,15 +85,6 @@ const StatusPage = memo<StatusPageProps>(({ status }) => {
               <li>{t(`assistants.status.${statusKey}.reasons.owner`)}</li>
               <li>{t(`assistants.status.${statusKey}.reasons.official`)}</li>
             </ul>
-            <p>
-              <Trans
-                i18nKey="assistants.status.support"
-                ns="discover"
-                components={{
-                  email: <a href="mailto:support@lobehub.com">support@lobehub.com</a>,
-                }}
-              />
-            </p>
           </div>
         }
       />

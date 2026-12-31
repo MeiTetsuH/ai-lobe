@@ -43,7 +43,10 @@ afterEach(() => {
 
 describe('built-in agent prompts', () => {
   it('keep upstream wording under default branding', async () => {
-    const prompts = await loadPrompts();
+    const prompts = await loadPrompts({
+      BRANDING_INBOX_TITLE: 'Lobe AI',
+      BRANDING_NAME: 'LobeHub',
+    });
 
     expect(prompts.inbox).toContain('You are Lobe, an AI Agent');
     expect(prompts.agentBuilder).toContain(

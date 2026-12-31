@@ -12,12 +12,14 @@
  *   as a QR code to scan, next to a copy action.
  */
 
+import { BRANDING_NAME } from '@lobechat/business-const';
+
 export type SocialPlatform = 'x' | 'weibo' | 'instagram' | 'wechat';
 
 export const SOCIAL_PLATFORMS: SocialPlatform[] = ['x', 'weibo', 'instagram', 'wechat'];
 
-/** Identifies LobeHub as the source on every channel. */
-export const SHARE_SIGNATURE = 'via LobeHub';
+/** Identifies the product as the source on every channel. */
+export const SHARE_SIGNATURE = `via ${BRANDING_NAME}`;
 
 /**
  * X's own compose intent. The legacy `twitter.com/intent/tweet` adds a

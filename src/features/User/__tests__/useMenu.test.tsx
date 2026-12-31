@@ -45,7 +45,7 @@ const hasKey = (item: unknown, key: string) =>
   typeof item === 'object' && item !== null && 'key' in item && item.key === key;
 
 describe('useMenu', () => {
-  it('should provide correct menu items when user is logged in with auth', () => {
+  it('should provide correct menu items without official promo/app items when user is logged in with auth', () => {
     act(() => {
       useUserStore.setState({ isSignedIn: true });
     });
@@ -58,13 +58,17 @@ describe('useMenu', () => {
       expect(mainItems?.some((item) => hasKey(item, 'setting'))).toBe(true);
       // 'memory' is gated behind the showMemory nav-layout flag (defaults off)
       expect(mainItems?.some((item) => hasKey(item, 'memory'))).toBe(false);
+      // official cloud promo and desktop app entry are removed
+      expect(mainItems?.some((item) => hasKey(item, 'cloud'))).toBe(false);
+      expect(mainItems?.some((item) => hasKey(item, 'get-app'))).toBe(false);
+      expect(mainItems?.at(-1)).not.toMatchObject({ type: 'divider' });
       // 'logout' is shown when isLoginWithAuth is true
       expect(logoutItems.some((item) => hasKey(item, 'logout'))).toBe(true);
       expect(logoutItems.at(-1)).not.toMatchObject({ type: 'divider' });
     });
   });
 
-  it('should provide correct menu items when user is not logged in', () => {
+  it('should return empty mainItems without dangling dividers when user is not logged in', () => {
     act(() => {
       useUserStore.setState({ isSignedIn: false });
     });
@@ -73,14 +77,12 @@ describe('useMenu', () => {
 
     act(() => {
       const { mainItems, logoutItems } = result.current;
-      // When not logged in, setting and memory should not be shown
-      expect(mainItems?.some((item) => hasKey(item, 'setting'))).toBe(false);
-      expect(mainItems?.some((item) => hasKey(item, 'memory'))).toBe(false);
+      expect(mainItems).toEqual([]);
       expect(logoutItems.some((item) => hasKey(item, 'logout'))).toBe(false);
     });
   });
 
-  it('should not have consecutive dividers in mainItems', () => {
+  it('should not have consecutive or trailing dividers in mainItems', () => {
     act(() => {
       useUserStore.setState({ isSignedIn: true });
     });
@@ -91,13 +93,12 @@ describe('useMenu', () => {
       const { mainItems } = result.current;
       if (!mainItems) return;
 
+      const isDivider = (item: any) => item && typeof item === 'object' && item.type === 'divider';
+
       for (let i = 1; i < mainItems.length; i++) {
-        const prev = mainItems[i - 1];
-        const curr = mainItems[i];
-        const isDivider = (item: any) =>
-          item && typeof item === 'object' && item.type === 'divider';
-        expect(isDivider(prev) && isDivider(curr)).toBe(false);
+        expect(isDivider(mainItems[i - 1]) && isDivider(mainItems[i])).toBe(false);
       }
+      expect(isDivider(mainItems.at(-1))).toBe(false);
     });
   });
 
@@ -114,8 +115,6 @@ describe('useMenu', () => {
     // Settings opens the active space's own settings, not account settings.
     findItem('setting').onClick();
     expect(mockNavigate).toHaveBeenLastCalledWith('/settings');
-
-    findItem('get-app').onClick();
-    expect(mockNavigate).toHaveBeenLastCalledWith('/apps');
+    expect(findItem('get-app')).toBeUndefined();
   });
 });

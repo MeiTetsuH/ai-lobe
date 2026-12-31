@@ -32,9 +32,9 @@ describe('resolveInitialScreen', () => {
         everCompleted: true,
         isMac: true,
         requested: null,
-        saved: DesktopOnboardingScreen.DataMode,
+        saved: DesktopOnboardingScreen.KeepAwake,
       }),
-    ).toBe(DesktopOnboardingScreen.DataMode);
+    ).toBe(DesktopOnboardingScreen.KeepAwake);
   });
 
   it('honours an explicit ?screen= URL parameter over everything else', () => {
@@ -43,7 +43,7 @@ describe('resolveInitialScreen', () => {
         everCompleted: true,
         isMac: true,
         requested: DesktopOnboardingScreen.Welcome,
-        saved: DesktopOnboardingScreen.DataMode,
+        saved: DesktopOnboardingScreen.KeepAwake,
       }),
     ).toBe(DesktopOnboardingScreen.Welcome);
   });

@@ -852,7 +852,9 @@ describe('skillsRuntime', () => {
 
       expect(result.success).toBe(true);
       expect(result.state).toMatchObject({ executionEnv: 'sandbox' });
-      expect(result.content).toContain('update their LobeHub app');
+      expect(result.content).toContain(
+        `update their ${(await import('@lobechat/business-const')).BRANDING_NAME} app`,
+      );
       expect(mocks.executeToolCall).not.toHaveBeenCalled();
       expect(mocks.sandboxService.callTool).toHaveBeenCalledWith(
         'execScript',

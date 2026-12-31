@@ -8,7 +8,6 @@ import { matchRoutes, MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
 import BrandTextLoading from '@/components/Loading/BrandTextLoading';
-import AppsSkeleton from '@/components/Skeleton/Apps';
 import AgentConversationLayoutSkeleton from '@/components/Skeleton/Conversation/AgentLayout';
 import ConversationLayoutSkeleton from '@/components/Skeleton/Conversation/Layout';
 import ConversationSegmentSkeleton from '@/components/Skeleton/Conversation/Segment';
@@ -552,7 +551,6 @@ describe('desktop router shared definition', () => {
       ['/settings/profile', SettingsPageSkeleton],
       ['/settings/provider/all', ProviderSettingsSkeleton],
       ['/settings/provider/openai', ProviderSettingsSkeleton],
-      ['/apps', AppsSkeleton],
       ['/memory', MemorySkeleton],
       ['/resource', ResourceHomeSkeleton],
       ['/resource/drive', ResourceCategorySkeleton],
@@ -660,22 +658,6 @@ describe('desktop router shared definition', () => {
       expect(fallbackTypes?.slice(-2)).toEqual([RouteSegmentSkeleton, RouteSegmentSkeleton]);
     },
   );
-
-  it.each([
-    ['Web', (_pathname: string) => webDesktopRoutes],
-    ['Electron', (pathname: string) => createTabRouter(pathname).routes],
-  ])('%s keeps /apps on the route-segment fallback', (_, getRoutes) => {
-    const matches = matchRoutes(getRoutes('/apps'), '/apps');
-    const fallbackTypes = matches
-      ?.map(
-        ({ route }) =>
-          (route.element as ReactElement<{ fallback?: ReactElement }> | undefined)?.props.fallback
-            ?.type,
-      )
-      .filter(Boolean);
-
-    expect(fallbackTypes?.at(-1)).toBe(RouteSegmentSkeleton);
-  });
 
   it('injects Home only into Electron per-tab content routes', () => {
     const webChildren = createWebMainAreaChildren();

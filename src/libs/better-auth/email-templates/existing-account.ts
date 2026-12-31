@@ -54,6 +54,7 @@ export const getExistingAccountEmailTemplate = (params: {
   const { emailVerified, locale, signInUrl } = params;
   const copy = getCopy(locale);
   const unverified = emailVerified ? '' : copy.unverified;
+  const supportHtml = getEmailSupportHtml();
 
   return {
     html: `
@@ -138,10 +139,14 @@ ${
     </div>
 
     <!-- Footer -->
-    <div style="text-align: center; margin-top: 32px;">
+    <div style="text-align: center; margin-top: 32px;">${
+      supportHtml
+        ? `
       <p style="font-size: 13px; margin: 0 0 8px 0;">
-        ${getEmailSupportHtml()}
-      </p>
+        ${supportHtml}
+      </p>`
+        : ''
+    }
       <p style="color: #a1a1aa; font-size: 13px; margin: 0;">
         ${COPYRIGHT_FULL}
       </p>

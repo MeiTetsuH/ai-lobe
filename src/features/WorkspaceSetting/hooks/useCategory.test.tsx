@@ -119,10 +119,10 @@ describe('workspace settings useCategory', () => {
       (group) => group.key === WorkspaceSettingsGroupKey.System,
     );
 
-    expect(systemGroup?.items.map((item) => item.key)).toEqual([
-      WorkspaceSettingsTabs.Labs,
+    expect(systemGroup?.items.map((item) => item.key)).toEqual([WorkspaceSettingsTabs.Labs]);
+    expect(result.current.flatMap((group) => group.items.map((item) => item.key))).not.toContain(
       WorkspaceSettingsTabs.About,
-    ]);
+    );
     expect(result.current.at(-1)?.key).toBe(WorkspaceSettingsGroupKey.System);
 
     // Account tabs form their own set; Trash stays with the workspace.
@@ -251,10 +251,7 @@ describe('workspace settings useCategory', () => {
       (group) => group.key === WorkspaceSettingsGroupKey.System,
     );
 
-    expect(systemGroup?.items.map((item) => item.key)).toEqual([
-      WorkspaceSettingsTabs.Labs,
-      WorkspaceSettingsTabs.About,
-    ]);
+    expect(systemGroup?.items.map((item) => item.key)).toEqual([WorkspaceSettingsTabs.Labs]);
   });
 
   it('adds OAuth Apps to the viewer System group when the Labs preference is enabled', () => {
@@ -275,7 +272,6 @@ describe('workspace settings useCategory', () => {
     expect(systemGroup?.items.map((item) => item.key)).toEqual([
       WorkspaceSettingsTabs.OAuthApps,
       WorkspaceSettingsTabs.Labs,
-      WorkspaceSettingsTabs.About,
     ]);
   });
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { Download, HomeIcon, Image, Music, Settings, Video } from 'lucide-react';
+import { HomeIcon, Image, Music, Settings, Video } from 'lucide-react';
 import { createElement, type ReactElement } from 'react';
 import type { RouteObject } from 'react-router';
 
@@ -8,7 +8,6 @@ import {
   BusinessDesktopRoutesWithMainLayout,
   BusinessDesktopRoutesWithoutMainLayout,
 } from '@/business/client/BusinessDesktopRoutes';
-import AppsSkeleton from '@/components/Skeleton/Apps';
 import AgentConversationLayoutSkeleton from '@/components/Skeleton/Conversation/AgentLayout';
 import ConversationLayoutSkeleton from '@/components/Skeleton/Conversation/Layout';
 import ConversationSegmentSkeleton from '@/components/Skeleton/Conversation/Segment';
@@ -333,16 +332,6 @@ export const sharedMainAreaChildren: RouteObject[] = [
 
 const createMainAreaChildrenDefinition = (options: MainAreaRouteOptions = {}): RouteObject[] => [
   ...sharedMainAreaChildren,
-
-  // Apps page (personal-only — never mirrored under /:workspaceSlug)
-  {
-    element: dynamicElement(() => import('@/routes/(main)/apps'), 'Desktop > Apps'),
-    errorElement: <ErrorBoundary />,
-    handle: {
-      meta: routeMeta({ icon: Download, Skeleton: AppsSkeleton, titleKey: 'navigation.apps' }),
-    },
-    path: 'apps',
-  },
 
   // Settings routes (personal-only — never mirrored under /:workspaceSlug)
   {

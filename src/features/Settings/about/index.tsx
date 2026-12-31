@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import SettingHeader from '@/features/Settings/features/SettingHeader';
 
 import About from './features/About';
-import Analytics from './features/Analytics';
 
 interface PageProps {
   mobile?: boolean;
@@ -16,7 +15,6 @@ const Page = ({ mobile, showSettingHeader = true }: PageProps) => {
     <>
       {showSettingHeader && <SettingHeader title={t('tab.about')} />}
       <About mobile={mobile} />
-      <Analytics />
     </>
   );
 };

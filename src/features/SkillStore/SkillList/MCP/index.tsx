@@ -16,7 +16,6 @@ import Empty from '../Empty';
 import Loading from '../Loading';
 import MasonicGrid from '../MasonicGrid';
 import VirtuosoLoading from '../VirtuosoLoading';
-import WantMoreSkills from '../WantMoreSkills';
 import { canAutoLoadMore, resolveMCPListFooter } from './utils';
 
 const getPluginKey = (item: DiscoverMcpItem) => item.identifier;
@@ -82,9 +81,6 @@ export const MCPList = memo(() => {
             />
           </Flexbox>
         );
-      }
-      case 'exhausted': {
-        return <WantMoreSkills />;
       }
       default: {
         return <div style={{ height: 16 }} />;

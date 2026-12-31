@@ -20,7 +20,6 @@ import {
   GaugeIcon,
   Gift,
   HandCoins,
-  Info,
   KeyboardIcon,
   KeyIcon,
   Map,
@@ -52,11 +51,7 @@ import { usePermission } from '@/hooks/usePermission';
 import { useElectronStore } from '@/store/electron';
 import { electronSyncSelectors } from '@/store/electron/selectors';
 import { SettingsTabs } from '@/store/global/initialState';
-import {
-  featureFlagsSelectors,
-  serverConfigSelectors,
-  useServerConfigStore,
-} from '@/store/serverConfig';
+import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 import { labPreferSelectors, userProfileSelectors } from '@/store/user/selectors';
 import { WorkspaceSettingsTabs } from '@/types/workspaceSettings';
@@ -118,7 +113,6 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
   // immediately 403s.
   const { allowed: canCreateContent } = usePermission('create_content');
   const enableOAuthApps = useUserStore(labPreferSelectors.enableOAuthApps);
-  const { hideDocs } = useServerConfigStore(featureFlagsSelectors);
   const enableWebhook = useServerConfigStore(serverConfigSelectors.enableWebhook);
   const enableBusinessFeatures = useServerConfigStore(serverConfigSelectors.enableBusinessFeatures);
   const codingPlansTab = useCodingPlansTab();
@@ -441,11 +435,6 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
               key: WorkspaceSettingsTabs.Labs,
               label: tLabs('title'),
             },
-            !hideDocs && {
-              icon: Info,
-              key: WorkspaceSettingsTabs.About,
-              label: t('tab.about'),
-            },
           ].filter(Boolean) as WorkspaceSettingCategoryItem[],
           key: WorkspaceSettingsGroupKey.System,
           scope: 'account',
@@ -463,7 +452,6 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
       canManageWorkspace,
       canViewBilling,
       canCreateContent,
-      hideDocs,
       enableWebhook,
       enableBusinessFeatures,
       codingPlansTab,

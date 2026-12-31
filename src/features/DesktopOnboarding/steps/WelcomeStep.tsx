@@ -23,8 +23,7 @@ const WelcomeStep = memo<WelcomeStepProps>(({ onNext }) => {
   const updateGeneralConfig = useUserStore((s) => s.updateGeneralConfig);
 
   const handleNext = () => {
-    // Enable telemetry by default
-    updateGeneralConfig({ telemetry: true });
+    updateGeneralConfig({ telemetry: false });
     onNext();
   };
 

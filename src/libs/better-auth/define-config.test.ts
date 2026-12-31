@@ -217,6 +217,7 @@ describe('defineConfig', () => {
   });
 
   it('should configure passkeys with the approved origins', async () => {
+    const { BRANDING_NAME } = await import('@lobechat/business-const');
     const { defineConfig } = await import('./define-config');
 
     defineConfig({ plugins: [] });
@@ -225,7 +226,7 @@ describe('defineConfig', () => {
       expect.objectContaining({
         origin: ['https://example.com'],
         rpID: 'example.com',
-        rpName: 'LobeHub',
+        rpName: BRANDING_NAME,
       }),
     );
   });

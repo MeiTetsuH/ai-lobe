@@ -23,7 +23,6 @@ vi.mock('@/features/Electron/TabHost', () => ({
   useSeedTabsOnBoot: () => {},
 }));
 vi.mock('@/features/ResourceManager/DndContextWrapper', () => ({ DndContextWrapper: () => null }));
-vi.mock('@/features/AlertBanner/CloudBanner', () => ({ BANNER_HEIGHT: 0, default: () => null }));
 vi.mock('@/features/RouteMeta', () => ({ RouteMetaBridge: () => null }));
 vi.mock('./style', () => ({ styles: {} }));
 vi.mock('react-router', () => ({ Outlet: () => null }));

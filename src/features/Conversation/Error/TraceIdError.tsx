@@ -1,7 +1,5 @@
-import { SOCIAL_URL } from '@lobechat/business-const';
 import type { ChatMessageError } from '@lobechat/types';
 import { Button, copyToClipboard, cssVar, Flexbox, Icon, toast } from '@lobehub/ui';
-import { DiscordIcon } from '@lobehub/ui/icons';
 import { AlertTriangle, Copy, RotateCw } from 'lucide-react';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -81,22 +79,7 @@ const TraceIdError = memo<TraceIdErrorProps>(
         }
         desc={
           <span>
-            {t(showRetry ? 'unknownError.desc' : 'unknownError.sharedDesc')}{' '}
-            <a
-              href={SOCIAL_URL.discord}
-              rel="noopener noreferrer"
-              target="_blank"
-              style={{
-                alignItems: 'center',
-                color: '#5865F2',
-                display: 'inline-flex',
-                gap: 2,
-                verticalAlign: 'middle',
-              }}
-            >
-              <Icon icon={DiscordIcon} />
-              Discord
-            </a>
+            {t(showRetry ? 'unknownError.desc' : 'unknownError.sharedDesc')}
             {traceId && (
               <>
                 {' · '}

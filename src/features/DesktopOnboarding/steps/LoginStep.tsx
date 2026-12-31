@@ -6,24 +6,16 @@ import { Alert, Button, Center, cssVar, Divider, Flexbox, Icon, Input, Text } fr
 import { Cloud, LogOutIcon, Server, Undo2Icon } from 'lucide-react';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import urlJoin from 'url-join';
 
-import { OFFICIAL_SITE } from '@/const/url';
 import { isDesktop } from '@/const/version';
 import UserInfo from '@/features/User/UserInfo';
 import { useIMECompositionEvent } from '@/hooks/useIMECompositionEvent';
 import { useSignOut } from '@/hooks/useSignOut';
 import { remoteServerService } from '@/services/electron/remoteServer';
-import { electronSystemService } from '@/services/electron/system';
 import { useElectronStore } from '@/store/electron';
 import { setDesktopAutoOidcFirstOpenHandled } from '@/utils/electron/autoOidc';
 
 import LobeMessage from '../components/LobeMessage';
-
-const LEGACY_LOCAL_DB_MIGRATION_GUIDE_URL = urlJoin(
-  OFFICIAL_SITE,
-  '/docs/usage/migrate-from-local-database',
-);
 
 // Login method type
 type LoginMethod = 'cloud' | 'selfhost';
@@ -73,7 +65,6 @@ const LoginStep = memo<LoginStepProps>(({ mode = 'onboarding', onBack, onNext })
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [remoteError, setRemoteError] = useState<string | null>(null);
   const [showEndpoint, setShowEndpoint] = useState(false);
-  const [hasLegacyLocalDb, setHasLegacyLocalDb] = useState(false);
   const [localRemainingSeconds, setLocalRemainingSeconds] = useState<number | null>(null);
   const { compositionProps, isComposingRef } = useIMECompositionEvent();
 
@@ -98,22 +89,6 @@ const LoginStep = memo<LoginStepProps>(({ mode = 'onboarding', onBack, onNext })
   const signOut = useSignOut();
 
   useDataSyncConfig();
-
-  useEffect(() => {
-    if (!isDesktop) return;
-
-    let mounted = true;
-    electronSystemService
-      .hasLegacyLocalDb()
-      .then((value) => {
-        if (mounted) setHasLegacyLocalDb(value);
-      })
-      .catch(() => undefined);
-
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   const isCloudAuthed = !!dataSyncConfig?.active && dataSyncConfig.storageMode === 'cloud';
   const isSelfHostAuthed = !!dataSyncConfig?.active && dataSyncConfig.storageMode === 'selfHost';
@@ -554,19 +529,6 @@ const LoginStep = memo<LoginStepProps>(({ mode = 'onboarding', onBack, onNext })
 
       <Flexbox align={'flex-start'} gap={16} style={{ width: '100%' }} width={'100%'}>
         {renderCloudContent()}
-        <Flexbox horizontal justify={'center'} style={{ width: '100%' }}>
-          {hasLegacyLocalDb && (
-            <Button
-              style={{ padding: 0 }}
-              variant={'link'}
-              onClick={() =>
-                electronSystemService.openExternalLink(LEGACY_LOCAL_DB_MIGRATION_GUIDE_URL)
-              }
-            >
-              {t('screen5.legacyLocalDb.link', 'Migrate legacy local database')}
-            </Button>
-          )}
-        </Flexbox>
         {!showEndpoint ? (
           <Center width={'100%'}>
             <Button

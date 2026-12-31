@@ -1,4 +1,4 @@
-import { imageUrl, OFFICIAL_URL } from '@lobechat/const';
+import { imageUrl } from '@lobechat/const';
 import {
   Center,
   // oxlint-disable-next-line stylex-migration/no-emotion-styles -- AiHeatmaps legend/footer and every descendant's scrollbar get no className
@@ -51,10 +51,6 @@ const styles = stylex.create({
     backgroundColor: cssVar.colorBgLayout,
     backgroundImage: 'none',
     boxShadow: cssVar.boxShadow,
-  },
-  footer: {
-    fontSize: '12px',
-    color: cssVar.colorTextDescription,
   },
   preview: {
     overflowX: 'hidden',
@@ -144,7 +140,6 @@ const Preview = memo(() => {
               <TotalTokens inShare />
             </Grid>
           </Flexbox>
-          <div {...stylex.props(styles.footer)}>{OFFICIAL_URL}</div>
         </Center>
       </div>
     </div>

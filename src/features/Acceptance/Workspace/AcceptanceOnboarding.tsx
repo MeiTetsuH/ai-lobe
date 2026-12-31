@@ -18,11 +18,12 @@ import { useTranslation } from 'react-i18next';
 
 import CommandLine from '@/components/CommandLine';
 import { ICON_DISPLAY_SIZE } from '@/const/iconSize';
-import { CLI_INSTALL_COMMAND } from '@/features/Apps/const';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { densityTokens } from '@/styles/density.stylex';
 
 import { acceptanceHomePath } from '../Viewer/routes';
+
+const CLI_INSTALL_COMMAND = 'npm install -g @lobehub/cli';
 
 const styles = stylex.create({
   description: {

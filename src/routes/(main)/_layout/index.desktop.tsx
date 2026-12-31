@@ -37,7 +37,6 @@ import { usePlatform } from '@/hooks/usePlatform';
 import CmdkLazy from '@/layout/GlobalProvider/CmdkLazy';
 import dynamic from '@/libs/next/dynamic';
 import AppShellSkeleton from '@/spa/BootShell/AppShellSkeleton';
-import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 
 import ClientLlmWaitResume from './ClientLlmWaitResume';
 import DesktopAutoOidcOnFirstOpen from './DesktopAutoOidcOnFirstOpen';
@@ -45,7 +44,6 @@ import GatewayMuxWarmup from './GatewayMuxWarmup';
 import RegisterHotkeys from './RegisterHotkeys';
 import { styles } from './style';
 
-const CloudBanner = dynamic(() => import('@/features/AlertBanner/CloudBanner'));
 const GlobalApprovalNotification = dynamic(() => import('@/features/GlobalApprovalNotification'));
 const WhatsNew = dynamic(() => import('@/features/WhatsNew'));
 
@@ -53,7 +51,6 @@ const tabHostContainer: CSSProperties = { position: 'relative' };
 
 const Layout: FC = () => {
   const { isPWA } = usePlatform();
-  const { showCloudPromotion } = useServerConfigStore(featureFlagsSelectors);
 
   useSeedTabsOnBoot();
   useWindowUrlMirror();
@@ -74,7 +71,6 @@ const Layout: FC = () => {
           <OverlaySnapshotPublisher />
           <OverlayCaptureUploader />
           <OverlayMessageDispatcher />
-          {showCloudPromotion && <CloudBanner />}
         </Suspense>
         <ZoomHUD />
         <LinkHoverStatus />

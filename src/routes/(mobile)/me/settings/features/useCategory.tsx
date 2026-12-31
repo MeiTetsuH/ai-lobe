@@ -11,7 +11,6 @@ import {
   CreditCard,
   Database,
   Gift,
-  Info,
   KeyIcon,
   KeyRound,
   Map,
@@ -61,7 +60,7 @@ export interface CategoryGroup {
 export const useCategory = (): CategoryGroup[] => {
   const navigate = useWorkspaceAwareNavigate();
   const { t } = useTranslation(['setting', 'auth', 'discover', 'subscription']);
-  const { hideDocs, showApiKeyManage, showProvider } = useServerConfigStore(featureFlagsSelectors);
+  const { showApiKeyManage, showProvider } = useServerConfigStore(featureFlagsSelectors);
   const enableBusinessFeatures = useServerConfigStore(serverConfigSelectors.enableBusinessFeatures);
   const codingPlansTab = useCodingPlansTab();
   const enableOAuthApps = useUserStore(labPreferSelectors.enableOAuthApps);
@@ -156,7 +155,6 @@ export const useCategory = (): CategoryGroup[] => {
           key: SettingsTabs.OAuthApps,
           label: t('auth:tab.oauthApps'),
         }),
-      !hideDocs && makeItem({ icon: Info, key: SettingsTabs.About, label: t('setting:tab.about') }),
     ].filter((item): item is CategoryItem => Boolean(item));
 
     return [
@@ -174,7 +172,6 @@ export const useCategory = (): CategoryGroup[] => {
     t,
     enableBusinessFeatures,
     codingPlansTab,
-    hideDocs,
     showApiKeyManage,
     showProvider,
     enableOAuthApps,

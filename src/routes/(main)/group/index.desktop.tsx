@@ -10,7 +10,6 @@ import { useChatStore } from '@/store/chat';
 import Conversation from './features/Conversation';
 import ChatHydration from './features/Conversation/ChatHydration';
 import Portal from './features/Portal';
-import TelemetryNotification from './features/TelemetryNotification';
 
 const ChatPage = memo(() => {
   const activeGroupId = useChatStore((s) => s.activeGroupId);
@@ -30,18 +29,15 @@ const ChatPage = memo(() => {
   }
 
   return (
-    <>
-      <Flexbox
-        horizontal
-        height={'100%'}
-        style={{ overflow: 'hidden', position: 'relative' }}
-        width={'100%'}
-      >
-        <Conversation />
-        <Portal />
-      </Flexbox>
-      <TelemetryNotification mobile={false} />
-    </>
+    <Flexbox
+      horizontal
+      height={'100%'}
+      style={{ overflow: 'hidden', position: 'relative' }}
+      width={'100%'}
+    >
+      <Conversation />
+      <Portal />
+    </Flexbox>
   );
 });
 

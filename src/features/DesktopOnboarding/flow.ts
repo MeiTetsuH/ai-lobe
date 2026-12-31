@@ -17,13 +17,11 @@ const getDesktopOnboardingFlow = (isMac: boolean) =>
         DesktopOnboardingScreen.Login,
         DesktopOnboardingScreen.Permissions,
         DesktopOnboardingScreen.KeepAwake,
-        DesktopOnboardingScreen.DataMode,
       ]
     : [
         DesktopOnboardingScreen.Welcome,
         DesktopOnboardingScreen.Login,
         DesktopOnboardingScreen.KeepAwake,
-        DesktopOnboardingScreen.DataMode,
       ];
 
 export const resolveNextScreen = ({

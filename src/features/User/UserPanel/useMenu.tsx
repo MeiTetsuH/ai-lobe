@@ -1,7 +1,6 @@
-import { LOBE_CHAT_CLOUD, UTM_SOURCE } from '@lobechat/business-const';
 import { isDesktop } from '@lobechat/const';
 import { Flexbox, Hotkey, Icon, Tag } from '@lobehub/ui';
-import { BrainCircuit, Cloudy, Download, HardDriveDownload, LogOut, Settings2 } from 'lucide-react';
+import { BrainCircuit, HardDriveDownload, LogOut, Settings2 } from 'lucide-react';
 import type { PropsWithChildren } from 'react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,15 +8,16 @@ import { useTranslation } from 'react-i18next';
 import useBusinessMenuItems from '@/business/client/features/User/useBusinessMenuItems';
 import { type MenuProps } from '@/components/Menu';
 import { DEFAULT_DESKTOP_HOTKEY_CONFIG } from '@/const/desktop';
-import { OFFICIAL_URL } from '@/const/url';
 import DataImporter from '@/features/DataImporter';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useNavLayout } from '@/hooks/useNavLayout';
-import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/selectors';
 
 import { useNewVersion } from './useNewVersion';
+
+const isDivider = (item: unknown): boolean =>
+  Boolean(item && typeof item === 'object' && 'type' in item && item.type === 'divider');
 
 const NewVersionBadge = memo(
   ({
@@ -46,7 +46,6 @@ const NewVersionBadge = memo(
 export const useMenu = () => {
   const hasNewVersion = useNewVersion();
   const { t } = useTranslation(['common', 'setting', 'auth']);
-  const { showCloudPromotion, hideDocs } = useServerConfigStore(featureFlagsSelectors);
   const [isLogin, isLoginWithAuth] = useUserStore((s) => [
     authSelectors.isLogin(s),
     authSelectors.isLoginWithAuth(s),
@@ -84,36 +83,7 @@ export const useMenu = () => {
       : []),
   ];
 
-  const helps: MenuProps['items'] = [
-    showCloudPromotion && {
-      icon: <Icon icon={Cloudy} />,
-      key: 'cloud',
-      label: (
-        <a
-          href={`${OFFICIAL_URL}?utm_source=${UTM_SOURCE}`}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          {t('userPanel.cloud', { name: LOBE_CHAT_CLOUD })}
-        </a>
-      ),
-    },
-  ].filter(Boolean) as MenuProps['items'];
-
-  const getApp: MenuProps['items'] = [
-    {
-      icon: <Icon icon={Download} />,
-      key: 'get-app',
-      label: t('getApp'),
-      onClick: () => navigate('/apps', { escape: true }),
-    },
-  ];
-
-  const mainItems = [
-    {
-      type: 'divider' as const,
-    },
-
+  const contentItems = [
     ...(isLogin ? settings : []),
     ...businessMenuItems,
     ...(userPanel.showDataImporter && isLogin
@@ -123,21 +93,20 @@ export const useMenu = () => {
             key: 'import',
             label: <DataImporter>{t('importData')}</DataImporter>,
           },
-          {
-            type: 'divider' as const,
-          },
         ]
       : []),
-    ...(!hideDocs ? helps : []),
-    ...getApp,
-  ]
-    .filter(Boolean)
-    // Remove consecutive dividers to prevent double divider lines
-    .filter((item, index, arr) => {
-      if (index === 0) return true;
-      const isDivider = (i: any) => i && typeof i === 'object' && i.type === 'divider';
-      return !(isDivider(item) && isDivider(arr[index - 1]));
-    }) as MenuProps['items'];
+  ].filter(Boolean);
+
+  // Remove consecutive and trailing dividers to prevent double or dangling divider lines
+  const deduplicatedItems = (
+    contentItems.length > 0 ? [{ type: 'divider' as const }, ...contentItems] : []
+  ).filter((item, index, arr) => index === 0 || !(isDivider(item) && isDivider(arr[index - 1])));
+
+  while (deduplicatedItems.length > 0 && isDivider(deduplicatedItems.at(-1))) {
+    deduplicatedItems.pop();
+  }
+
+  const mainItems = deduplicatedItems as MenuProps['items'];
 
   const logoutItems: MenuProps['items'] = isLoginWithAuth
     ? [

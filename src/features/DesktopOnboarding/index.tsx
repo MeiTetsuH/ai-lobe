@@ -12,7 +12,6 @@ import { electronSystemService } from '@/services/electron/system';
 import { resolveNextScreen, resolvePreviousScreen } from './flow';
 import OnboardingContainer from './Layout';
 import { resolveInitialScreen } from './resolveInitialScreen';
-import DataModeStep from './steps/DataModeStep';
 import KeepAwakeStep from './steps/KeepAwakeStep';
 import LoginStep from './steps/LoginStep';
 import PermissionsStep from './steps/PermissionsStep';
@@ -206,9 +205,6 @@ const DesktopOnboardingPage = memo(() => {
       }
       case DesktopOnboardingScreen.KeepAwake: {
         return <KeepAwakeStep onBack={goToPreviousStep} onNext={goToNextStep} />;
-      }
-      case DesktopOnboardingScreen.DataMode: {
-        return <DataModeStep onBack={goToPreviousStep} onNext={goToNextStep} />;
       }
       case DesktopOnboardingScreen.Login: {
         return <LoginStep onBack={goToPreviousStep} onNext={goToNextStep} />;

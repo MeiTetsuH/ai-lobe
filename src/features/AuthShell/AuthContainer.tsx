@@ -1,6 +1,6 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
+import { BRANDING_NAME, BRANDING_URL } from '@lobechat/business-const';
 import { cx, Divider, Flexbox } from '@lobehub/ui';
 import { type FC, type PropsWithChildren } from 'react';
 import { useLocation } from 'react-router';
@@ -21,6 +21,7 @@ const AuthContainer: FC<PropsWithChildren> = ({ children }) => {
   // Pages of an app's own sign-in flow carry the app's icon; its home is not LobeHub's, so
   // the icon links nowhere.
   const app = findAppSignInForAuthPage(pathname, search);
+  const hasLegalLinks = Boolean(BRANDING_URL.terms || BRANDING_URL.privacy);
 
   return (
     <Flexbox className={styles.outerContainer} height={'100%'} padding={8} width={'100%'}>
@@ -60,7 +61,7 @@ const AuthContainer: FC<PropsWithChildren> = ({ children }) => {
             <Divider orientation={'vertical'} style={{ height: 24, marginInline: 8 }} />
             <AuthThemeButton size={18} />
           </Flexbox>
-          <AuthFooterLinks />
+          {hasLegalLinks && <AuthFooterLinks />}
         </Flexbox>
       </Flexbox>
     </Flexbox>

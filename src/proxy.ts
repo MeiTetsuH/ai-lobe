@@ -17,8 +17,6 @@ export const config = {
     '/',
     '/acceptance',
     '/acceptance(.*)',
-    '/apps',
-    '/apps(.*)',
     // Pre-rename Marketplace URLs: the SPA redirects them to `/marketplace`.
     '/community',
     '/community(.*)',

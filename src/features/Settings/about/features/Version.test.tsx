@@ -4,6 +4,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import Version from './Version';
 
+const mocks = vi.hoisted(() => ({
+  hasNewVersion: false,
+  isDesktop: true,
+}));
 const autoUpdateService = vi.hoisted(() => ({
   checkUpdate: vi.fn(),
   getBuildChannel: vi.fn(),
@@ -16,17 +20,19 @@ const rendererOtaService = vi.hoisted(() => ({
 }));
 
 vi.mock('@lobechat/electron-client-ipc', () => ({
-  getElectronIpc: () => ({}),
+  getElectronIpc: () => (mocks.isDesktop ? {} : null),
   useWatchBroadcast: () => {},
 }));
 vi.mock('@/services/electron/autoUpdate', () => ({ autoUpdateService }));
 vi.mock('@/services/electron/rendererOta', () => ({ rendererOtaService }));
 vi.mock('@/components/Branding', () => ({ ProductLogo: () => null }));
-vi.mock('@/features/User/UserPanel/useNewVersion', () => ({ useNewVersion: () => false }));
+vi.mock('@/features/User/UserPanel/useNewVersion', () => ({
+  useNewVersion: () => mocks.hasNewVersion,
+}));
 vi.mock('@/store/global', () => ({
   useGlobalStore: (selector: (s: unknown) => unknown) =>
     selector({
-      latestVersion: undefined,
+      latestVersion: '9.9.9',
       serverVersion: undefined,
       useCheckLatestVersion: () => ({}),
       useCheckServerVersion: () => {},
@@ -61,6 +67,8 @@ const setup = (shell: UpdaterState, core: CoreUpdateStatus) => {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  mocks.isDesktop = true;
+  mocks.hasNewVersion = false;
 });
 
 describe('About › Version update action (desktop)', () => {
@@ -93,5 +101,26 @@ describe('About › Version update action (desktop)', () => {
 
     expect(autoUpdateService.installNow).toHaveBeenCalledTimes(1);
     expect(rendererOtaService.applyNow).not.toHaveBeenCalled();
+  });
+
+  it('renders no official site, changelog, or download links when updater is unsupported', async () => {
+    setup({ stage: 'unsupported' }, coreStatus());
+
+    expect(await screen.findByRole('button', { name: 'updateUnsupported.action' })).toBeDisabled();
+    expect(screen.queryByText('changelog')).toBeNull();
+    expect(screen.queryAllByRole('link')).toHaveLength(0);
+  });
+});
+
+describe('About › Version (web)', () => {
+  it('renders version info without official site, changelog, or manual upgrade links', () => {
+    mocks.isDesktop = false;
+    mocks.hasNewVersion = true;
+
+    render(<Version />);
+
+    expect(screen.queryByText('changelog')).toBeNull();
+    expect(screen.queryByText('upgradeVersion.action')).toBeNull();
+    expect(screen.queryAllByRole('link')).toHaveLength(0);
   });
 });

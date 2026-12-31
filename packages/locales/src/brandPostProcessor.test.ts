@@ -68,6 +68,7 @@ describe('brandPostProcessor', () => {
       const { applyBrandStrings } = await loadWith(ACME);
 
       expect(applyBrandStrings('Ask Lobe AI')).toBe('Ask Acme AI');
+      expect(applyBrandStrings('Use in LobeAI')).toBe('Use in Acme AI');
     });
 
     it('rewrites the product name', async () => {

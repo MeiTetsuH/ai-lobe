@@ -1,7 +1,6 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
-import { Button, confirmModal, Icon, Switch, toast } from '@lobehub/ui';
+import { Button, confirmModal, Icon, toast } from '@lobehub/ui';
 import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
 import { HardDriveDownload } from 'lucide-react';
 import { useCallback } from 'react';
@@ -14,19 +13,15 @@ import { useDataExportItem } from '@/features/DataExporter/useDataExportItem';
 import DataImporter from '@/features/DataImporter';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
 import { useServerConfigStore } from '@/store/serverConfig';
-import { featureFlagsSelectors, serverConfigSelectors } from '@/store/serverConfig/selectors';
+import { serverConfigSelectors } from '@/store/serverConfig/selectors';
 import { useUserStore } from '@/store/user';
-import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 
 const AdvancedActions = () => {
   const { t } = useTranslation(['setting', 'common']);
 
-  const { hideDocs } = useServerConfigStore(featureFlagsSelectors);
   const enableBusinessFeatures = useServerConfigStore(serverConfigSelectors.enableBusinessFeatures);
-  const checked = useUserStore(userGeneralSettingsSelectors.telemetry);
   const transferAgentsFormItems = useTransferAgentsFormItem();
   const resetSettings = useUserStore((s) => s.resetSettings);
-  const updateGeneralConfig = useUserStore((s) => s.updateGeneralConfig);
   const form = useForm();
   const exportItem = useDataExportItem({ enabled: enableBusinessFeatures });
 
@@ -96,29 +91,6 @@ const AdvancedActions = () => {
     title: t('storage.actions.title'),
   };
 
-  const analytics: FormGroupItem = {
-    children: [
-      {
-        children: (
-          <Switch
-            checked={!!checked}
-            onChange={(value) => {
-              updateGeneralConfig({ telemetry: value });
-            }}
-          />
-        ),
-        desc: t('analytics.telemetry.desc', { appName: BRANDING_NAME }),
-        label: (
-          <SettingsSearchAnchor id={'storage-telemetry'}>
-            {t('analytics.telemetry.title')}
-          </SettingsSearchAnchor>
-        ),
-        minWidth: undefined,
-      },
-    ],
-    title: t('analytics.title'),
-  };
-
   const dataMigration: FormGroupItem | undefined = transferAgentsFormItems
     ? {
         children: transferAgentsFormItems,
@@ -131,13 +103,9 @@ const AdvancedActions = () => {
       <Form
         collapsible={false}
         form={form}
+        items={[...(dataMigration ? [dataMigration] : []), system]}
         itemsType={'group'}
         variant={'filled'}
-        items={[
-          ...(hideDocs ? [analytics] : []),
-          ...(dataMigration ? [dataMigration] : []),
-          system,
-        ]}
         {...FORM_STYLE}
       />
       {enableBusinessFeatures && <AccountDeletion />}

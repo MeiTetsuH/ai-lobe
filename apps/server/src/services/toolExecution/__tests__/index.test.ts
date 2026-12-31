@@ -985,7 +985,9 @@ describe('ToolExecutionService', () => {
       expect(callTool).not.toHaveBeenCalled();
       expect(result.success).toBe(false);
       expect((result.error as any)?.code).toBe('MCP_DEVICE_UNAVAILABLE');
-      expect(result.content).toContain('Open the LobeHub desktop app or run `lh connect`');
+      expect(result.content).toContain(
+        `Open the ${(await import('@lobechat/business-const')).BRANDING_NAME} desktop app or run \`lh connect\``,
+      );
     });
 
     it('fails closed when no serverDB is available to apply device visibility', async () => {

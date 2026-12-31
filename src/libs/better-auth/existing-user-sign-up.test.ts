@@ -3,6 +3,7 @@
  *
  * Node keeps the `cookie` header on a constructed Request; the browser-like default strips it.
  */
+import { BRANDING_NAME } from '@lobechat/business-const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -61,7 +62,7 @@ describe('createExistingUserSignUpNotifier', () => {
     expect(mocks.sendMail).toHaveBeenCalledTimes(1);
     const mail = mocks.sendMail.mock.calls[0][0];
     expect(mail.to).toBe('owner@example.com');
-    expect(mail.subject).toBe('This Email Is Already Registered - LobeHub');
+    expect(mail.subject).toBe(`This Email Is Already Registered - ${BRANDING_NAME}`);
     expect(mail.html).toContain('href="https://example.com/signin?email=owner%40example.com"');
     expect(mail.text).toContain('Forgot password');
     expect(mail.text).not.toContain('Resend');
@@ -84,7 +85,7 @@ describe('createExistingUserSignUpNotifier', () => {
     await createExistingUserSignUpNotifier()({ user: createUser() }, signUpRequest(headers));
 
     const mail = mocks.sendMail.mock.calls[0][0];
-    expect(mail.subject).toBe('这个邮箱已注册 LobeHub');
+    expect(mail.subject).toBe(`这个邮箱已注册 ${BRANDING_NAME}`);
     expect(mail.html).toContain('<html lang="zh-CN">');
     expect(mail.text).toContain('忘记密码');
   });
@@ -99,7 +100,7 @@ describe('createExistingUserSignUpNotifier', () => {
     await createExistingUserSignUpNotifier()({ user: createUser() }, signUpRequest(headers));
 
     expect(mocks.sendMail.mock.calls[0][0].subject).toBe(
-      'This Email Is Already Registered - LobeHub',
+      `This Email Is Already Registered - ${BRANDING_NAME}`,
     );
   });
 

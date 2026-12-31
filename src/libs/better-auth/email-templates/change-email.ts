@@ -22,6 +22,8 @@ export const getChangeEmailVerificationTemplate = (params: {
       ? `${expiresInHours} hour${expiresInHours > 1 ? 's' : ''}`
       : `${expiresInSeconds / 60} minutes`;
 
+  const supportHtml = getEmailSupportHtml();
+
   return {
     html: `
 <!DOCTYPE html>
@@ -99,10 +101,14 @@ export const getChangeEmailVerificationTemplate = (params: {
     </div>
 
     <!-- Footer -->
-    <div style="text-align: center; margin-top: 32px;">
+    <div style="text-align: center; margin-top: 32px;">${
+      supportHtml
+        ? `
       <p style="font-size: 13px; margin: 0 0 8px 0;">
-        ${getEmailSupportHtml()}
-      </p>
+        ${supportHtml}
+      </p>`
+        : ''
+    }
       <p style="color: #a1a1aa; font-size: 13px; margin: 0;">
         ${COPYRIGHT_FULL}
       </p>
@@ -112,6 +118,13 @@ export const getChangeEmailVerificationTemplate = (params: {
 </html>
     `,
     subject: `Confirm Your New Email - ${BRANDING_NAME}`,
-    text: `You requested to change your ${BRANDING_NAME} account email. Please confirm by clicking this link: ${url}\n\nThis link will expire in ${expirationText}.\n\nIf you didn't request this change, you can safely ignore this email.\n\n${getEmailSupportText()}`,
+    text: [
+      `You requested to change your ${BRANDING_NAME} account email. Please confirm by clicking this link: ${url}`,
+      `This link will expire in ${expirationText}.`,
+      "If you didn't request this change, you can safely ignore this email.",
+      getEmailSupportText(),
+    ]
+      .filter(Boolean)
+      .join('\n\n'),
   };
 };

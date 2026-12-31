@@ -8,7 +8,6 @@ import MobileContentLayout from '@/components/server/MobileNavLayout';
 import { useCategory } from '@/features/AgentSetting/AgentCategory/useCategory';
 import AgentSettings from '@/features/AgentSetting/AgentSettings';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
-import Footer from '@/features/Setting/Footer';
 import { usePermission } from '@/hooks/usePermission';
 import MobileHeader from '@/routes/(mobile)/chat/settings/_layout/Header';
 import { useAgentStore } from '@/store/agent';
@@ -66,7 +65,6 @@ export default memo(() => {
         onConfigChange={updateAgentConfig}
         onMetaChange={updateAgentMeta}
       />
-      <Footer />
     </MobileContentLayout>
   );
 });

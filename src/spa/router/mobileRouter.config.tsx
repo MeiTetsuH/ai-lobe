@@ -1,15 +1,13 @@
 'use client';
 
-import { BotIcon, Download, HomeIcon, Settings, ShapesIcon } from 'lucide-react';
+import { BotIcon, HomeIcon, Settings, ShapesIcon } from 'lucide-react';
 import type { RouteObject } from 'react-router';
 
 import {
   BusinessMobileRoutesWithMainLayout,
   BusinessMobileRoutesWithoutMainLayout,
 } from '@/business/client/BusinessMobileRoutes';
-import AppsSkeleton from '@/components/Skeleton/Apps';
 import CommunityListSkeleton from '@/components/Skeleton/CommunityList';
-import { delayed } from '@/components/Skeleton/Delayed';
 import { MarketplaceCatalogSkeleton } from '@/components/Skeleton/MarketplaceCatalog';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { acceptanceRouteMeta } from '@/features/Acceptance/routeMeta';
@@ -342,16 +340,6 @@ export const mobileRoutes: RouteObject[] = [
   {
     children: [
       ...sharedMainAreaChildren,
-
-      // Apps page (personal-only — never mirrored under /:workspaceSlug)
-      {
-        element: dynamicElement(() => import('@/routes/(main)/apps'), 'Mobile > Apps', {
-          fallback: delayed(<AppsSkeleton />),
-        }),
-        errorElement: <ErrorBoundary />,
-        handle: { meta: routeMeta({ icon: Download, titleKey: 'navigation.apps' }) },
-        path: 'apps',
-      },
 
       // Settings routes (personal-only — never mirrored under /:workspaceSlug)
       {

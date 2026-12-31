@@ -1,6 +1,5 @@
 'use client';
 
-import { SOCIAL_URL } from '@lobechat/business-const';
 import { createStaticStyles, Flexbox, Icon, Tabs, type TabsItem, Tag } from '@lobehub/ui';
 import {
   BookOpenIcon,
@@ -179,31 +178,24 @@ const Nav = memo<NavProps>(
     ) : (
       <Flexbox horizontal align={'center'} className={styles.nav} justify={'space-between'}>
         {nav}
-        {!inModal && (
+        {!inModal && github?.url && (
           <Flexbox
             horizontal
             flex="none"
             gap={12}
             style={{ marginInlineStart: 12, whiteSpace: 'nowrap' }}
           >
-            <a className={styles.link} href={SOCIAL_URL.discord} rel="noreferrer" target="_blank">
-              {t('mcp.details.nav.needHelp')}
+            <a className={styles.link} href={github.url} rel="noreferrer" target="_blank">
+              {t('mcp.details.nav.viewSourceCode')}
             </a>
-            {github?.url && (
-              <>
-                <a className={styles.link} href={github.url} rel="noreferrer" target="_blank">
-                  {t('mcp.details.nav.viewSourceCode')}
-                </a>
-                <a
-                  className={styles.link}
-                  href={urlJoin(github.url, 'issues')}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  {t('mcp.details.nav.reportIssue')}
-                </a>
-              </>
-            )}
+            <a
+              className={styles.link}
+              href={urlJoin(github.url, 'issues')}
+              rel="noreferrer"
+              target="_blank"
+            >
+              {t('mcp.details.nav.reportIssue')}
+            </a>
           </Flexbox>
         )}
       </Flexbox>

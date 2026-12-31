@@ -68,29 +68,25 @@ afterEach(() => {
 });
 
 describe('AdvancedActions', () => {
-  it('does not duplicate analytics when About settings are visible', () => {
+  it('does not render analytics when hideDocs is false', () => {
     render(<AdvancedActions />, { wrapper: createWrapper(false) });
 
     expect(screen.queryByText('analytics.title')).toBeNull();
+    expect(screen.queryByText('analytics.telemetry.title')).toBeNull();
     expect(screen.getByText('storage.actions.title')).toBeDefined();
   });
 
-  it('shows telemetry as a fallback when About settings are hidden', () => {
-    const updateGeneralConfig = vi.fn();
-
+  it('does not render analytics or telemetry toggle even when hideDocs is true', () => {
     useUserStore.setState({
       settings: { general: { telemetry: true } },
-      updateGeneralConfig,
     });
 
     render(<AdvancedActions />, { wrapper: createWrapper(true) });
 
-    expect(screen.getByText('analytics.title')).toBeDefined();
-    expect(screen.getByText('analytics.telemetry.title')).toBeDefined();
-
-    fireEvent.click(screen.getByRole('switch'));
-
-    expect(updateGeneralConfig).toHaveBeenCalledWith({ telemetry: false });
+    expect(screen.queryByText('analytics.title')).toBeNull();
+    expect(screen.queryByText('analytics.telemetry.title')).toBeNull();
+    expect(screen.queryByRole('switch')).toBeNull();
+    expect(screen.getByText('storage.actions.title')).toBeDefined();
   });
 
   it('starts a background export and shows it as running', async () => {

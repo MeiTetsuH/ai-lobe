@@ -6,6 +6,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import SocialShare from '.';
+import { SHARE_SIGNATURE } from './socialShare';
 
 const mocks = vi.hoisted(() => ({
   copyToClipboard: vi.fn(),
@@ -77,7 +78,7 @@ describe('SocialShare', () => {
     const [href, target, features] = open.mock.calls[0];
     expect(String(href)).toMatch(/^https:\/\/x\.com\/intent\/post\?/);
     expect(new URL(String(href)).searchParams.get('text')).toBe(
-      `My topic via LobeHub\n${shareUrl}`,
+      `My topic ${SHARE_SIGNATURE}\n${shareUrl}`,
     );
     expect(target).toBe('_blank');
     expect(features).toBe('noopener,noreferrer');
@@ -103,7 +104,7 @@ describe('SocialShare', () => {
     await waitFor(() => expect(mocks.copyToClipboard).toHaveBeenCalledTimes(1));
     const copied = mocks.copyToClipboard.mock.calls[0][0] as string;
     expect(copied).toContain('My topic');
-    expect(copied).toContain('via LobeHub');
+    expect(copied).toContain(SHARE_SIGNATURE);
     expect(copied.endsWith(shareUrl)).toBe(true);
     expect(mocks.toastSuccess).toHaveBeenCalledWith('shareModal.social.instagram.copied');
 
@@ -147,7 +148,7 @@ describe('SocialShare', () => {
 
     fireEvent.click(screen.getByText('shareModal.social.copyText'));
     await waitFor(() => expect(mocks.copyToClipboard).toHaveBeenCalledTimes(2));
-    expect(mocks.copyToClipboard.mock.calls[1][0]).toContain('via LobeHub');
+    expect(mocks.copyToClipboard.mock.calls[1][0]).toContain(SHARE_SIGNATURE);
 
     // Pressing it again folds the panel.
     fireEvent.click(tile('wechat'));

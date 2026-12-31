@@ -43,8 +43,7 @@ const StatusPage = memo<StatusPageProps>(({ status }) => {
           subTitle={
             <Text fontSize={16} type={'secondary'}>
               {t('groupAgents.status.unpublished.subtitle', {
-                defaultValue:
-                  'This group agent is under review. Please contact support@lobehub.com if you have questions.',
+                defaultValue: 'This group agent is under review.',
               })}
             </Text>
           }

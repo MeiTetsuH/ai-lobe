@@ -98,8 +98,11 @@ describe('settings useCategory', () => {
       SettingsTabs.Memory,
       SettingsTabs.Referral,
     ]);
-    // Diagnostics is desktop-only.
-    expect(groupKeys(SettingsGroupKey.System)).toEqual([SettingsTabs.Labs, SettingsTabs.About]);
+    // Diagnostics is desktop-only; About is hidden from the sidebar.
+    expect(groupKeys(SettingsGroupKey.System)).toEqual([SettingsTabs.Labs]);
+    expect(result.current.flatMap((group) => group.items.map((item) => item.key))).not.toContain(
+      SettingsTabs.About,
+    );
 
     // The personal subscription is the personal space's, like a workspace's.
     expect(groupKeys(SettingsGroupKey.Subscription)).toEqual([

@@ -52,10 +52,6 @@ vi.mock('./features/Portal', () => ({
   default: () => <div data-testid="portal" />,
 }));
 
-vi.mock('./features/TelemetryNotification', () => ({
-  default: () => <div data-testid="telemetry-notification" />,
-}));
-
 const LocationProbe = () => {
   const location = useLocation();
 

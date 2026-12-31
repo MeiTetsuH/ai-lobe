@@ -10,7 +10,6 @@ import { useChatStore } from '@/store/chat';
 
 import Conversation from './features/Conversation';
 import ChatHydration from './features/Conversation/ChatHydration';
-import TelemetryNotification from './features/TelemetryNotification';
 
 const ChatPage = memo(() => {
   const { topicId: urlTopicId } = useParams<{ topicId?: string }>();
@@ -27,17 +26,14 @@ const ChatPage = memo(() => {
     urlTopicId && popup ? (
       <TopicInPopupGuard popup={popup} />
     ) : (
-      <>
-        <Flexbox
-          horizontal
-          height={'100%'}
-          style={{ overflow: 'hidden', position: 'relative' }}
-          width={'100%'}
-        >
-          <Conversation />
-        </Flexbox>
-        <TelemetryNotification mobile={false} />
-      </>
+      <Flexbox
+        horizontal
+        height={'100%'}
+        style={{ overflow: 'hidden', position: 'relative' }}
+        width={'100%'}
+      >
+        <Conversation />
+      </Flexbox>
     );
 
   return (

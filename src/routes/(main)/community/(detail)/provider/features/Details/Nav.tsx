@@ -1,26 +1,18 @@
 'use client';
 
-import { BRANDING_PROVIDER, SOCIAL_URL } from '@lobechat/business-const';
+import { BRANDING_PROVIDER } from '@lobechat/business-const';
 import { Flexbox, Icon, Tabs } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { BookOpenIcon, BrainCircuitIcon, ListIcon, SquareArrowOutUpRight } from 'lucide-react';
+import { BookOpenIcon, BrainCircuitIcon, ListIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import urlJoin from 'url-join';
 
-import { GITHUB, GITHUB_ISSUES } from '@/const/url';
 import { ProviderNavKey } from '@/types/discover';
 
 import { useDetailContext } from '../DetailProvider';
 
 const styles = stylex.create({
-  link: {
-    display: 'inline-flex',
-    gap: '4px',
-    alignItems: 'center',
-    color: { 'default': cssVar.colorTextDescription, ':hover': cssVar.colorInfo },
-  },
   nav: {
     borderBlockEndWidth: '1px',
     borderBlockEndStyle: 'solid',
@@ -82,37 +74,6 @@ const Nav = memo<NavProps>(({ mobile, setActiveTab, activeTab = ProviderNavKey.O
       justify={'space-between'}
     >
       {nav}
-      <Flexbox
-        horizontal
-        flex="none"
-        gap={12}
-        style={{ marginInlineStart: 12, whiteSpace: 'nowrap' }}
-      >
-        <a
-          {...stylex.props(styles.link)}
-          href={SOCIAL_URL.discord}
-          rel="noreferrer"
-          target="_blank"
-        >
-          {t('mcp.details.nav.needHelp')}
-          <Icon icon={SquareArrowOutUpRight} />
-        </a>
-        {identifier && (
-          <a
-            {...stylex.props(styles.link)}
-            href={urlJoin(GITHUB, 'tree/main/src/config/modelProviders', `${identifier}.ts`)}
-            rel="noreferrer"
-            target="_blank"
-          >
-            {t('mcp.details.nav.viewSourceCode')}
-            <Icon icon={SquareArrowOutUpRight} />
-          </a>
-        )}
-        <a {...stylex.props(styles.link)} href={GITHUB_ISSUES} rel="noreferrer" target="_blank">
-          {t('mcp.details.nav.reportIssue')}
-          <Icon icon={SquareArrowOutUpRight} />
-        </a>
-      </Flexbox>
     </Flexbox>
   );
 });

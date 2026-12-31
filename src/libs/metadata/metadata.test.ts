@@ -1,8 +1,10 @@
 // @vitest-environment node
 import type * as BusinessConst from '@lobechat/business-const';
-import { BRANDING_NAME } from '@lobechat/business-const';
+import { BRANDING_NAME, ORG_NAME } from '@lobechat/business-const';
 import { OG_URL } from '@lobechat/const';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import { isCustomORG } from '@/const/version';
 
 import { Meta } from './metadata';
 
@@ -90,7 +92,7 @@ describe('Metadata', () => {
         title: 'Twitter Title',
         description: 'Twitter description',
         images: ['https://twitter-image.com'],
-        site: '@lobehub',
+        site: isCustomORG ? `@${ORG_NAME}` : '@lobehub',
         url: 'https://example.com/twitter',
       });
     });
@@ -159,7 +161,10 @@ describe('Metadata default description and branding', () => {
   });
 
   it('keeps the existing wording under default branding', async () => {
-    const result = (await loadMeta()).generate({ title: 'Home', url: 'https://example.com' });
+    const result = (await loadMeta({ BRANDING_NAME: 'LobeHub', ORG_NAME: 'LobeHub' })).generate({
+      title: 'Home',
+      url: 'https://example.com',
+    });
 
     expect(result.description).toContain(
       'LobeChat offers you the best ChatGPT, OLLaMA, Gemini, Claude WebUI user experience',

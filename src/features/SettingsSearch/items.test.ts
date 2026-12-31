@@ -127,6 +127,16 @@ describe('settings search index', () => {
       expect.arrayContaining(['knowledge base']),
     );
   });
+
+  it('does not expose About tab or telemetry search entries', () => {
+    expect(TAB_SEARCH_EN_KEYWORDS[SettingsTabs.About]).toBeUndefined();
+    expect(TAB_SEARCH_KEYWORDS_KEYS[SettingsTabs.About]).toBeUndefined();
+    expect(SETTINGS_SEARCH_ITEMS.some((item) => item.tab === SettingsTabs.About)).toBe(false);
+    expect(SETTINGS_SEARCH_ITEMS.some((item) => item.anchor === 'about-update-channel')).toBe(
+      false,
+    );
+    expect(SETTINGS_SEARCH_ITEMS.some((item) => item.anchor === 'storage-telemetry')).toBe(false);
+  });
 });
 
 describe('settings search after the Marketplace migration', () => {

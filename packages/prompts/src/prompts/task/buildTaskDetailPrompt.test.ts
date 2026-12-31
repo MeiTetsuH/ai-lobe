@@ -1,3 +1,4 @@
+import { DEFAULT_INBOX_TITLE } from '@lobechat/const';
 import type { TaskDetailData } from '@lobechat/types';
 import { describe, expect, it } from 'vitest';
 
@@ -24,7 +25,7 @@ describe('buildTaskDetailPrompt', () => {
     expect(result).not.toContain('<high_priority_instruction>');
   });
 
-  it('includes default Lobe AI assignee hint when provided', () => {
+  it('includes default assignee hint when provided', () => {
     const result = buildTaskDetailPrompt(
       {
         defaultAssigneeAgentId: 'agt_inbox',
@@ -34,7 +35,7 @@ describe('buildTaskDetailPrompt', () => {
     );
 
     expect(result).toContain('<task_manager_defaults>');
-    expect(result).toContain('Default Lobe AI agent id: agt_inbox');
+    expect(result).toContain(`Default ${DEFAULT_INBOX_TITLE} agent id: agt_inbox`);
     expect(result).toContain('Use this id as assigneeAgentId');
   });
 

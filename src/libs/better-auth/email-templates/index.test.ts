@@ -1,5 +1,8 @@
 import type * as BusinessConst from '@lobechat/business-const';
+import { BRANDING_LOGO_URL, BRANDING_NAME } from '@lobechat/business-const';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import { isCustomBranding } from '@/const/version';
 
 import {
   getChangeEmailVerificationTemplate,
@@ -46,21 +49,33 @@ const templates = [
 
 describe('email templates', () => {
   it.each(templates)(
-    'includes support email and Discord links in HTML and plain text',
+    'omits official support email, Discord links, empty support paragraph, and trailing newlines',
     (template) => {
-      expect(template.html).toContain('href="mailto:support@lobehub.com"');
-      expect(template.html).toContain('https://discord.gg/');
-      expect(template.text).toContain('support@lobehub.com');
-      expect(template.text).toContain('https://discord.gg/');
+      expect(template.html).not.toContain('support@lobehub.com');
+      expect(template.html).not.toContain('discord.gg');
+      expect(template.html).not.toContain('<p style="font-size: 13px; margin: 0 0 8px 0;">');
+      expect(template.text).not.toContain('support@lobehub.com');
+      expect(template.text).not.toContain('discord.gg');
+      expect(template.text).not.toMatch(/\n\n$/);
     },
   );
 
-  it.each(templates)("shows LobeHub's icon before the brand name, not an emoji", (template) => {
-    expect(template.html).toContain(
-      '<img src="https://hub-apac-1.lobeobjects.space/lobehub-desktop-icon.png"',
-    );
-    expect(template.html).not.toContain('🤯');
-  });
+  it.each(templates)(
+    'renders the active brand header without an emoji or empty image',
+    (template) => {
+      expect(template.html).toContain(BRANDING_NAME);
+      expect(template.html).not.toContain('🤯');
+      expect(template.html).not.toContain('<img src=""');
+
+      if (isCustomBranding && !BRANDING_LOGO_URL) {
+        expect(template.html).not.toContain('lobehub-desktop-icon');
+      } else {
+        expect(template.html).toContain(
+          `<img src="${BRANDING_LOGO_URL || 'https://hub-apac-1.lobeobjects.space/lobehub-desktop-icon.png'}"`,
+        );
+      }
+    },
+  );
 });
 
 describe('email templates under custom branding', () => {

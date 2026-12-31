@@ -76,6 +76,7 @@ describe('mobile settings useCategory', () => {
 
     expect(provider).toBeDefined();
     expect(keys).not.toContain(SettingsTabs.OAuthApps);
+    expect(keys).not.toContain(SettingsTabs.About);
 
     provider?.onClick?.();
 

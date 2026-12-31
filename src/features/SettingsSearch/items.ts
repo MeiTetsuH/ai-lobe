@@ -59,7 +59,6 @@ export interface SettingsSearchItem {
 // Keyed by `SettingsSearchTab` values. Typed as `string`: the two tab enums
 // share values ('about', 'skill', …), which TypeScript rejects as record keys.
 export const TAB_SEARCH_EN_KEYWORDS: Partial<Record<string, string[]>> = {
-  [SettingsTabs.About]: ['about', 'version', 'changelog', 'feedback', 'help'],
   [SettingsTabs.Advanced]: ['advanced', 'developer', 'diagnostics'],
   [SettingsTabs.APIKey]: ['api', 'api key', 'apikey', 'token', 'secret', 'personal key'],
   [SettingsTabs.Labels]: ['label', 'labels', 'tag', 'tags', 'group', 'grouping'],
@@ -211,7 +210,6 @@ export const TAB_SEARCH_EN_KEYWORDS: Partial<Record<string, string[]>> = {
  * carries its own synonym set, layered on top of TAB_SEARCH_EN_KEYWORDS.
  */
 export const TAB_SEARCH_KEYWORDS_KEYS: Partial<Record<string, string>> = {
-  [SettingsTabs.About]: 'settingsSearch.tabKeywords.about',
   [SettingsTabs.Advanced]: 'settingsSearch.tabKeywords.advanced',
   [SettingsTabs.APIKey]: 'settingsSearch.tabKeywords.apikey',
   [SettingsTabs.Appearance]: 'settingsSearch.tabKeywords.appearance',
@@ -571,15 +569,6 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
     tab: SettingsTabs.SystemTools,
     visible: (ctx) => ctx.isDesktop && ctx.isWindows,
   },
-  // About
-  {
-    anchor: 'about-update-channel',
-    descKey: 'tab.advanced.updateChannel.desc',
-    keywords: ['update', 'version', 'canary', 'stable'],
-    labelKey: 'tab.advanced.updateChannel.title',
-    tab: SettingsTabs.About,
-    visible: (ctx) => ctx.isDesktop,
-  },
   // Labs — derived from the LAB_FEATURES catalog the page renders, so a new
   // lab flag becomes searchable without a second registration. Anchors use
   // `labs-${flag}`, matching the SettingsSearchAnchor wrap on each toggle.
@@ -675,13 +664,6 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
     keywords: ['reset', 'clear', 'delete', 'danger'],
     labelKey: 'danger.reset.title',
     tab: SettingsTabs.Storage,
-  },
-  {
-    anchor: 'storage-telemetry',
-    keywords: ['telemetry', 'analytics', 'privacy', 'tracking'],
-    labelKey: 'analytics.telemetry.title',
-    tab: SettingsTabs.Storage,
-    visible: (ctx) => ctx.hideDocs,
   },
   {
     anchor: 'storage-account-deletion',

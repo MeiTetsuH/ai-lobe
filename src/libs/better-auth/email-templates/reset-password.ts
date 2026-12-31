@@ -11,6 +11,8 @@ import { getEmailBrandMarkHtml } from './brand';
 export const getResetPasswordEmailTemplate = (params: { url: string }) => {
   const { url } = params;
 
+  const supportHtml = getEmailSupportHtml();
+
   return {
     html: `
 <!DOCTYPE html>
@@ -82,10 +84,14 @@ export const getResetPasswordEmailTemplate = (params: { url: string }) => {
     </div>
 
     <!-- Footer -->
-    <div style="text-align: center; margin-top: 32px;">
+    <div style="text-align: center; margin-top: 32px;">${
+      supportHtml
+        ? `
       <p style="font-size: 13px; margin: 0 0 8px 0;">
-        ${getEmailSupportHtml()}
-      </p>
+        ${supportHtml}
+      </p>`
+        : ''
+    }
       <p style="color: #a1a1aa; font-size: 13px; margin: 0;">
         ${COPYRIGHT_FULL}
       </p>
@@ -95,6 +101,8 @@ export const getResetPasswordEmailTemplate = (params: { url: string }) => {
 </html>
     `,
     subject: `Reset Your Password - ${BRANDING_NAME}`,
-    text: `Reset your password by clicking this link: ${url}\n\n${getEmailSupportText()}`,
+    text: [`Reset your password by clicking this link: ${url}`, getEmailSupportText()]
+      .filter(Boolean)
+      .join('\n\n'),
   };
 };

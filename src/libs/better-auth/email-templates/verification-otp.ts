@@ -22,6 +22,8 @@ export const getVerificationOTPEmailTemplate = (params: {
       ? `${expiresInMinutes} minute${expiresInMinutes > 1 ? 's' : ''}`
       : `${expiresInSeconds} seconds`;
 
+  const supportHtml = getEmailSupportHtml();
+
   return {
     html: `
 <!DOCTYPE html>
@@ -97,10 +99,14 @@ export const getVerificationOTPEmailTemplate = (params: {
     </div>
 
     <!-- Footer -->
-    <div style="text-align: center; margin-top: 32px;">
+    <div style="text-align: center; margin-top: 32px;">${
+      supportHtml
+        ? `
       <p style="font-size: 13px; margin: 0 0 8px 0;">
-        ${getEmailSupportHtml()}
-      </p>
+        ${supportHtml}
+      </p>`
+        : ''
+    }
       <p style="color: #a1a1aa; font-size: 13px; margin: 0;">
         ${COPYRIGHT_FULL}
       </p>
@@ -110,6 +116,13 @@ export const getVerificationOTPEmailTemplate = (params: {
 </html>
     `,
     subject: `Verify Your Email - ${BRANDING_NAME}`,
-    text: `Your verification code is: ${otp}\n\nThis code will expire in ${expirationText}.\n\nIf you didn't request this code, you can safely ignore this email.\n\n${getEmailSupportText()}`,
+    text: [
+      `Your verification code is: ${otp}`,
+      `This code will expire in ${expirationText}.`,
+      "If you didn't request this code, you can safely ignore this email.",
+      getEmailSupportText(),
+    ]
+      .filter(Boolean)
+      .join('\n\n'),
   };
 };

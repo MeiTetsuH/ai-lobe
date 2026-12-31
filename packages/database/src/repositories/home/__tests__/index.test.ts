@@ -1,3 +1,4 @@
+import { DEFAULT_INBOX_TITLE } from '@lobechat/const';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
@@ -729,17 +730,21 @@ describe('HomeRepository', () => {
         virtual: true,
       });
 
-      expect((await homeRepo.searchAgents('LobeAI')).map((a) => a.id)).not.toContain(
+      expect((await homeRepo.searchAgents(DEFAULT_INBOX_TITLE)).map((a) => a.id)).not.toContain(
         'search-inbox',
       );
 
-      for (const keyword of ['LobeAI', 'lobe ai', 'Lobe']) {
+      for (const keyword of [
+        DEFAULT_INBOX_TITLE,
+        DEFAULT_INBOX_TITLE.toLowerCase(),
+        DEFAULT_INBOX_TITLE.slice(0, 4),
+      ]) {
         const result = await homeRepo.searchAgents(keyword, true);
         expect(result.map((a) => a.id)).toContain('search-inbox');
       }
 
-      const [inbox] = await homeRepo.searchAgents('LobeAI', true);
-      expect(inbox).toMatchObject({ slug: 'inbox', title: 'Lobe AI' });
+      const [inbox] = await homeRepo.searchAgents(DEFAULT_INBOX_TITLE, true);
+      expect(inbox).toMatchObject({ slug: 'inbox', title: DEFAULT_INBOX_TITLE });
       expect((await homeRepo.searchAgents('Searchable', true)).map((a) => a.id)).not.toContain(
         'search-inbox',
       );

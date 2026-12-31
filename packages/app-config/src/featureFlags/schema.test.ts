@@ -147,6 +147,11 @@ describe('FeatureFlagsSchema', () => {
     expect(DEFAULT_FEATURE_FLAGS.cloud_device_bundle).toBe(false);
   });
 
+  it('should keep upstream update checks off by default', () => {
+    expect(DEFAULT_FEATURE_FLAGS.check_updates).toBe(false);
+    expect(mapFeatureFlagsEnvToState(DEFAULT_FEATURE_FLAGS).enableCheckUpdates).toBe(false);
+  });
+
   it('should reject a boolean DevDock workspace scope', () => {
     const result = FeatureFlagsSchema.safeParse({
       dev_dock_workspaces: true,

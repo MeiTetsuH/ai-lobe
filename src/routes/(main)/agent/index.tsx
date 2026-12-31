@@ -4,7 +4,6 @@ import { Flexbox } from '@lobehub/ui';
 
 import Conversation from './features/Conversation';
 import ChatHydration from './features/Conversation/ChatHydration';
-import TelemetryNotification from './features/TelemetryNotification';
 
 const ChatPage = () => {
   return (
@@ -17,7 +16,6 @@ const ChatPage = () => {
       >
         <Conversation />
       </Flexbox>
-      <TelemetryNotification mobile={false} />
     </>
   );
 };

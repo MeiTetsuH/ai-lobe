@@ -24,6 +24,8 @@ export const getWorkspaceInviteEmailTemplate = (params: {
   const subject = `${inviterLabel} invited you to join ${workspaceName} on ${BRANDING_NAME}`;
   const roleLabel = role.charAt(0).toUpperCase() + role.slice(1);
 
+  const supportHtml = getEmailSupportHtml();
+
   return {
     html: `
 <!DOCTYPE html>
@@ -99,10 +101,14 @@ export const getWorkspaceInviteEmailTemplate = (params: {
     </div>
 
     <!-- Footer -->
-    <div style="text-align: center; margin-top: 32px;">
+    <div style="text-align: center; margin-top: 32px;">${
+      supportHtml
+        ? `
       <p style="font-size: 13px; margin: 0 0 8px 0;">
-        ${getEmailSupportHtml()}
-      </p>
+        ${supportHtml}
+      </p>`
+        : ''
+    }
       <p style="color: #a1a1aa; font-size: 13px; margin: 0;">
         If you weren't expecting this invitation, you can safely ignore this email.
       </p>
@@ -112,6 +118,14 @@ export const getWorkspaceInviteEmailTemplate = (params: {
 </html>
     `,
     subject,
-    text: `${inviterByline} has invited you to join the "${workspaceName}" workspace on ${BRANDING_NAME} as ${roleLabel}.\n\nAccept the invitation: ${url}\n\nThis invitation will expire in ${expiresInDays} day${expiresInDays > 1 ? 's' : ''}.\n\nIf you weren't expecting this invitation, you can safely ignore this email.\n\n${getEmailSupportText()}`,
+    text: [
+      `${inviterByline} has invited you to join the "${workspaceName}" workspace on ${BRANDING_NAME} as ${roleLabel}.`,
+      `Accept the invitation: ${url}`,
+      `This invitation will expire in ${expiresInDays} day${expiresInDays > 1 ? 's' : ''}.`,
+      "If you weren't expecting this invitation, you can safely ignore this email.",
+      getEmailSupportText(),
+    ]
+      .filter(Boolean)
+      .join('\n\n'),
   };
 };

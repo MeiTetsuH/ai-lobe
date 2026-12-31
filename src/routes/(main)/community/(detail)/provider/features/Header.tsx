@@ -1,11 +1,9 @@
 'use client';
 
-import { Github } from '@lobehub/icons';
 import { ActionIcon, cssVar, Flexbox, stopPropagation, useResponsive } from '@lobehub/ui';
 import { GlobeIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import urlJoin from 'url-join';
 
 import { ProviderCombine } from '@/components/LobeIcons';
 
@@ -51,18 +49,6 @@ const Header = memo<{ mobile?: boolean }>(({ mobile: isMobile }) => {
               <ActionIcon color={cssVar.colorTextDescription} icon={GlobeIcon} />
             </a>
           )}
-
-          <a
-            rel="noreferrer"
-            target="_blank"
-            href={urlJoin(
-              'https://github.com/lobehub/lobe-chat-agents/tree/main/locales',
-              identifier as string,
-            )}
-            onClick={stopPropagation}
-          >
-            <ActionIcon fill={cssVar.colorTextDescription} icon={Github} />
-          </a>
         </Flexbox>
       </Flexbox>
 

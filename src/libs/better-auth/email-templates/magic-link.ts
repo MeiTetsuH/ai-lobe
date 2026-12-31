@@ -17,6 +17,8 @@ export const getMagicLinkEmailTemplate = (params: { expiresInSeconds: number; ur
       ? `${expiresInMinutes} minute${expiresInMinutes > 1 ? 's' : ''}`
       : `${expiresInSeconds} seconds`;
 
+  const supportHtml = getEmailSupportHtml();
+
   return {
     html: `
 <!DOCTYPE html>
@@ -89,10 +91,14 @@ export const getMagicLinkEmailTemplate = (params: { expiresInSeconds: number; ur
     </div>
 
     <!-- Footer -->
-    <div style="text-align: center; margin-top: 32px;">
+    <div style="text-align: center; margin-top: 32px;">${
+      supportHtml
+        ? `
       <p style="font-size: 13px; margin: 0 0 8px 0;">
-        ${getEmailSupportHtml()}
-      </p>
+        ${supportHtml}
+      </p>`
+        : ''
+    }
       <p style="color: #a1a1aa; font-size: 13px; margin: 0;">
         ${COPYRIGHT_FULL}
       </p>
@@ -102,6 +108,12 @@ export const getMagicLinkEmailTemplate = (params: { expiresInSeconds: number; ur
 </html>
     `,
     subject: `Your ${BRANDING_NAME} sign-in link`,
-    text: `Use this link to sign in: ${url}\n\nThis link expires in ${expirationText}.\n\n${getEmailSupportText()}`,
+    text: [
+      `Use this link to sign in: ${url}`,
+      `This link expires in ${expirationText}.`,
+      getEmailSupportText(),
+    ]
+      .filter(Boolean)
+      .join('\n\n'),
   };
 };

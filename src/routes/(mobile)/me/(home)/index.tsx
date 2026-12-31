@@ -1,9 +1,5 @@
 'use client';
 
-import { Center } from '@lobehub/ui';
-
-import BrandWatermark from '@/components/BrandWatermark';
-
 import Category from './features/Category';
 import UserBanner from './features/UserBanner';
 
@@ -12,9 +8,6 @@ const MeHomePage = () => {
     <>
       <UserBanner />
       <Category />
-      <Center padding={16}>
-        <BrandWatermark />
-      </Center>
     </>
   );
 };

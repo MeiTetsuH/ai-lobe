@@ -5,7 +5,6 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { Outlet } from 'react-router';
 
-import Footer from '@/features/Setting/Footer';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { RouteSkeletonChromeProvider } from '@/spa/router/routeSkeletonChrome';
 
@@ -44,7 +43,6 @@ const DesktopDiscoverDetailLayout = memo(() => {
             </RouteSkeletonChromeProvider>
           </Flexbox>
           <div {...stylex.props(styles.spacer)} />
-          <Footer />
         </WideScreenContainer>
       </Flexbox>
     </>

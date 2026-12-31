@@ -417,7 +417,6 @@ export interface SystemStatus {
   lastSelectedMusicProvider?: string;
   lastSelectedVideoModel?: string;
   lastSelectedVideoProvider?: string;
-  latestChangelogId?: string;
   leftPanelWidth: number;
   mobileShowPortal?: boolean;
   mobileShowTopic?: boolean;

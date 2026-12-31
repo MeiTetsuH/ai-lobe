@@ -37,38 +37,32 @@ afterEach(() => {
 });
 
 describe('useCategory', () => {
-  it('should return correct items when the user is logged in with authentication', () => {
+  it('should return only profile and setting without trailing dividers when logged in', () => {
     act(() => {
       useUserStore.setState({ isSignedIn: true });
     });
 
     const { result } = renderHook(() => useCategory(), { wrapper });
 
-    act(() => {
-      const items = result.current;
-      expect(items.some((item) => item.key === 'profile')).toBe(true);
-      expect(items.some((item) => item.key === 'setting')).toBe(true);
-      expect(items.some((item) => item.key === 'docs')).toBe(true);
-      expect(items.some((item) => item.key === 'feedback')).toBe(true);
-      expect(items.some((item) => item.key === 'changelog')).toBe(true);
-    });
+    const items = result.current;
+    expect(items.some((item) => item.key === 'profile')).toBe(true);
+    expect(items.some((item) => item.key === 'setting')).toBe(true);
+    expect(items.some((item) => item.key === 'get-desktop-app')).toBe(false);
+    expect(items.some((item) => item.key === 'cloud')).toBe(false);
+    expect(items.some((item) => item.key === 'docs')).toBe(false);
+    expect(items.some((item) => item.key === 'feedback')).toBe(false);
+    expect(items.some((item) => item.key === 'changelog')).toBe(false);
+    expect(items.at(-1)?.type).not.toBe('divider');
+    expect(items.map((item) => item.key ?? item.type)).toEqual(['divider', 'profile', 'setting']);
   });
 
-  it('should return correct items when the user is not logged in', () => {
+  it('should return an empty list without dangling dividers when not logged in', () => {
     act(() => {
       useUserStore.setState({ isSignedIn: false });
     });
 
     const { result } = renderHook(() => useCategory(), { wrapper });
 
-    act(() => {
-      const items = result.current;
-      expect(items.some((item) => item.key === 'profile')).toBe(false);
-      expect(items.some((item) => item.key === 'setting')).toBe(false);
-      expect(items.some((item) => item.key === 'data')).toBe(false);
-      expect(items.some((item) => item.key === 'docs')).toBe(true);
-      expect(items.some((item) => item.key === 'feedback')).toBe(true);
-      expect(items.some((item) => item.key === 'changelog')).toBe(true);
-    });
+    expect(result.current).toEqual([]);
   });
 });

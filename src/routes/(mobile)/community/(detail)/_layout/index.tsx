@@ -1,7 +1,6 @@
 import { Outlet } from 'react-router';
 
 import MobileContentLayout from '@/components/server/MobileNavLayout';
-import Footer from '@/features/Setting/Footer';
 import { SCROLL_PARENT_ID } from '@/routes/(main)/community/features/const';
 import { RouteSkeletonChromeProvider } from '@/spa/router/routeSkeletonChrome';
 
@@ -13,8 +12,6 @@ const Layout = () => {
       <RouteSkeletonChromeProvider>
         <Outlet />
       </RouteSkeletonChromeProvider>
-      <div />
-      <Footer />
     </MobileContentLayout>
   );
 };

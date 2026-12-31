@@ -4,7 +4,6 @@ import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { imageUrl } from '@/const/url';
-import DefaultFooter from '@/features/Setting/Footer';
 import { useIsDark } from '@/hooks/useIsDark';
 import { useMarketAuth } from '@/layout/AuthProvider/MarketAuth';
 import { sx } from '@/styles/sx';
@@ -34,7 +33,7 @@ const Footer = memo(() => {
     setLoading(false);
   }, [signIn]);
 
-  if (isAuthenticated) return <DefaultFooter />;
+  if (isAuthenticated) return null;
 
   return (
     <Flexbox

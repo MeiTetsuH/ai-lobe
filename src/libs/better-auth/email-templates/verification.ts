@@ -29,6 +29,8 @@ export const getVerificationEmailTemplate = (params: {
       ? `${expiresInHours} hour${expiresInHours > 1 ? 's' : ''}`
       : `${expiresInSeconds / 60} minutes`;
 
+  const supportHtml = getEmailSupportHtml();
+
   return {
     html: `
 <!DOCTYPE html>
@@ -106,10 +108,14 @@ export const getVerificationEmailTemplate = (params: {
     </div>
 
     <!-- Footer -->
-    <div style="text-align: center; margin-top: 32px;">
+    <div style="text-align: center; margin-top: 32px;">${
+      supportHtml
+        ? `
       <p style="font-size: 13px; margin: 0 0 8px 0;">
-        ${getEmailSupportHtml()}
-      </p>
+        ${supportHtml}
+      </p>`
+        : ''
+    }
       <p style="color: #a1a1aa; font-size: 13px; margin: 0;">
         ${COPYRIGHT_FULL}
       </p>
@@ -119,6 +125,12 @@ export const getVerificationEmailTemplate = (params: {
 </html>
     `,
     subject: `Verify Your Email - ${brandName}`,
-    text: `Please verify your email by clicking this link: ${url}\n\nThis link will expire in ${expirationText}.\n\n${getEmailSupportText()}`,
+    text: [
+      `Please verify your email by clicking this link: ${url}`,
+      `This link will expire in ${expirationText}.`,
+      getEmailSupportText(),
+    ]
+      .filter(Boolean)
+      .join('\n\n'),
   };
 };

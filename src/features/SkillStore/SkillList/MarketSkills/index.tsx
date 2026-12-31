@@ -15,7 +15,6 @@ import Empty from '../Empty';
 import Loading from '../Loading';
 import MasonicGrid from '../MasonicGrid';
 import VirtuosoLoading from '../VirtuosoLoading';
-import WantMoreSkills from '../WantMoreSkills';
 import { useMarketSkillList } from './useMarketSkillList';
 
 const getSkillKey = (item: DiscoverSkillItem) => item.identifier;
@@ -32,8 +31,7 @@ const MarketSkillList = memo<MarketSkillListProps>(({ keywords }) => {
   const useFetchAgentSkills = useToolStore((s) => s.useFetchAgentSkills);
   useFetchAgentSkills(true);
 
-  const { error, isConfirmed, isLoading, items, loadMore, page, retry, totalPages } =
-    useMarketSkillList(keywords);
+  const { error, isConfirmed, isLoading, items, loadMore, retry } = useMarketSkillList(keywords);
 
   // A rate limit is not a network error, and saying so sends the user off
   // debugging their connection. Both are retryable, just not immediately.
@@ -65,8 +63,6 @@ const MarketSkillList = memo<MarketSkillListProps>(({ keywords }) => {
       />
     );
 
-  const hasReachedEnd = totalPages !== undefined && page >= totalPages;
-
   const renderFooter = () => {
     if (isLoading) return <VirtuosoLoading />;
     if (error)
@@ -78,7 +74,6 @@ const MarketSkillList = memo<MarketSkillListProps>(({ keywords }) => {
           </Button>
         </Flexbox>
       );
-    if (hasReachedEnd) return <WantMoreSkills />;
     return <div style={{ height: 16 }} />;
   };
 

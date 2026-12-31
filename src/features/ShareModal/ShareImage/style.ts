@@ -42,7 +42,4 @@ export const styles = createStaticStyles(({ css, cssVar }) => ({
       font-size: 12px !important;
     }
   `,
-  url: css`
-    color: ${cssVar.colorTextDescription};
-  `,
 }));

@@ -18,7 +18,6 @@ import {
   FlaskConical,
   GaugeIcon,
   Gift,
-  Info,
   KeyboardIcon,
   KeyIcon,
   Map,
@@ -90,7 +89,7 @@ export const useCategory = () => {
   const { t: tLabs } = useTranslation('labs');
   const { t: tSubscription } = useTranslation('subscription');
   const mobile = useServerConfigStore((s) => s.isMobile);
-  const { hideDocs, showApiKeyManage, showProvider } = useServerConfigStore(featureFlagsSelectors);
+  const { showApiKeyManage, showProvider } = useServerConfigStore(featureFlagsSelectors);
   const [avatar, username] = useUserStore((s) => [
     userProfileSelectors.userAvatar(s),
     userProfileSelectors.nickName(s),
@@ -356,11 +355,6 @@ export const useCategory = () => {
         key: SettingsTabs.Labs,
         label: tLabs('title'),
       },
-      !hideDocs && {
-        icon: Info,
-        key: SettingsTabs.About,
-        label: t('tab.about'),
-      },
     ].filter(Boolean) as CategoryItem[];
 
     groups.push({
@@ -379,7 +373,6 @@ export const useCategory = () => {
     tSubscription,
     enableBusinessFeatures,
     codingPlansTab,
-    hideDocs,
     mobile,
     showApiKeyManage,
     showProvider,

@@ -1,4 +1,3 @@
-import { Github } from '@lobehub/icons';
 import { ActionIcon, Block, Flexbox, MaskShadow, stopPropagation, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
@@ -8,7 +7,6 @@ import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
 import { ModelTag, ProviderCombine } from '@/components/LobeIcons';
-import { GITHUB } from '@/const/url';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import { type DiscoverProviderItem } from '@/types/discover';
@@ -69,14 +67,6 @@ const ProviderItem = memo<DiscoverProviderItem>(
           <Flexbox horizontal align={'center'}>
             <a href={url} rel="noopener noreferrer" target={'_blank'} onClick={stopPropagation}>
               <ActionIcon color={cssVar.colorTextDescription} icon={GlobeIcon} />
-            </a>
-            <a
-              href={urlJoin(GITHUB, 'blob/main/src/config/modelProviders', `${identifier}.ts`)}
-              rel="noopener noreferrer"
-              target={'_blank'}
-              onClick={stopPropagation}
-            >
-              <ActionIcon fill={cssVar.colorTextDescription} icon={Github} />
             </a>
           </Flexbox>
         </Flexbox>

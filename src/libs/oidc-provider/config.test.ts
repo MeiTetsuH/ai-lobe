@@ -27,7 +27,7 @@ afterEach(() => {
 
 describe('OIDC default clients', () => {
   it('keep the upstream names under default branding', async () => {
-    const names = await loadClientNames();
+    const names = await loadClientNames({ BRANDING_NAME: 'LobeHub' });
 
     expect(names['lobehub-desktop']).toBe('LobeHub Desktop');
     expect(names['lobehub-mobile']).toBe('LobeHub Mobile');

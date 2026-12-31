@@ -34,6 +34,7 @@ const BRAND_LITERALS: [from: string, to: string, upstream: string][] = [
   ['LobeHub', BRANDING_NAME, 'LobeHub'],
   ['LobeChat', BRANDING_NAME, 'LobeHub'],
   ['Lobe AI', DEFAULT_INBOX_TITLE, 'Lobe AI'],
+  ['LobeAI', DEFAULT_INBOX_TITLE, 'Lobe AI'],
 ];
 
 /** Only the literals this deployment actually renamed. */

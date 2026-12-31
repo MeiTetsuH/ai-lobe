@@ -1,16 +1,18 @@
 'use client';
 
+import { BRANDING_URL } from '@lobechat/business-const';
 import { Checkbox, confirmModal, createStaticStyles, Text } from '@lobehub/ui';
-import { memo, useCallback, useEffect, useState } from 'react';
+import { memo, useCallback, useSyncExternalStore } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-
-import { PRIVACY_URL, TERMS_URL } from '@/const/url';
 
 /**
  * Remembers that the user already accepted the terms & privacy policy on this
  * browser, so returning users are not asked to confirm again on every sign-in.
  */
 const AGREEMENT_ACCEPTED_KEY = 'lobehub:auth:agreement-accepted:v1';
+const agreementListeners = new Set<() => void>();
+
+const hasCustomLegalUrls = () => Boolean(BRANDING_URL.privacy || BRANDING_URL.terms);
 
 const readStoredAgreement = () => {
   try {
@@ -18,6 +20,15 @@ const readStoredAgreement = () => {
   } catch {
     return false;
   }
+};
+
+const getServerAgreementSnapshot = () => false;
+
+const subscribeAgreement = (listener: () => void) => {
+  agreementListeners.add(listener);
+  return () => {
+    agreementListeners.delete(listener);
+  };
 };
 
 const persistAgreement = (accepted: boolean) => {
@@ -29,6 +40,10 @@ const persistAgreement = (accepted: boolean) => {
     }
   } catch {
     // Ignore localStorage errors (e.g., quota exceeded, private mode)
+  }
+
+  for (const listener of agreementListeners) {
+    listener();
   }
 };
 
@@ -70,21 +85,27 @@ type RequestAgreementConfirmation = (onConfirm: ContinueWithAgreement) => void;
 
 const AgreementText = memo<AgreementTextProps>(({ i18nKey }) => {
   const { t: translate } = useTranslation('auth');
+  const privacyUrl = BRANDING_URL.privacy;
+  const termsUrl = BRANDING_URL.terms;
 
   return (
     <Trans
       i18nKey={i18nKey}
       ns={'auth'}
       components={{
-        privacy: (
-          <a className={styles.link} href={PRIVACY_URL} rel="noopener noreferrer" target="_blank">
+        privacy: privacyUrl ? (
+          <a className={styles.link} href={privacyUrl} rel="noopener noreferrer" target="_blank">
             {translate('footer.privacy')}
           </a>
+        ) : (
+          <span>{translate('footer.privacy')}</span>
         ),
-        terms: (
-          <a className={styles.link} href={TERMS_URL} rel="noopener noreferrer" target="_blank">
+        terms: termsUrl ? (
+          <a className={styles.link} href={termsUrl} rel="noopener noreferrer" target="_blank">
             {translate('footer.terms')}
           </a>
+        ) : (
+          <span>{translate('footer.terms')}</span>
         ),
       }}
     />
@@ -93,18 +114,23 @@ const AgreementText = memo<AgreementTextProps>(({ i18nKey }) => {
 
 export const useAuthAgreement = (requestConfirmation?: RequestAgreementConfirmation) => {
   const { t } = useTranslation(['auth', 'common']);
-  // Read after mount, not during render — the sign-in page is prerendered and a
-  // remembered acceptance would not match the document's unchecked box.
-  const [agreementChecked, setAgreementCheckedState] = useState(false);
+  const requireAgreement = hasCustomLegalUrls();
+  // Keep server snapshot unchecked so a prerendered document matches its initial checkbox.
+  const storedAgreementChecked = useSyncExternalStore(
+    subscribeAgreement,
+    readStoredAgreement,
+    getServerAgreementSnapshot,
+  );
+  const agreementChecked = !requireAgreement || storedAgreementChecked;
 
-  useEffect(() => {
-    setAgreementCheckedState(readStoredAgreement());
-  }, []);
+  const setAgreementChecked = useCallback(
+    (checked: boolean) => {
+      if (!requireAgreement) return;
 
-  const setAgreementChecked = useCallback((checked: boolean) => {
-    setAgreementCheckedState(checked);
-    persistAgreement(checked);
-  }, []);
+      persistAgreement(checked);
+    },
+    [requireAgreement],
+  );
 
   const showConfirmation = useCallback(
     (onConfirm: ContinueWithAgreement) => {
@@ -144,6 +170,8 @@ export const useAuthAgreement = (requestConfirmation?: RequestAgreementConfirmat
 };
 
 const AuthAgreement = memo<AuthAgreementProps>(({ checked, onChange }) => {
+  if (!hasCustomLegalUrls()) return null;
+
   if (checked === undefined || onChange === undefined) {
     return (
       <Text fontSize={13} style={{ display: 'block', marginBlockStart: 8 }} type={'secondary'}>
