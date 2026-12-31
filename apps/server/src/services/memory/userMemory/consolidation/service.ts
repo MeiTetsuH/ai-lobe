@@ -58,6 +58,15 @@ export const NORMALIZE_BATCH = 80;
 /** The online step shows the model this many recalled contexts plus the most recently active. */
 const ROUTE_TOP_CONTEXTS = 30;
 const ROUTE_RECENT_CONTEXTS = 10;
+/**
+ * Below this confidence a memory opens its own matter instead of joining a written one: joining
+ * rewrites that matter's current state. With the model automatic runs use, most wrong
+ * picks scored 0.55-0.68 and nearly all right ones 0.72 and up.
+ */
+const ROUTE_MIN_CONFIDENCE = 0.7;
+
+/** Routes the model may answer with; not every provider holds it to the schema. */
+const ROUTES = new Set<ConsolidationRoute>(['evidence', 'fact', 'preference', 'drop']);
 
 export interface ConsolidationModelOverride {
   model?: string;
@@ -279,7 +288,14 @@ export class MemoryConsolidationService {
       `context 列表：\n${shown.map((c) => `- context id=${c.id}：${c.text}`).join('\n') || '（无）'}`;
     const out = await this.generate<RouteResult>(ROUTE_SCHEMA, ROUTE_SYSTEM, prompt, 'route');
     const known = new Set(contexts.map((c) => c.id));
-    return { ...out, context: known.has(out.context) ? out.context : 'new' };
+    const unsure = typeof out.confidence === 'number' && out.confidence < ROUTE_MIN_CONFIDENCE;
+    // Every other route leaves the memory out of all matters, so an answer outside the enum is none.
+    const route: ConsolidationRoute = ROUTES.has(out.route) ? out.route : 'evidence';
+    return {
+      ...out,
+      context: known.has(out.context) && !unsure ? out.context : 'new',
+      route,
+    };
   }
 
   // ---------- writes ----------

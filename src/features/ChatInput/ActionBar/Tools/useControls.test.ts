@@ -237,25 +237,31 @@ describe('chat input tool picker', () => {
     expect(option()?.enabled).toBe(false);
   });
 
-  it.each(['lobe-image-generation', 'lobe-video-generation'])(
-    're-enables %s as mode auto with builtinOverride in either mode',
-    async (id) => {
-      mocks.plugins = [{ identifier: id, mode: 'disabled' }];
-      const { result } = renderHook(() => useControls());
+  it('re-enables lobe-image-generation as mode auto with builtinOverride in either mode', async () => {
+    const id = 'lobe-image-generation';
+    mocks.plugins = [{ identifier: id, mode: 'disabled' }];
+    const { result } = renderHook(() => useControls());
 
-      mocks.chatMode = false;
-      await act(() => result.current.setPolicy(id, 'auto'));
-      expect(mocks.updateConfig).toHaveBeenLastCalledWith({
-        plugins: [{ builtinOverride: true, identifier: id, mode: 'auto' }],
-      });
+    mocks.chatMode = false;
+    await act(() => result.current.setPolicy(id, 'auto'));
+    expect(mocks.updateConfig).toHaveBeenLastCalledWith({
+      plugins: [{ builtinOverride: true, identifier: id, mode: 'auto' }],
+    });
 
-      mocks.chatMode = true;
-      await act(() => result.current.setPolicy(id, 'auto'));
-      expect(mocks.updateConfig).toHaveBeenLastCalledWith({
-        plugins: [{ builtinOverride: true, identifier: id, mode: 'auto' }],
-      });
-    },
-  );
+    mocks.chatMode = true;
+    await act(() => result.current.setPolicy(id, 'auto'));
+    expect(mocks.updateConfig).toHaveBeenLastCalledWith({
+      plugins: [{ builtinOverride: true, identifier: id, mode: 'auto' }],
+    });
+  });
+
+  it('omits deployment-disabled lobe-video-generation from selectable toolOptions', () => {
+    const { result } = renderHook(() => useControls());
+
+    expect(
+      result.current.toolOptions.find((row) => row.id === 'lobe-video-generation'),
+    ).toBeUndefined();
+  });
 
   it.each([
     { isEnabled: true, status: 'disconnected' },

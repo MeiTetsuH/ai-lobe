@@ -8,6 +8,7 @@ import {
 import { PageAgentIdentifier } from '@lobechat/builtin-tool-page-agent';
 import { TaskIdentifier } from '@lobechat/builtin-tool-task';
 import { isOnDemandBuiltinTool } from '@lobechat/builtin-tools';
+import { getDeploymentDisabledToolIds } from '@lobechat/builtin-tools/featureGates';
 import { type LobeToolManifest } from '@lobechat/context-engine';
 import {
   type AgentModelConfig,
@@ -346,10 +347,14 @@ export const resolveAgentConfig = (
   // Base plugins from agent config: Agent mode loads on-demand builtins and `auto`
   // entries through the activator; Chat and Custom modes have no activator by default,
   // so every opted-in entry (`auto` or legacy `pinned`) joins the base toolset directly.
-  const basePlugins =
+  // Deployment-disabled tools (e.g. video generation when VIDEO_GENERATION_ENABLED=false)
+  // are always excluded so legacy pins cannot survive into resolved agent configs.
+  const deploymentDisabledToolIds = new Set(getDeploymentDisabledToolIds());
+  const basePlugins = (
     resolveToolMode(chatConfig) === 'agent'
       ? getActivePluginIds(agentConfig?.plugins).filter((id) => !isOnDemandBuiltinTool(id))
-      : getOptedInPluginIds(agentConfig?.plugins);
+      : getOptedInPluginIds(agentConfig?.plugins)
+  ).filter((id) => !deploymentDisabledToolIds.has(id));
 
   // Check if this is a builtin agent
   // Priority: supervisor check (when in group scope) > agent store slug

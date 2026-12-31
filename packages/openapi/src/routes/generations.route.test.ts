@@ -21,6 +21,14 @@ const holder = vi.hoisted(() => ({
   serverDB: undefined as unknown,
 }));
 
+const deployment = vi.hoisted(() => ({ videoEnabled: true }));
+vi.mock('@lobechat/const/deploymentCapabilities', () => ({
+  get VIDEO_GENERATION_ENABLED() {
+    return deployment.videoEnabled;
+  },
+  isGenerationTypeEnabled: (type: 'image' | 'video') => type !== 'video' || deployment.videoEnabled,
+}));
+
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: async () => holder.serverDB,
 }));
@@ -184,6 +192,7 @@ const generateImages = async (body: Record<string, unknown>, key: string = KEYS.
 };
 
 beforeEach(async () => {
+  deployment.videoEnabled = true;
   holder.createCalls.length = 0;
   await serverDB.delete(generations);
   await serverDB.delete(generationBatches);
@@ -486,6 +495,24 @@ describe('video generation', () => {
       key: KEYS.ownerRead,
     });
     expect((await json(status)).data).toMatchObject({ status: 'pending', type: 'video' });
+  });
+
+  it('refuses video generation with 412 when video generation is disabled in deployment', async () => {
+    deployment.videoEnabled = false;
+
+    const res = await call('/videos/generations', {
+      body: {
+        model: 'seedance-1-0-pro',
+        prompt: 'waves at sunset',
+        provider: 'volcengine',
+      },
+      key: KEYS.ownerWrite,
+      method: 'POST',
+    });
+
+    expect(res.status).toBe(412);
+    expect(holder.createCalls).toEqual([]);
+    expect(await serverDB.select().from(generationTopics)).toEqual([]);
   });
 });
 
