@@ -1,4 +1,5 @@
 import type { AIChatModelCard } from '../../types/aiModel';
+import { vercelAIGatewayDeepSeekModels } from './deepseek';
 import { vercelAIGatewayEmbeddingModels } from './embedding';
 
 // Model list provided by Vercel AI Gateway, sorted by SOTA, large models, small models
@@ -642,44 +643,7 @@ const vercelAIGatewayChatModels: AIChatModelCard[] = [
     },
     type: 'chat',
   },
-  {
-    abilities: {
-      functionCall: true,
-      reasoning: true,
-    },
-    contextWindowTokens: 128_000,
-    description:
-      'DeepSeek R1 has been updated to DeepSeek-R1-0528. With more compute and post-training algorithmic optimizations, it significantly improves reasoning depth and capability. It performs strongly across math, programming, and general logic benchmarks, approaching leaders like o3 and Gemini 2.5 Pro.',
-    displayName: 'DeepSeek R1 0528',
-    family: 'deepseek',
-    generation: 'deepseek-r1',
-    id: 'deepseek/deepseek-r1',
-    pricing: {
-      units: [
-        { name: 'textInput', rate: 0.55, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'textOutput', rate: 2.19, strategy: 'fixed', unit: 'millionTokens' },
-      ],
-    },
-    type: 'chat',
-  },
-  {
-    abilities: {
-      functionCall: true,
-    },
-    contextWindowTokens: 163_840,
-    description: 'A fast general-purpose LLM with enhanced reasoning.',
-    displayName: 'DeepSeek V3 0324',
-    family: 'deepseek',
-    generation: 'deepseek-v3',
-    id: 'deepseek/deepseek-v3',
-    pricing: {
-      units: [
-        { name: 'textInput', rate: 0.77, strategy: 'fixed', unit: 'millionTokens' },
-        { name: 'textOutput', rate: 0.77, strategy: 'fixed', unit: 'millionTokens' },
-      ],
-    },
-    type: 'chat',
-  },
+  ...vercelAIGatewayDeepSeekModels,
   {
     abilities: {
       functionCall: true,

@@ -124,11 +124,17 @@ const getAiProviderSpecificConfig = () => {
   const defaultEnabledProvider = ENABLE_BUSINESS_FEATURES
     ? ModelProvider.LobeHub
     : ModelProvider.OpenAI;
+  const vercelAIGatewayEnabled =
+    process.env.ENABLED_VERCELAIGATEWAY === '1' || !!process.env.VERCELAIGATEWAY_API_KEY;
 
   for (const provider of Object.values(ModelProvider)) {
     aiProviderSpecificConfig[provider] = {
       ...aiProviderSpecificConfig[provider],
-      enabled: provider === defaultEnabledProvider,
+      enabled:
+        provider === defaultEnabledProvider ||
+        (!ENABLE_BUSINESS_FEATURES &&
+          provider === ModelProvider.VercelAIGateway &&
+          vercelAIGatewayEnabled),
     };
   }
 

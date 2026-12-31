@@ -189,6 +189,23 @@ describe('getServerGlobalConfig', () => {
     }
   });
 
+  it('should also enable VercelAIGateway outside business feature mode when configured via env', async () => {
+    vi.stubEnv('ENABLED_VERCELAIGATEWAY', '1');
+    const providerConfigByFlag = await loadCapturedProviderConfig(false);
+
+    expect(providerConfigByFlag[ModelProvider.OpenAI].enabled).toBe(true);
+    expect(providerConfigByFlag[ModelProvider.VercelAIGateway].enabled).toBe(true);
+    expect(providerConfigByFlag[ModelProvider.DeepSeek].enabled).toBe(false);
+
+    vi.unstubAllEnvs();
+    vi.stubEnv('VERCELAIGATEWAY_API_KEY', 'vck_test_key');
+    const providerConfigByKey = await loadCapturedProviderConfig(false);
+
+    expect(providerConfigByKey[ModelProvider.OpenAI].enabled).toBe(true);
+    expect(providerConfigByKey[ModelProvider.VercelAIGateway].enabled).toBe(true);
+    expect(providerConfigByKey[ModelProvider.DeepSeek].enabled).toBe(false);
+  });
+
   it('should enable gateway mode for business builds', async () => {
     await expect(loadServerConfig(true)).resolves.toMatchObject({
       enableGatewayMode: true,

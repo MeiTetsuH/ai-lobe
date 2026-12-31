@@ -851,6 +851,42 @@ describe('OpenRouter deployment alias and embedding cards', () => {
   });
 });
 
+describe('Vercel AI Gateway DeepSeek V4.1 Flash cards', () => {
+  it('exposes deepseek/deepseek-v4.1-flash-1214 and deepseek/deepseek-v4.1-flash with 1M context and capabilities', () => {
+    const pinned = LOBE_DEFAULT_MODEL_LIST.find(
+      (entry) =>
+        entry.providerId === 'vercelaigateway' && entry.id === 'deepseek/deepseek-v4.1-flash-1214',
+    );
+    expect(pinned).toMatchObject({
+      abilities: {
+        files: true,
+        functionCall: true,
+        reasoning: true,
+        structuredOutput: true,
+        vision: true,
+      },
+      contextWindowTokens: 1_048_576,
+      displayName: 'DeepSeek V4.1 Flash',
+      family: 'deepseek',
+      generation: 'deepseek-v4',
+      maxOutput: 262_144,
+      type: 'chat',
+    });
+
+    const latest = LOBE_DEFAULT_MODEL_LIST.find(
+      (entry) =>
+        entry.providerId === 'vercelaigateway' && entry.id === 'deepseek/deepseek-v4.1-flash',
+    );
+    expect(latest).toMatchObject({
+      contextWindowTokens: 1_048_576,
+      family: 'deepseek',
+      generation: 'deepseek-v4',
+      maxOutput: 32_768,
+      type: 'chat',
+    });
+  });
+});
+
 describe('reasoning effort declarations', () => {
   it('declares levels on every card and only a default those levels offer', () => {
     const invalid = LOBE_DEFAULT_MODEL_LIST.filter((model) => {

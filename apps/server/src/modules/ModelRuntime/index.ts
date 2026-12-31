@@ -221,6 +221,20 @@ const canUseServerProviderConfig = (provider: string, payload: ClientSecretPaylo
   !payload.baseURL &&
   !payload.cloudflareBaseURLOrAccountID;
 
+const VERCEL_REQUEST_CONTEXT_SYMBOL = Symbol.for('@vercel/request-context');
+
+const getOptionalVercelOidcToken = (): string | undefined => {
+  const reqContext = (
+    globalThis as Record<
+      symbol,
+      { get?: () => { headers?: Record<string, string | undefined> } } | undefined
+    >
+  )[VERCEL_REQUEST_CONTEXT_SYMBOL];
+  const headerToken = reqContext?.get?.()?.headers?.['x-vercel-oidc-token'];
+
+  return headerToken || process.env.VERCEL_OIDC_TOKEN || undefined;
+};
+
 /**
  * Retrieves the options object from environment and apikeymanager
  * based on the provider and payload.
@@ -241,6 +255,18 @@ const getParamsFromPayload = (provider: string, payload: ClientSecretPayload) =>
 
     case ModelProvider.VertexAI: {
       return {};
+    }
+
+    case ModelProvider.VercelAIGateway: {
+      const apiKey = apiKeyManager.pick(
+        payload?.apiKey ||
+          llmConfig.VERCELAIGATEWAY_API_KEY ||
+          (useServerConfig ? getOptionalVercelOidcToken() : undefined),
+      );
+      const baseURL =
+        payload?.baseURL || (useServerConfig ? process.env.VERCELAIGATEWAY_PROXY_URL : undefined);
+
+      return baseURL ? { apiKey, baseURL } : { apiKey };
     }
 
     default: {

@@ -505,7 +505,8 @@ export const getLLMConfig = () => {
       ENABLED_V0: !!process.env.V0_API_KEY,
       V0_API_KEY: process.env.V0_API_KEY,
 
-      ENABLED_VERCELAIGATEWAY: !!process.env.VERCELAIGATEWAY_API_KEY,
+      ENABLED_VERCELAIGATEWAY:
+        process.env.ENABLED_VERCELAIGATEWAY === '1' || !!process.env.VERCELAIGATEWAY_API_KEY,
       VERCELAIGATEWAY_API_KEY: process.env.VERCELAIGATEWAY_API_KEY,
 
       ENABLED_AI302: !!process.env.AI302_API_KEY,
