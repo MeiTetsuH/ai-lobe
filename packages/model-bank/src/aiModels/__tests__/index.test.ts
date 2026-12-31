@@ -885,6 +885,35 @@ describe('Vercel AI Gateway DeepSeek V4.1 Flash cards', () => {
       type: 'chat',
     });
   });
+
+  it('exposes tencent/hy4.1-flash with 1M context, capabilities, and Vercel AI Gateway pricing', () => {
+    const tencent = LOBE_DEFAULT_MODEL_LIST.find(
+      (entry) => entry.providerId === 'vercelaigateway' && entry.id === 'tencent/hy4.1-flash',
+    );
+    expect(tencent).toMatchObject({
+      abilities: {
+        functionCall: true,
+        reasoning: true,
+        structuredOutput: true,
+        vision: true,
+      },
+      contextWindowTokens: 1_048_576,
+      displayName: 'Tencent Hy4.1 Flash',
+      enabled: true,
+      family: 'hunyuan',
+      generation: 'hunyuan-4.1',
+      maxOutput: 131_072,
+      pricing: {
+        units: [
+          { name: 'textInput_cacheRead', rate: 0.0024, strategy: 'fixed', unit: 'millionTokens' },
+          { name: 'textInput', rate: 0.056, strategy: 'fixed', unit: 'millionTokens' },
+          { name: 'textOutput', rate: 0.2248, strategy: 'fixed', unit: 'millionTokens' },
+        ],
+      },
+      releasedAt: '2026-12-23',
+      type: 'chat',
+    });
+  });
 });
 
 describe('reasoning effort declarations', () => {

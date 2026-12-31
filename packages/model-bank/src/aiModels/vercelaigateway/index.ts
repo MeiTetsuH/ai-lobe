@@ -1,6 +1,6 @@
 import type { AIChatModelCard } from '../../types/aiModel';
-import { vercelAIGatewayDeepSeekModels } from './deepseek';
 import { vercelAIGatewayEmbeddingModels } from './embedding';
+import { vercelAIGatewayExtraChatModels } from './extra';
 
 // Model list provided by Vercel AI Gateway, sorted by SOTA, large models, small models
 const vercelAIGatewayChatModels: AIChatModelCard[] = [
@@ -643,7 +643,7 @@ const vercelAIGatewayChatModels: AIChatModelCard[] = [
     },
     type: 'chat',
   },
-  ...vercelAIGatewayDeepSeekModels,
+  ...vercelAIGatewayExtraChatModels,
   {
     abilities: {
       functionCall: true,

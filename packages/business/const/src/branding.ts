@@ -16,7 +16,7 @@ export const BRANDING_LOGO_URL: string = '';
  * `DEFAULT_INBOX_TITLE` and the i18n brand post-processor, so overriding this
  * one constant renames the assistant everywhere.
  */
-export const BRANDING_INBOX_TITLE: string = 'chathmz';
+export const BRANDING_INBOX_TITLE: string = 'Chat MZ';
 
 export const ORG_NAME: string = 'Lobe.mz';
 

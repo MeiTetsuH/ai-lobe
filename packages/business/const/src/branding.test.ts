@@ -10,10 +10,10 @@ import {
 } from './branding';
 
 describe('branding constants', () => {
-  it('sets the personal Lobe.mz brand and chathmz default assistant', () => {
+  it('sets the personal Lobe.mz brand and Chat MZ default assistant', () => {
     expect(BRANDING_NAME).toBe('Lobe.mz');
     expect(ORG_NAME).toBe('Lobe.mz');
-    expect(BRANDING_INBOX_TITLE).toBe('chathmz');
+    expect(BRANDING_INBOX_TITLE).toBe('Chat MZ');
     expect(BRANDING_LOGO_URL).toBe('');
     expect(BRANDING_URL.subscription).toBeUndefined();
   });
