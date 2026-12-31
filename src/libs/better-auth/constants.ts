@@ -29,3 +29,9 @@ export const CHANGE_EMAIL_IN_USE_CODE = 'EMAIL_ALREADY_IN_USE';
  * `/change-email`. Shared by the server plugin and the pages that localize it.
  */
 export const EMAIL_NOT_ALLOWED_CODE = 'EMAIL_NOT_ALLOWED';
+
+/**
+ * Request header telling a deployment with a legacy passkey RP ID which RP ID to authenticate
+ * against (`current` or `legacy`). Harmlessly ignored on deployments without legacy RP migration.
+ */
+export const PASSKEY_RP_HEADER = 'x-passkey-rp';
