@@ -16,7 +16,9 @@ export const PERSONAL_CREDS_SWR_KEY = 'market/creds/list';
 /** The credentials a run in the active scope reads (`market.creds.listForContext`). */
 export const useCredsForContext = (enabled = true) =>
   useClientDataSWR<ContextCredSummary[]>(enabled ? [CREDS_FOR_CONTEXT_SWR_KEY] : null, async () => {
-    const result = await lambdaClient.market.creds.listForContext.query();
+    const result = await lambdaClient.market.creds.listForContext.query(undefined, {
+      context: { showNotification: false },
+    });
     return result.data as ContextCredSummary[];
   });
 

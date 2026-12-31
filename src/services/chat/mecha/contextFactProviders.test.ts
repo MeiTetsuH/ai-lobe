@@ -171,6 +171,9 @@ describe('createBrowserContextFactProviders', () => {
       workspaceId: 'ws-1',
     });
 
+    expect(lambdaClient.market.creds.listForContext.query).toHaveBeenCalledWith(undefined, {
+      context: { showNotification: false },
+    });
     expect(creds?.map((c) => c.key)).toEqual(['ORG_SECRET']);
   });
 

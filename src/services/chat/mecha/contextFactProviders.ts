@@ -216,7 +216,9 @@ export const createBrowserContextFactProviders = ({
   // workspace's shared organization creds inside a workspace, personal
   // creds otherwise — the same rule the server runtime applies.
   listCredentials: async () => {
-    const result = await lambdaClient.market.creds.listForContext.query();
+    const result = await lambdaClient.market.creds.listForContext.query(undefined, {
+      context: { showNotification: false },
+    });
     return result.data as CredentialSummary[];
   },
 

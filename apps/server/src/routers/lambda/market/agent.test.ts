@@ -104,3 +104,41 @@ describe('agentRouter.publishOrCreate', () => {
     expect(mockMarketSDK.headers['x-lobe-owner-account-id']).toBeUndefined();
   });
 });
+
+describe('agentRouter.getOnboardingFull', () => {
+  let fetchSpy: ReturnType<typeof vi.spyOn>;
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    fetchSpy = vi.spyOn(globalThis, 'fetch' as never);
+  });
+
+  it('returns an empty catalog without calling upstream when no Market credentials exist', async () => {
+    const { generateTrustedClientToken } = await import('@/libs/trusted-client');
+    vi.mocked(generateTrustedClientToken).mockReturnValueOnce(undefined);
+
+    const caller = agentRouter.createCaller({ serverDB: {}, userId: 'user-1' } as any);
+
+    await expect(caller.getOnboardingFull({ locale: 'zh-CN' })).resolves.toEqual({});
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('returns an empty catalog instead of 500 when upstream responds 401 Unauthorized', async () => {
+    fetchSpy.mockResolvedValueOnce(new Response('Unauthorized', { status: 401 }));
+
+    const caller = agentRouter.createCaller({ serverDB: {}, userId: 'user-1' } as any);
+
+    await expect(caller.getOnboardingFull({ locale: 'en-US' })).resolves.toEqual({});
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('returns the catalog when Market credentials succeed', async () => {
+    const catalog = { productivity: [{ identifier: 'agent-1', name: 'Helper' }] };
+    fetchSpy.mockResolvedValueOnce(new Response(JSON.stringify(catalog), { status: 200 }));
+
+    const caller = agentRouter.createCaller({ serverDB: {}, userId: 'user-1' } as any);
+
+    await expect(caller.getOnboardingFull({ locale: 'en-US' })).resolves.toEqual(catalog);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+  });
+});

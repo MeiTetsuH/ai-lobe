@@ -1,3 +1,5 @@
+import { MARKET_AUTH_REQUIRED_MESSAGE } from '@lobechat/desktop-bridge';
+
 import { isTrustedClientEnabled, type TrustedClientUserInfo } from '@/libs/trusted-client';
 import { MarketService } from '@/server/services/market';
 
@@ -35,11 +37,13 @@ export const marketSDK = trpc.middleware(async (opts) => {
 
 /**
  * Middleware that requires authentication for Market API access.
- * This middleware ensures that either accessToken or marketUserInfo is available.
  * It should be used after marketUserInfo and marketSDK middlewares.
  *
- * If trusted client is enabled, authentication check is skipped.
- * Throws UNAUTHORIZED error if neither authentication method is available.
+ * When trusted client is enabled, server-side trust tokens authenticate requests.
+ * Otherwise, a Market OAuth accessToken is required — local `marketUserInfo` alone
+ * cannot authenticate to Market APIs and would cause upstream 401 -> 500 errors.
+ * Throws UNAUTHORIZED with MARKET_AUTH_REQUIRED_MESSAGE so responseMeta does not
+ * emit X-Auth-Required (which would falsely prompt LobeHub re-login).
  */
 export const requireMarketAuth = trpc.middleware(async (opts) => {
   // If trusted client is enabled, skip authentication check
@@ -49,15 +53,11 @@ export const requireMarketAuth = trpc.middleware(async (opts) => {
 
   const ctx = opts.ctx as ContextWithMarketUserInfo;
 
-  // Check if any authentication is available
-  const hasAccessToken = !!ctx.marketAccessToken;
-  const hasUserInfo = !!ctx.marketUserInfo;
-
-  if (!hasAccessToken && !hasUserInfo) {
+  if (!ctx.marketAccessToken) {
     const { TRPCError } = await import('@trpc/server');
     throw new TRPCError({
       code: 'UNAUTHORIZED',
-      message: 'Authentication required. Please sign in.',
+      message: MARKET_AUTH_REQUIRED_MESSAGE,
     });
   }
 
