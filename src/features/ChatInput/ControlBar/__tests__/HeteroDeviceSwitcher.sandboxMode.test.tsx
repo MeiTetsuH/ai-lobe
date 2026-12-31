@@ -2,6 +2,8 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { DOWNLOAD_URL } from '@/const/url';
+
 import HeteroDeviceSwitcher from '../HeteroDeviceSwitcher';
 
 const state = vi.hoisted(() => ({
@@ -16,9 +18,7 @@ const state = vi.hoisted(() => ({
   isDesktop: false,
   localSandboxEntryEnabled: false,
   revalidateCapability: vi.fn(),
-  sandboxSelection: {} as Record<string, unknown>,
   selectTarget: vi.fn(),
-  toTemporary: vi.fn(),
   useLocalSandboxCapability: vi.fn(),
 }));
 
@@ -118,9 +118,6 @@ vi.mock('../DeviceGroupSubmenu', () => ({
   default: ({ label }: { label: string }) => <div>{label}</div>,
 }));
 vi.mock('../useSandboxNetworkToggle', () => ({ useSandboxNetworkToggle: () => vi.fn() }));
-vi.mock('../useSandboxOptions', () => ({
-  useSandboxOptions: () => ({ selection: state.sandboxSelection, toTemporary: state.toTemporary }),
-}));
 vi.mock('../useTopicAwareTargetSelect', () => ({
   useTopicAwareTargetSelect: () => ({ selectTarget: state.selectTarget, topicDeviceId: undefined }),
 }));
@@ -138,89 +135,40 @@ beforeEach(() => {
     hasOverride: false,
     scoped: false,
     setScope: vi.fn(),
-    workspaceDefault: { target: 'sandbox' },
+    workspaceDefault: { target: 'auto' },
   };
   state.capability = undefined;
   state.devices = [];
   state.isDesktop = false;
   state.localSandboxEntryEnabled = false;
   state.revalidateCapability.mockReset();
-  state.sandboxSelection = {};
   state.selectTarget.mockReset().mockResolvedValue(undefined);
   state.selectExecutionTarget.mockReset().mockResolvedValue(true);
-  state.toTemporary.mockReset().mockResolvedValue(undefined);
   state.useLocalSandboxCapability.mockReset();
 });
 
-// T-14791: one cloud sandbox, picked directly. The drive is gone, so the row
-// opens no second level with a temporary / folder choice any more.
-describe('HeteroDeviceSwitcher — cloud sandbox', () => {
-  it('names only the cloud sandbox on the chip and offers it as one row', () => {
+// Self-hosted fork: cloud sandbox is hidden from the picker menu while preserving
+// chip display for legacy configs and desktop download links on Web.
+describe('HeteroDeviceSwitcher — cloud sandbox hidden', () => {
+  it('hides the cloud sandbox row and promo badge while keeping legacy chip display', () => {
     render(<HeteroDeviceSwitcher agentId="agent-1" />);
 
     expect(screen.getAllByTestId('chip')[0].textContent).toBe(SANDBOX);
-    expect(screen.getByTestId('cloud-sandbox-row')).toBeInTheDocument();
+    expect(screen.queryByTestId('cloud-sandbox-row')).toBeNull();
+    expect(screen.queryByText('heteroAgent.executionTarget.sandboxFreeTag')).toBeNull();
     expect(screen.queryByText('heteroAgent.executionTarget.persistentSandbox')).toBeNull();
     expect(screen.queryByText('heteroAgent.executionTarget.temporarySandbox')).toBeNull();
     expect(screen.queryByTestId('sandbox-group')).toBeNull();
+    expect(screen.getAllByText(SANDBOX)).toHaveLength(1);
   });
 
-  it('marks the cloud sandbox row as free for a limited time', () => {
+  it('keeps the desktop download card on web when no devices are connected', () => {
     render(<HeteroDeviceSwitcher agentId="agent-1" />);
 
-    expect(screen.getByTestId('cloud-sandbox-row').textContent).toContain(
-      'heteroAgent.executionTarget.sandboxFreeTag',
-    );
-  });
-
-  it('selects the cloud sandbox on click without a second level', async () => {
-    state.agencyConfig = { executionTarget: 'none' };
-    render(<HeteroDeviceSwitcher agentId="agent-1" />);
-
-    expect(screen.queryByText('sandboxOptions.temporary')).toBeNull();
-    fireEvent.click(screen.getByTestId('cloud-sandbox-row'));
-    await Promise.resolve();
-
-    expect(state.selectTarget).toHaveBeenCalledWith('sandbox', undefined, undefined, undefined);
-  });
-
-  // A conversation bound to a folder on a retired drive is refused by the
-  // server until the placement is gone; the pick is the way out, as the old
-  // "Temporary" option was.
-  it('clears a drive placement the conversation still carries once the sandbox is saved', async () => {
-    state.agencyConfig = { executionTarget: 'none' };
-    state.sandboxSelection = { workingDirectory: 'projects/demo' };
-    render(<HeteroDeviceSwitcher agentId="agent-1" />);
-
-    fireEvent.click(screen.getByTestId('cloud-sandbox-row'));
-    await Promise.resolve();
-
-    expect(state.selectTarget).toHaveBeenCalledTimes(1);
-    const afterApply = state.selectTarget.mock.calls[0][3] as () => Promise<void>;
-    expect(state.toTemporary).not.toHaveBeenCalled();
-    await afterApply();
-    expect(state.toTemporary).toHaveBeenCalledTimes(1);
-  });
-
-  it('clears the drive placement in place when the conversation already runs in the sandbox', async () => {
-    state.sandboxSelection = { instanceId: 'inst-1' };
-    render(<HeteroDeviceSwitcher agentId="agent-1" />);
-
-    fireEvent.click(screen.getByTestId('cloud-sandbox-row'));
-    await Promise.resolve();
-
-    expect(state.selectTarget).not.toHaveBeenCalled();
-    expect(state.toTemporary).toHaveBeenCalledTimes(1);
-  });
-
-  it('leaves a temporary conversation alone when it is already in the sandbox', async () => {
-    render(<HeteroDeviceSwitcher agentId="agent-1" />);
-
-    fireEvent.click(screen.getByTestId('cloud-sandbox-row'));
-    await Promise.resolve();
-
-    expect(state.selectTarget).not.toHaveBeenCalled();
-    expect(state.toTemporary).not.toHaveBeenCalled();
+    const downloadLink = screen
+      .getByText('heteroAgent.executionTarget.downloadDesktopTitle')
+      .closest('a');
+    expect(downloadLink).toHaveAttribute('href', DOWNLOAD_URL.default);
   });
 });
 
@@ -273,14 +221,13 @@ describe('HeteroDeviceSwitcher — first level', () => {
     expect(screen.getByText('heteroAgent.executionTarget.auto')).toBeTruthy();
   });
 
-  it('lists the cloud sandbox after auto and before the device groups', () => {
+  it('lists auto before the device groups without offering a cloud sandbox row', () => {
     render(<HeteroDeviceSwitcher agentId="agent-1" />);
 
     const auto = screen.getByText('heteroAgent.executionTarget.auto');
-    const sandbox = screen.getAllByText(SANDBOX).at(-1)!;
     const devices = screen.getByText('heteroAgent.executionTarget.myDevicesGroup');
-    expect(follows(auto, sandbox)).toBe(true);
-    expect(follows(sandbox, devices)).toBe(true);
+    expect(screen.queryByTestId('cloud-sandbox-row')).toBeNull();
+    expect(follows(auto, devices)).toBe(true);
   });
 });
 
@@ -376,10 +323,10 @@ describe('HeteroDeviceSwitcher — local sandbox entry on desktop', () => {
     expect(state.revalidateCapability).not.toHaveBeenCalled();
   });
 
-  it('keeps the cloud sandbox and this computer on offer', () => {
+  it('keeps auto and this computer on offer without the cloud sandbox row', () => {
     render(<HeteroDeviceSwitcher agentId="agent-1" />);
 
-    expect(screen.getByTestId('cloud-sandbox-row')).toBeInTheDocument();
+    expect(screen.queryByTestId('cloud-sandbox-row')).toBeNull();
     expect(screen.getByText('heteroAgent.executionTarget.local')).toBeInTheDocument();
     expect(screen.getByText('heteroAgent.executionTarget.auto')).toBeInTheDocument();
   });
@@ -484,22 +431,22 @@ describe('HeteroDeviceSwitcher — whose environment a pick changes', () => {
     published({ hasOverride: true, runSource: 'self' });
 
     render(<HeteroDeviceSwitcher agentId="agent-1" />);
-    fireEvent.click(screen.getByTestId('cloud-sandbox-row'));
+    fireEvent.click(screen.getByText('heteroAgent.executionTarget.auto'));
     await Promise.resolve();
 
-    expect(state.selectExecutionTarget).toHaveBeenCalledWith('sandbox', undefined);
+    expect(state.selectExecutionTarget).toHaveBeenCalledWith('auto', undefined);
     expect(state.selectTarget).not.toHaveBeenCalled();
-    expect(state.toTemporary).not.toHaveBeenCalled();
   });
 
   it('checks no row under Only me until the caller has a pick of their own', () => {
+    state.agencyConfig = { executionTarget: 'auto' };
     published({});
-    const { unmount } = render(<HeteroDeviceSwitcher agentId="agent-1" />);
-    expect(screen.getByTestId('cloud-sandbox-row').querySelector('.lucide-check')).not.toBeNull();
+    const { container, unmount } = render(<HeteroDeviceSwitcher agentId="agent-1" />);
+    expect(container.querySelector('.lucide-check')).not.toBeNull();
     unmount();
 
     published({ scope: 'self' });
-    render(<HeteroDeviceSwitcher agentId="agent-1" />);
-    expect(screen.getByTestId('cloud-sandbox-row').querySelector('.lucide-check')).toBeNull();
+    const { container: selfContainer } = render(<HeteroDeviceSwitcher agentId="agent-1" />);
+    expect(selfContainer.querySelector('.lucide-check')).toBeNull();
   });
 });

@@ -1,7 +1,6 @@
 'use client';
 
 import { isDesktop } from '@lobechat/const';
-import { HETEROGENEOUS_TYPE_LABELS } from '@lobechat/heterogeneous-agents';
 import type { DeviceExecutionTarget, DeviceListItem } from '@lobechat/types';
 import { agentDisplayName, isManagedCloudDevice } from '@lobechat/types';
 import { Button, Flexbox, Icon, Popover, Tag, toast, Tooltip } from '@lobehub/ui';
@@ -70,8 +69,6 @@ import { reconnectDevice } from './reconnectDevice';
 import { showManagedDeviceWakeError } from './showManagedDeviceWakeError';
 import { isThisComputerDevice, splitThisComputerDevices } from './thisComputerDevices';
 import { useSandboxNetworkToggle } from './useSandboxNetworkToggle';
-import { useSandboxOptions } from './useSandboxOptions';
-import { isPersistentSelection } from './useSandboxPlacement';
 import { useTopicAwareTargetSelect } from './useTopicAwareTargetSelect';
 
 const styles = stylex.create({
@@ -406,30 +403,6 @@ const HeteroDeviceSwitcher = memo<HeteroDeviceSwitcherProps>(({ agentId, placeme
     },
     [editsOthersDefault, selectExecutionTarget, selectTarget],
   );
-
-  // The drive is gone, so the cloud sandbox is always temporary — but a
-  // conversation can still carry a folder or an environment directory it was
-  // bound to on a retired drive, and the server refuses to run it there. The
-  // pick clears that placement, as the old "Temporary" option did, so the
-  // conversation continues in a temporary sandbox. Only read while the menu
-  // could act on it.
-  const { selection: sandboxSelection, toTemporary } = useSandboxOptions(agentId, {
-    enabled: supportsSandbox && (open || executionTarget === 'sandbox'),
-    topicId,
-  });
-  const handleSelectSandbox = async () => {
-    const clearPlacement = isPersistentSelection(sandboxSelection) ? toTemporary : undefined;
-    try {
-      if (executionTarget === 'sandbox' && !editsOthersDefault) {
-        setOpen(false);
-        await clearPlacement?.();
-        return;
-      }
-      await handleSelect('sandbox', undefined, undefined, clearPlacement);
-    } catch {
-      toast.error(t('workingDirectory.drive.pickFailed', { ns: 'device' }));
-    }
-  };
 
   // Setting up the backend raises an elevation prompt and creates a dedicated
   // OS account, so it only ever happens on this explicit click. The popover
@@ -783,36 +756,6 @@ const HeteroDeviceSwitcher = memo<HeteroDeviceSwitcherProps>(({ agentId, placeme
           icon={<ExecutionTargetIcon target={'auto'} />}
           label={t('heteroAgent.executionTarget.auto')}
           onClick={() => void handleSelect('auto')}
-        />
-      )}
-      {/* One cloud sandbox, picked directly: it always runs as a temporary
-          sandbox now that the drive is gone, and the pick drops any drive
-          placement the conversation still carries. A runtime that cannot use
-          it gets a disabled row saying why. */}
-      {supportsSandbox ? (
-        <OptionRow
-          compact
-          active={isActive('sandbox')}
-          icon={<ExecutionTargetIcon target={'sandbox'} />}
-          label={t('heteroAgent.executionTarget.sandbox')}
-          testId={'cloud-sandbox-row'}
-          badge={
-            <Tag color={'green'} size={'small'} style={{ flex: 'none' }}>
-              {t('heteroAgent.executionTarget.sandboxFreeTag')}
-            </Tag>
-          }
-          onClick={() => void handleSelectSandbox()}
-        />
-      ) : (
-        <OptionRow
-          compact
-          disabled
-          icon={<ExecutionTargetIcon target={'sandbox'} />}
-          label={t('heteroAgent.executionTarget.sandbox')}
-          desc={t('heteroAgent.executionTarget.sandboxUnsupported', {
-            name: heteroType ? HETEROGENEOUS_TYPE_LABELS[heteroType] : undefined,
-          })}
-          onClick={() => {}}
         />
       )}
       {/* This machine, fenced: writes confined to the working

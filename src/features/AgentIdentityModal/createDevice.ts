@@ -30,7 +30,7 @@ export const resolveCreateAgentDeviceOptions = (
   desktop: boolean,
   cloudHost: CreateAgentCloudHostState = 'hidden',
 ): CreateAgentDevice[] => {
-  const base: CreateAgentDevice[] = desktop ? ['auto', 'local', 'sandbox'] : ['auto', 'sandbox'];
+  const base: CreateAgentDevice[] = desktop ? ['auto', 'local'] : ['auto'];
   if (cloudHost === 'available') return ['cloudHost', ...base];
   if (cloudHost === 'locked') return [...base, 'cloudHost'];
   return base;

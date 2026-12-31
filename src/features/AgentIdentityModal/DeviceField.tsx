@@ -88,6 +88,8 @@ const DeviceField = ({ cloudHost, onChange, value }: DeviceFieldProps) => {
   const options = resolveCreateAgentDeviceOptions(isDesktop, cloudHost.state);
   const locked = cloudHost.state === 'locked' ? 'cloudHost' : undefined;
 
+  if (options.length <= 1) return null;
+
   // Arrow keys move among the rows that can be chosen, as a native radio group does.
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     const next = stepCreateAgentDevice(value, event.key, options, locked);
@@ -144,11 +146,6 @@ const DeviceField = ({ cloudHost, onChange, value }: DeviceFieldProps) => {
                   <Icon icon={LockIcon} />
                   {t('settingAgent.device.cloudHost.locked')}
                 </Flexbox>
-              </Tag>
-            )}
-            {option === 'sandbox' && (
-              <Tag color={'green'} size={'small'} style={{ flex: 'none' }}>
-                {t('settingAgent.device.sandbox.free')}
               </Tag>
             )}
           </Flexbox>

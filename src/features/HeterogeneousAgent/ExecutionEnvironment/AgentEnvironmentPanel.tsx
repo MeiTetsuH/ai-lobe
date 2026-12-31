@@ -1,7 +1,6 @@
 'use client';
 
 import { isDesktop } from '@lobechat/const';
-import { HETEROGENEOUS_TYPE_LABELS } from '@lobechat/heterogeneous-agents';
 import {
   agentDisplayName,
   type DeviceExecutionTarget,
@@ -13,7 +12,6 @@ import { Alert, Button, Flexbox, Icon, Tag, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import {
-  BoxIcon,
   CheckIcon,
   ClockIcon,
   CloudIcon,
@@ -48,7 +46,6 @@ import {
 import { getPrivateDeviceBlock } from '@/features/HeterogeneousAgent/ExecutionEnvironment/heteroTargetSelection';
 import { useAgentManagementAccess } from '@/features/ResourcePermission/useAgentManagementAccess';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import { isHeterogeneousSandboxExecutionAvailable } from '@/helpers/executionTarget';
 import { useAgentStore } from '@/store/agent';
 import { useDeviceList } from '@/store/device';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
@@ -176,6 +173,19 @@ const styles = stylex.create({
     cursor: 'not-allowed',
     opacity: 0.55,
   },
+  modeGrid1: {
+    display: 'grid',
+    gap: 10,
+    gridTemplateColumns: 'minmax(0, 1fr)',
+  },
+  modeGrid2: {
+    display: 'grid',
+    gap: 10,
+    gridTemplateColumns: {
+      '@container (max-width: 520px)': 'minmax(0, 1fr)',
+      'default': 'repeat(2, minmax(0, 1fr))',
+    },
+  },
   modeGrid3: {
     display: 'grid',
     gap: 10,
@@ -299,7 +309,6 @@ const AgentEnvironmentPanel = ({
     isWorkspaceAgent,
     scope: executionScope,
   });
-  const supportsSandbox = isHeterogeneousSandboxExecutionAvailable(providerType);
   const builtin = !providerType;
   const showManagedDeviceCreate = useServerConfigStore(
     serverConfigSelectors.enableManagedCloudDevice,
@@ -310,6 +319,7 @@ const AgentEnvironmentPanel = ({
   const { data: devices, error, isConfirmed, mutate } = useDeviceList();
   const pool = devicePoolForAgent(devices, isWorkspaceAgent);
   const cloudDevices = pool.filter(isManagedCloudDevice);
+  const showCloudMode = canCreateAndBindCloudDevice || cloudDevices.length > 0;
   const connectedDevices = pool.filter((d) => !isManagedCloudDevice(d));
   const boundDevice = target === 'device' ? pool.find((d) => d.deviceId === deviceId) : undefined;
 
@@ -320,7 +330,13 @@ const AgentEnvironmentPanel = ({
   );
   const setPreviewMode = (mode: EnvironmentMode | null) =>
     setPreviewState(mode ? { key: targetKey, mode } : null);
-  const activeMode = previewState?.key === targetKey ? previewState.mode : derivedMode;
+  const rawActiveMode = previewState?.key === targetKey ? previewState.mode : derivedMode;
+  const activeMode =
+    rawActiveMode === 'sandbox' || (rawActiveMode === 'cloud' && !showCloudMode)
+      ? builtin
+        ? 'auto'
+        : 'device'
+      : rawActiveMode;
 
   const privateDeviceBlock =
     executionScope === 'self'
@@ -381,6 +397,7 @@ const AgentEnvironmentPanel = ({
     if (isPending || !isSelectable) return;
 
     if (mode === 'cloud') {
+      if (!showCloudMode) return;
       if (selectedCloudDevice) {
         setPreviewMode(null);
         return;
@@ -400,13 +417,6 @@ const AgentEnvironmentPanel = ({
     if (mode === 'auto') {
       setPreviewMode(null);
       void selectExecutionTarget('auto');
-      return;
-    }
-
-    if (mode === 'sandbox') {
-      if (!supportsSandbox) return;
-      setPreviewMode(null);
-      void selectExecutionTarget('sandbox');
       return;
     }
 
@@ -445,35 +455,21 @@ const AgentEnvironmentPanel = ({
           },
         ]
       : []),
-    {
-      badge: (
-        <Tag color={'info'} size={'small'} style={{ flex: 'none' }}>
-          {t('settingAgent.envPage.modes.cloud.badge')}
-        </Tag>
-      ),
-      desc: t('settingAgent.envPage.modes.cloud.desc'),
-      icon: <Icon icon={CloudIcon} size={ICON_SIZE.md} />,
-      key: 'cloud',
-      title: t('settingAgent.envPage.modes.cloud.title'),
-    },
-    {
-      badge: supportsSandbox ? (
-        <Tag color={'green'} size={'small'} style={{ flex: 'none' }}>
-          {t('settingAgent.envPage.modes.sandbox.badge')}
-        </Tag>
-      ) : undefined,
-      desc: supportsSandbox
-        ? t('settingAgent.envPage.modes.sandbox.desc')
-        : t('chat:heteroAgent.executionTarget.sandboxUnsupported', {
-            name: providerType
-              ? HETEROGENEOUS_TYPE_LABELS[providerType as keyof typeof HETEROGENEOUS_TYPE_LABELS]
-              : undefined,
-          }),
-      disabled: !supportsSandbox,
-      icon: <Icon icon={BoxIcon} size={ICON_SIZE.md} />,
-      key: 'sandbox',
-      title: t('settingAgent.envPage.modes.sandbox.title'),
-    },
+    ...(showCloudMode
+      ? [
+          {
+            badge: (
+              <Tag color={'info'} size={'small'} style={{ flex: 'none' }}>
+                {t('settingAgent.envPage.modes.cloud.badge')}
+              </Tag>
+            ),
+            desc: t('settingAgent.envPage.modes.cloud.desc'),
+            icon: <Icon icon={CloudIcon} size={ICON_SIZE.md} />,
+            key: 'cloud' as const,
+            title: t('settingAgent.envPage.modes.cloud.title'),
+          },
+        ]
+      : []),
     {
       desc: t('settingAgent.envPage.modes.device.desc'),
       icon: <Icon icon={isDesktop ? LaptopIcon : MonitorSmartphoneIcon} size={ICON_SIZE.md} />,
@@ -569,7 +565,15 @@ const AgentEnvironmentPanel = ({
         <div
           aria-label={t('settingAgent.envPage.modeTitle')}
           role={'radiogroup'}
-          {...stylex.props(modes.length === 4 ? styles.modeGrid4 : styles.modeGrid3)}
+          {...stylex.props(
+            modes.length >= 4
+              ? styles.modeGrid4
+              : modes.length === 3
+                ? styles.modeGrid3
+                : modes.length === 2
+                  ? styles.modeGrid2
+                  : styles.modeGrid1,
+          )}
         >
           {modes.map((mode) => {
             const active = activeMode === mode.key;
@@ -620,7 +624,7 @@ const AgentEnvironmentPanel = ({
       {error ? <AsyncError error={error} variant={'inline'} onRetry={() => void mutate()} /> : null}
 
       {/* ─── Contextual panel for the active mode ─── */}
-      {activeMode === 'cloud' && (
+      {showCloudMode && activeMode === 'cloud' && (
         <Flexbox gap={12}>
           {cloudDevices.length > 0 ? (
             selectedCloudDevice ? (

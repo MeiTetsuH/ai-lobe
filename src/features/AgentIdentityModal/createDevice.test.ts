@@ -8,48 +8,43 @@ import {
 } from './createDevice';
 
 describe('resolveCreateAgentDeviceOptions', () => {
-  it('leads with auto, lists no cloud host by default, and never offers this computer on the web', () => {
-    expect(resolveCreateAgentDeviceOptions(false)).toEqual(['auto', 'sandbox']);
-    expect(resolveCreateAgentDeviceOptions(false, 'hidden')).toEqual(['auto', 'sandbox']);
+  it('leads with auto, omits the unused cloud sandbox, and never offers this computer on the web', () => {
+    expect(resolveCreateAgentDeviceOptions(false)).toEqual(['auto']);
+    expect(resolveCreateAgentDeviceOptions(false, 'hidden')).toEqual(['auto']);
   });
 
-  it('offers this computer on the desktop app', () => {
-    expect(resolveCreateAgentDeviceOptions(true)).toEqual(['auto', 'local', 'sandbox']);
+  it('offers this computer on the desktop app without the cloud sandbox', () => {
+    expect(resolveCreateAgentDeviceOptions(true)).toEqual(['auto', 'local']);
   });
 
   it('lists a locked cloud host last and an available one first', () => {
-    expect(resolveCreateAgentDeviceOptions(false, 'locked')).toEqual([
-      'auto',
-      'sandbox',
-      'cloudHost',
-    ]);
+    expect(resolveCreateAgentDeviceOptions(false, 'locked')).toEqual(['auto', 'cloudHost']);
     expect(resolveCreateAgentDeviceOptions(true, 'available')).toEqual([
       'cloudHost',
       'auto',
       'local',
-      'sandbox',
     ]);
   });
 });
 
 describe('stepCreateAgentDevice', () => {
-  const web = resolveCreateAgentDeviceOptions(false, 'locked');
+  const desktop = resolveCreateAgentDeviceOptions(true, 'locked');
 
   it('moves down and up among the choosable rows', () => {
-    expect(stepCreateAgentDevice('auto', 'ArrowDown', web, 'cloudHost')).toBe('sandbox');
-    expect(stepCreateAgentDevice('sandbox', 'ArrowUp', web, 'cloudHost')).toBe('auto');
-    expect(stepCreateAgentDevice('auto', 'ArrowRight', web, 'cloudHost')).toBe('sandbox');
-    expect(stepCreateAgentDevice('sandbox', 'ArrowLeft', web, 'cloudHost')).toBe('auto');
+    expect(stepCreateAgentDevice('auto', 'ArrowDown', desktop, 'cloudHost')).toBe('local');
+    expect(stepCreateAgentDevice('local', 'ArrowUp', desktop, 'cloudHost')).toBe('auto');
+    expect(stepCreateAgentDevice('auto', 'ArrowRight', desktop, 'cloudHost')).toBe('local');
+    expect(stepCreateAgentDevice('local', 'ArrowLeft', desktop, 'cloudHost')).toBe('auto');
   });
 
   it('skips the locked cloud host and wraps around', () => {
-    expect(stepCreateAgentDevice('sandbox', 'ArrowDown', web, 'cloudHost')).toBe('auto');
-    expect(stepCreateAgentDevice('auto', 'ArrowUp', web, 'cloudHost')).toBe('sandbox');
+    expect(stepCreateAgentDevice('local', 'ArrowDown', desktop, 'cloudHost')).toBe('auto');
+    expect(stepCreateAgentDevice('auto', 'ArrowUp', desktop, 'cloudHost')).toBe('local');
     expect(
       stepCreateAgentDevice(
-        'sandbox',
+        'auto',
         'ArrowDown',
-        resolveCreateAgentDeviceOptions(true, 'locked'),
+        resolveCreateAgentDeviceOptions(false, 'locked'),
         'cloudHost',
       ),
     ).toBe('auto');
@@ -62,7 +57,7 @@ describe('stepCreateAgentDevice', () => {
   });
 
   it('ignores other keys', () => {
-    expect(stepCreateAgentDevice('auto', 'Enter', web)).toBeUndefined();
+    expect(stepCreateAgentDevice('auto', 'Enter', desktop)).toBeUndefined();
   });
 });
 
