@@ -299,6 +299,44 @@ const toJsonSafe = (cause: object): unknown => {
   }
 };
 
+const SOCKET_DISCONNECT_PATTERN = /ECONNRESET|EPIPE|socket hang up|other side closed/i;
+
+/**
+ * The upstream connection dropped while the SDK iterator was reading the body: undici throws
+ * `TypeError: terminated` with the socket error as `cause` (e.g. `read ECONNRESET`). Nothing
+ * failed to parse, so it is a provider stream interruption, not a `ProviderBizError` that the
+ * router later rewraps as a harness `StreamChunkError`.
+ */
+const isUpstreamDisconnect = (errorData: { causeMessage?: unknown; message?: unknown }) =>
+  (typeof errorData.message === 'string' &&
+    (errorData.message === 'terminated' || SOCKET_DISCONNECT_PATTERN.test(errorData.message))) ||
+  (typeof errorData.causeMessage === 'string' &&
+    SOCKET_DISCONNECT_PATTERN.test(errorData.causeMessage));
+
+const logStreamIteratorError = (error: unknown, context?: StreamErrorContext): void => {
+  const errObj =
+    error && typeof error === 'object' ? (error as Record<string, unknown>) : undefined;
+  const name = typeof errObj?.name === 'string' ? errObj.name : undefined;
+  const message = typeof errObj?.message === 'string' ? errObj.message : String(error);
+  const cause = errObj?.cause;
+  const causeAsError = cause instanceof Error ? cause : undefined;
+  const causeName = causeAsError?.name;
+  const causeMessage = causeAsError?.message;
+  const code = getUpstreamQuotaCode(error);
+  const disconnect = isUpstreamDisconnect({ causeMessage, message });
+
+  console.error('[model-runtime:stream-error]', {
+    ...(context?.provider ? { provider: context.provider } : {}),
+    ...(context?.model ? { model: context.model } : {}),
+    ...(name ? { name } : {}),
+    message,
+    ...(causeName ? { causeName } : {}),
+    ...(causeMessage ? { causeMessage } : {}),
+    ...(code ? { code } : {}),
+    ...(disconnect ? { disconnect: true } : {}),
+  });
+};
+
 export function readableFromAsyncIterable<T>(
   iterable: AsyncIterable<T>,
   context?: StreamErrorContext,
@@ -323,6 +361,7 @@ export function readableFromAsyncIterable<T>(
           return;
         }
 
+        logStreamIteratorError(error, context);
         controller.enqueue(buildStreamErrorPayload(error, context) as T);
         controller.close();
       }
@@ -359,6 +398,7 @@ export const convertIterableToStream = <T>(
           return;
         }
 
+        logStreamIteratorError(error, context);
         controller.enqueue(buildStreamErrorPayload(error, context) as T);
         controller.close();
       }
@@ -378,6 +418,7 @@ export const convertIterableToStream = <T>(
           return;
         }
 
+        logStreamIteratorError(error, context);
         controller.enqueue(buildStreamErrorPayload(error, context) as T);
         controller.close();
       }
@@ -421,20 +462,6 @@ export function createCallbacksTransformer(
 }
 
 export const FIRST_CHUNK_ERROR_KEY = '_isFirstChunkError';
-
-const SOCKET_DISCONNECT_PATTERN = /ECONNRESET|EPIPE|socket hang up|other side closed/i;
-
-/**
- * The upstream connection dropped while the SDK iterator was reading the body: undici throws
- * `TypeError: terminated` with the socket error as `cause` (e.g. `read ECONNRESET`). Nothing
- * failed to parse, so it is a provider stream interruption, not a `ProviderBizError` that the
- * router later rewraps as a harness `StreamChunkError`.
- */
-const isUpstreamDisconnect = (errorData: { causeMessage?: unknown; message?: unknown }) =>
-  (typeof errorData.message === 'string' &&
-    (errorData.message === 'terminated' || SOCKET_DISCONNECT_PATTERN.test(errorData.message))) ||
-  (typeof errorData.causeMessage === 'string' &&
-    SOCKET_DISCONNECT_PATTERN.test(errorData.causeMessage));
 
 export const firstErrorStage = (
   errorHandler?: (errorJson: any) => any,

@@ -143,6 +143,11 @@ export class StreamingHandler {
    * Handle streaming finish
    */
   async handleFinish(finishData: FinishData): Promise<StreamingResult> {
+    // End any still-open reasoning phase when the stream terminates during
+    // reasoning without a trailing text/tool/stop chunk so the reasoning child
+    // operation and duration are always finalized.
+    this.endReasoningIfNeeded();
+
     // Update traceId
     if (finishData.traceId) {
       this.msgTraceId = finishData.traceId;

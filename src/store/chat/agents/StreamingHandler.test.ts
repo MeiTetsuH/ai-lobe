@@ -671,6 +671,34 @@ describe('StreamingHandler', () => {
       expect(result.metadata.reasoning?.responseItems).toEqual([responseItem]);
       expect(result.metadata.reasoning?.signature).toBe('scoped-signature');
     });
+
+    it('should finalize open reasoning operation and duration when finish arrives without text or stop chunk', async () => {
+      const callbacks = createMockCallbacks();
+      const handler = new StreamingHandler(mockContext, callbacks);
+
+      handler.handleChunk({ type: 'reasoning', text: 'Still thinking...' });
+      await new Promise((r) => setTimeout(r, 10));
+
+      const result = await handler.handleFinish({ type: 'stop' });
+
+      expect(callbacks.onReasoningComplete).toHaveBeenCalledTimes(1);
+      expect(callbacks.onReasoningComplete).toHaveBeenCalledWith('reasoning-op-id');
+      expect(result.metadata.reasoning?.content).toBe('Still thinking...');
+      expect(result.metadata.reasoning?.duration).toBeGreaterThan(0);
+    });
+
+    it('should not complete reasoning twice when stop chunk precedes handleFinish', async () => {
+      const callbacks = createMockCallbacks();
+      const handler = new StreamingHandler(mockContext, callbacks);
+
+      handler.handleChunk({ type: 'reasoning', text: 'Thinking...' });
+      await new Promise((r) => setTimeout(r, 10));
+      handler.handleChunk({ type: 'stop' });
+
+      await handler.handleFinish({ type: 'stop' });
+
+      expect(callbacks.onReasoningComplete).toHaveBeenCalledTimes(1);
+    });
   });
 
   describe('getter methods', () => {
