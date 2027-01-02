@@ -23,6 +23,7 @@
     "@lobechat/mcp-elicitation": "workspace:*",
     "@lobechat/types": "workspace:*",
     "@lobechat/utils": "workspace:*",
+    "@vercel/functions": "^3.9.2",
     "p-map": "^7.0.6",
     "random-words": "^2.0.1",
     "remark-gfm": "^4.0.1",

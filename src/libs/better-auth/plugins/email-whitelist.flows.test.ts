@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { betterAuth } from 'better-auth';
 import { memoryAdapter } from 'better-auth/adapters/memory';
+import { emailOTP, magicLink } from 'better-auth/plugins';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { EMAIL_NOT_ALLOWED_CODE } from '../constants';
@@ -14,26 +15,29 @@ const BASE_URL = 'http://localhost:3000';
 const PASSWORD = 'password-123456';
 
 /**
- * A real Better Auth instance with the production change-email setup (enabled, verification
- * email configured), so the tests exercise Better Auth's own sign-up, change-email and
- * verification-link flows instead of asserting hook wiring.
+ * A real Better Auth instance with the production change-email, magic-link, and OTP setup,
+ * so the tests exercise Better Auth's own endpoints and hooks end to end.
  */
 const createAuth = () => {
   const db: Record<string, any[]> = { account: [], session: [], user: [], verification: [] };
   const sendVerificationEmail = vi.fn(
     async (_data: { url: string; user: { email: string } }, _request?: Request) => {},
   );
+  const sendMagicLink = vi.fn(async (_data: { email: string; url: string }) => {});
+  const sendVerificationOTP = vi.fn(
+    async (_data: { email: string; otp: string; type: string }) => {},
+  );
   const auth = betterAuth({
     baseURL: BASE_URL,
     database: memoryAdapter(db),
     emailAndPassword: { enabled: true },
     emailVerification: { sendVerificationEmail },
-    plugins: [emailWhitelist()],
+    plugins: [emailWhitelist(), magicLink({ sendMagicLink }), emailOTP({ sendVerificationOTP })],
     secret: 'test-secret-test-secret-test-secret',
     user: { changeEmail: { enabled: true } },
   });
 
-  return { auth, db, sendVerificationEmail };
+  return { auth, db, sendMagicLink, sendVerificationEmail, sendVerificationOTP };
 };
 
 type Auth = ReturnType<typeof createAuth>['auth'];
@@ -66,6 +70,54 @@ describe('emailWhitelist', () => {
     await expect(signUp(auth, 'someone@other.com')).rejects.toMatchObject({
       body: { code: EMAIL_NOT_ALLOWED_CODE },
     });
+  });
+
+  it('blocks magic-link email dispatch before sendMagicLink runs for unwhitelisted addresses', async () => {
+    env.AUTH_ALLOWED_EMAILS = 'Allowed.COM,VIP@Special.org';
+    const { auth, sendMagicLink } = createAuth();
+
+    await expect(
+      auth.api.signInMagicLink({
+        body: { email: 'stranger@other.com' },
+        headers: new Headers({ origin: BASE_URL }),
+      }),
+    ).rejects.toMatchObject({
+      body: { code: EMAIL_NOT_ALLOWED_CODE },
+      statusCode: 403,
+    });
+    expect(sendMagicLink).not.toHaveBeenCalled();
+
+    await expect(
+      auth.api.signInMagicLink({
+        body: { email: 'vip@special.org' },
+        headers: new Headers({ origin: BASE_URL }),
+      }),
+    ).resolves.toMatchObject({ status: true });
+    expect(sendMagicLink).toHaveBeenCalledTimes(1);
+  });
+
+  it('blocks OTP email dispatch before sendVerificationOTP runs for unwhitelisted addresses', async () => {
+    env.AUTH_ALLOWED_EMAILS = 'Allowed.COM';
+    const { auth, sendVerificationOTP } = createAuth();
+
+    await expect(
+      auth.api.sendVerificationOTP({
+        body: { email: 'bot@untrusted.com', type: 'sign-in' },
+        headers: new Headers({ origin: BASE_URL }),
+      }),
+    ).rejects.toMatchObject({
+      body: { code: EMAIL_NOT_ALLOWED_CODE },
+      statusCode: 403,
+    });
+    expect(sendVerificationOTP).not.toHaveBeenCalled();
+
+    await expect(
+      auth.api.sendVerificationOTP({
+        body: { email: 'Member@allowed.com', type: 'sign-in' },
+        headers: new Headers({ origin: BASE_URL }),
+      }),
+    ).resolves.toMatchObject({ success: true });
+    expect(sendVerificationOTP).toHaveBeenCalledTimes(1);
   });
 
   it('rejects changing the email to an address outside the whitelist', async () => {

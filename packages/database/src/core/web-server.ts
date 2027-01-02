@@ -1,4 +1,5 @@
 import { neonConfig, Pool as NeonPool } from '@neondatabase/serverless';
+import { attachDatabasePool } from '@vercel/functions';
 import { drizzle as neonDrizzle } from 'drizzle-orm/neon-serverless';
 import { drizzle as nodeDrizzle } from 'drizzle-orm/node-postgres';
 import { Pool as NodePool } from 'pg';
@@ -78,12 +79,15 @@ If you don't have it, please run \`openssl rand -base64 32\` to create one.
   if (env.DATABASE_DRIVER === 'node') {
     const client = new NodePool({
       connectionString,
+      keepAlive: true,
+      keepAliveInitialDelayMillis: 10_000,
       ...poolOptions,
       ...(env.DATABASE_PREPARED_STATEMENTS ? { Client: PreparedStatementClient } : {}),
     });
     // Without an 'error' listener a dropped connection becomes an uncaughtException and exits
     // the process; a checked-out connection that drops is also removed from the pool right away.
     observePoolErrors(client, 'NodePool');
+    attachDatabasePool(client);
     registerPoolForMetrics(MAIN_DB_POOL_NAME, client);
     if (env.DATABASE_SLOW_QUERY_MS) logSlowQueries(client, env.DATABASE_SLOW_QUERY_MS);
     return withTransactionRetry(nodeDrizzle(client, { schema }), 'NodePool');

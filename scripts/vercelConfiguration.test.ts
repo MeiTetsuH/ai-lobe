@@ -1,7 +1,13 @@
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
+
+const require = createRequire(import.meta.url);
+const { pathToRegexp } = require('next/dist/compiled/path-to-regexp') as {
+  pathToRegexp: (pattern: string) => RegExp;
+};
 
 const repoRoot = path.resolve(import.meta.dirname, '..');
 
@@ -89,6 +95,54 @@ describe('private Vercel deployment configuration', () => {
       .filter((name): name is string => Boolean(name) && !closure.has(name));
 
     expect(missingPackages).toEqual([]);
+  });
+
+  it('serves 1-year immutable cache headers for content-hashed SPA assets while preserving the 1-day /_spa fallback', () => {
+    const vercelConfig = JSON.parse(
+      fs.readFileSync(path.join(repoRoot, 'vercel.json'), 'utf8'),
+    ) as {
+      headers: Array<{ headers: Array<{ key: string; value: string }>; source: string }>;
+    };
+
+    const compiledRules = vercelConfig.headers.map((rule) => ({
+      headers: rule.headers,
+      regex: pathToRegexp(rule.source),
+    }));
+
+    const resolveEffectiveHeaders = (pathname: string) => {
+      const resolved = new Map<string, string>();
+      for (const rule of compiledRules) {
+        if (rule.regex.test(pathname)) {
+          for (const header of rule.headers) {
+            resolved.set(header.key.toLowerCase(), header.value);
+          }
+        }
+      }
+      return resolved;
+    };
+
+    const immutableValue = 'public, max-age=31536000, s-maxage=31536000, immutable';
+    const fallbackValue =
+      'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=86400, immutable';
+
+    for (const surface of ['_spa', '_spa-auth', '_spa-share', '_spa-workbench']) {
+      for (const subdir of ['assets', 'vendor', 'i18n', 'shiki', 'model-bank', 'devtools']) {
+        const samplePath =
+          subdir === 'i18n'
+            ? `/${surface}/i18n/zh-CN/chat-abc123.json`
+            : `/${surface}/${subdir}/chunk-abc123.js`;
+        const headers = resolveEffectiveHeaders(samplePath);
+        expect(headers.get('cache-control'), samplePath).toBe(immutableValue);
+        expect(headers.get('cdn-cache-control'), samplePath).toBe(immutableValue);
+        expect(headers.get('x-robots-tag'), samplePath).toBe('noindex, nofollow');
+      }
+    }
+
+    for (const unhashedRootPath of ['/_spa/favicon.ico', '/_spa/apple-touch-icon.png']) {
+      const headers = resolveEffectiveHeaders(unhashedRootPath);
+      expect(headers.get('cache-control'), unhashedRootPath).toBe(fallbackValue);
+      expect(headers.get('cdn-cache-control'), unhashedRootPath).toBe(fallbackValue);
+    }
   });
 
   it.each([

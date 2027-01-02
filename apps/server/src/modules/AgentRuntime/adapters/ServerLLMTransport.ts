@@ -42,7 +42,7 @@ import {
   chatSpanName,
   tracer as agentRuntimeTracer,
 } from '@lobechat/observability-otel/modules/agent-runtime';
-import { RequestTrigger, toAgentShareVisitorIds } from '@lobechat/types';
+import { type OpenAIChatMessage, RequestTrigger, toAgentShareVisitorIds } from '@lobechat/types';
 import { type AiModelConfig, ModelProvider } from 'model-bank';
 
 import { AiModelModel } from '@/database/models/aiModel';
@@ -69,6 +69,7 @@ import type { LlmExecutionSite } from '../llmRelay/resolveLlmExecutionSite';
 import { resolveLlmExecutionSite } from '../llmRelay/resolveLlmExecutionSite';
 import { getAgentRuntimeRedisClient } from '../redis';
 import type { IStreamEventManager } from '../types';
+import { resolveServerChatImageUrls } from './resolveServerChatImageUrls';
 import { createServerCallLlmAttempt, isLlmStepTimeoutError } from './serverCallLlmAttempt';
 import { resolveStepMaxTokens } from './stepOutputCap';
 
@@ -462,11 +463,22 @@ export class ServerLLMTransport implements LLMTransport {
     // Compression shares the run's provider, so it must share the same wire protocol:
     // the browser resolved `apiMode` from the provider switch, a server run has to as well.
     const apiMode = await this.getResponseApiMode(payload.provider);
+    const messages = await resolveServerChatImageUrls(
+      runtimePayload.messages as OpenAIChatMessage[],
+      {
+        abortSignal: this.ctx.abortSignal,
+        agentShareVisitor: state?.principal?.actor?.shareVisitor ?? this.ctx.agentShareVisitor,
+        db: this.ctx.serverDB,
+        userId: this.ctx.userId,
+        workspaceId: this.ctx.workspaceId,
+      },
+    );
 
     return this.streamCompletion(
       runtime,
       {
         ...runtimePayload,
+        messages,
         ...(deploymentName && { deploymentName }),
         ...(apiMode && { apiMode }),
       },
@@ -845,8 +857,18 @@ export class ServerLLMTransport implements LLMTransport {
       reasoningEffort: modelParameters?.reasoning_effort,
       requested: modelParameters?.max_tokens,
     });
+    const messages = await resolveServerChatImageUrls(
+      input.context.messages as OpenAIChatMessage[],
+      {
+        abortSignal: this.ctx.abortSignal,
+        agentShareVisitor: input.state.principal?.actor?.shareVisitor ?? this.ctx.agentShareVisitor,
+        db: this.ctx.serverDB,
+        userId: this.ctx.userId,
+        workspaceId: this.ctx.workspaceId,
+      },
+    );
     return {
-      messages: input.context.messages as ChatStreamPayload['messages'],
+      messages: messages as ChatStreamPayload['messages'],
       model: input.model,
       tools,
       ...(tools && input.state.toolChoice && { tool_choice: input.state.toolChoice }),

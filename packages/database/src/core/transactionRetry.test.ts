@@ -162,6 +162,11 @@ describe('isConnectionError', () => {
     ['PgBouncer shutting down', new Error('server shutting down')],
     ['a dropped socket', new Error('Connection terminated unexpectedly')],
     ['a client after a connection error', new Error('Client has encountered a connection error')],
+    [
+      'a TLS handshake disconnect',
+      new Error('Client network socket disconnected before secure TLS connection was established'),
+    ],
+    ['a socket hang up', new Error('socket hang up')],
     ['ECONNRESET', Object.assign(new Error('read ECONNRESET'), { code: 'ECONNRESET' })],
     ['ECONNREFUSED', Object.assign(new Error('connect ECONNREFUSED'), { code: 'ECONNREFUSED' })],
     ['EPIPE', Object.assign(new Error('write EPIPE'), { code: 'EPIPE' })],

@@ -32,7 +32,7 @@ describe('isEmailAllowed', () => {
   describe('domain matching', () => {
     beforeEach(() => {
       (authEnv as { AUTH_ALLOWED_EMAILS: string | undefined }).AUTH_ALLOWED_EMAILS =
-        'example.com,company.org';
+        'example.com,Company.ORG';
     });
 
     it('should allow email from whitelisted domain', () => {
@@ -44,16 +44,17 @@ describe('isEmailAllowed', () => {
       expect(isEmailAllowed('user@other.com')).toBe(false);
     });
 
-    it('should be case-sensitive for domain', () => {
-      expect(isEmailAllowed('user@Example.com')).toBe(false);
-      expect(isEmailAllowed('user@EXAMPLE.COM')).toBe(false);
+    it('should match domain case-insensitively on both sides', () => {
+      expect(isEmailAllowed('user@Example.com')).toBe(true);
+      expect(isEmailAllowed('user@EXAMPLE.COM')).toBe(true);
+      expect(isEmailAllowed('user@company.org')).toBe(true);
     });
   });
 
   describe('exact email matching', () => {
     beforeEach(() => {
       (authEnv as { AUTH_ALLOWED_EMAILS: string | undefined }).AUTH_ALLOWED_EMAILS =
-        'admin@special.com,vip@other.com';
+        'Admin@Special.com,vip@other.com';
     });
 
     it('should allow exact email match', () => {
@@ -65,8 +66,9 @@ describe('isEmailAllowed', () => {
       expect(isEmailAllowed('user@special.com')).toBe(false);
     });
 
-    it('should be case-sensitive for email', () => {
-      expect(isEmailAllowed('Admin@special.com')).toBe(false);
+    it('should match email case-insensitively on both sides', () => {
+      expect(isEmailAllowed('Admin@special.com')).toBe(true);
+      expect(isEmailAllowed('VIP@OTHER.COM')).toBe(true);
     });
   });
 
@@ -90,10 +92,10 @@ describe('isEmailAllowed', () => {
   });
 
   describe('whitespace handling', () => {
-    it('should trim whitespace from whitelist entries', () => {
+    it('should trim whitespace from whitelist entries and candidate emails', () => {
       (authEnv as { AUTH_ALLOWED_EMAILS: string | undefined }).AUTH_ALLOWED_EMAILS =
         ' example.com , admin@other.com ';
-      expect(isEmailAllowed('user@example.com')).toBe(true);
+      expect(isEmailAllowed(' user@example.com ')).toBe(true);
       expect(isEmailAllowed('admin@other.com')).toBe(true);
     });
 
@@ -113,7 +115,6 @@ describe('isEmailAllowed', () => {
 
     it('should handle email with multiple @ symbols', () => {
       (authEnv as { AUTH_ALLOWED_EMAILS: string | undefined }).AUTH_ALLOWED_EMAILS = 'example.com';
-      // split('@')[1] returns 'middle@example.com', which won't match 'example.com'
       expect(isEmailAllowed('user@middle@example.com')).toBe(false);
     });
   });

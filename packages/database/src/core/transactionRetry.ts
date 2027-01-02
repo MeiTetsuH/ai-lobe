@@ -32,6 +32,10 @@ const CONNECTION_ERROR_MESSAGES = [
   'Connection terminated',
   // pg, on a query sent to a client whose connection already failed
   'Client has encountered a connection error',
+  // Node TLS, when a serverless proxy drops or wakes during TLS handshake
+  'disconnected before secure TLS connection was established',
+  // Node net/http, when an idle socket is closed by the peer before BEGIN
+  'socket hang up',
 ];
 
 const CONNECTION_ERROR_CODES = new Set(['ECONNREFUSED', 'ECONNRESET', 'EPIPE']);

@@ -65,6 +65,9 @@ export const createAgentRuntimeRedisClient = (url?: string): Redis | null => {
   const client = instrumentRedisClient(
     new Redis(redisUrl, {
       ...(url ? {} : getRedisEnvConnectionOptions()),
+      commandTimeout: 10_000,
+      connectTimeout: 10_000,
+      keepAlive: 30_000,
       maxRetriesPerRequest: 3,
     }),
   );

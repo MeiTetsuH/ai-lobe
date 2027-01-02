@@ -44,7 +44,11 @@ describe('createAgentRuntimeRedisClient', () => {
     expect(instances).toHaveLength(1);
     expect(instances[0].url).toBe('redis://redis:6379');
     expect(instances[0].options).toMatchObject({
+      commandTimeout: 10_000,
+      connectTimeout: 10_000,
       db: 2,
+      keepAlive: 30_000,
+      maxRetriesPerRequest: 3,
       password: 'secret',
       tls: {},
       username: 'agent',
@@ -58,5 +62,10 @@ describe('createAgentRuntimeRedisClient', () => {
 
     expect(instances[0].url).toBe('redis://other:6379');
     expect(instances[0].options.password).toBeUndefined();
+    expect(instances[0].options).toMatchObject({
+      commandTimeout: 10_000,
+      connectTimeout: 10_000,
+      keepAlive: 30_000,
+    });
   });
 });

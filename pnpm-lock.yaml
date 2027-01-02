@@ -3372,6 +3372,9 @@ importers:
       '@lobechat/utils':
         specifier: workspace:*
         version: link:../utils
+      '@vercel/functions':
+        specifier: ^3.9.2
+        version: 3.9.7(@aws-sdk/credential-provider-web-identity@3.972.77)(ws@8.21.3)
       dayjs:
         specifier: '*'
         version: 1.11.23
