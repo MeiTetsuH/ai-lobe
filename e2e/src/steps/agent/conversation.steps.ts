@@ -154,7 +154,7 @@ Given('用户已发送消息 {string}', async function (this: CustomWorld, messa
 
   // Verify the assistant message contains expected content
   const assistantMessage = this.page.locator('.message-wrapper').filter({
-    has: this.page.locator('text=Lobe AI'),
+    has: this.page.locator('text=Chat MZ'),
   });
   await expect(assistantMessage).toBeVisible({ timeout: 5000 });
 
@@ -200,7 +200,7 @@ Then('用户应该收到助手的回复', async function (this: CustomWorld) {
 
 Then('回复内容应该可见', async function (this: CustomWorld) {
   const assistantMessage = this.page.locator('.message-wrapper').filter({
-    has: this.page.locator('.message-header', { hasText: /Lobe AI|AI/ }),
+    has: this.page.locator('.message-header', { hasText: /Chat MZ|Lobe AI|AI/ }),
   });
   await expect(assistantMessage.last()).toBeVisible({ timeout: 15_000 });
 
@@ -215,7 +215,7 @@ Then('回复内容应该可见', async function (this: CustomWorld) {
             .innerText()
             .catch(() => '')) || '';
         finalText = rawText
-          .replaceAll(/Lobe AI/gi, '')
+          .replaceAll(/Chat MZ/gi, '')
           .replaceAll(/[·•]/g, '')
           .trim();
         return finalText.length;

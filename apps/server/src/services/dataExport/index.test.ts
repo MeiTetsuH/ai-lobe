@@ -206,7 +206,7 @@ describe('DataExportService', () => {
     const result = await service.getDownloadUrl(pendingId);
 
     expect(result.url).toBe('https://s3/signed');
-    expect(result.fileName).toMatch(/^\d{4}-\d{2}-\d{2}-\d{2}-\d{2}_LobeHub-data\.json$/);
+    expect(result.fileName).toMatch(/^\d{4}-\d{2}-\d{2}-\d{2}-\d{2}_Lobe\.mz-data\.json$/);
     expect(mocks.createDownloadUrl).toHaveBeenCalledWith(
       `exports/${userId}/${pendingId}.json`,
       result.fileName,

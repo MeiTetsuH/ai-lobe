@@ -510,15 +510,15 @@ describe('AgentModel', () => {
         { id: 'normal-agent', title: 'Writer', userId },
       ]);
 
-      const withInbox = await agentModel.queryAgents({ includeInbox: true, keyword: 'lobe' });
+      const withInbox = await agentModel.queryAgents({ includeInbox: true, keyword: 'chat' });
       expect(withInbox.map((agent) => agent.id)).toEqual(['blank-inbox']);
       expect(withInbox[0]?.title).toBe(DEFAULT_INBOX_TITLE);
-      await expect(agentModel.countAgents({ includeInbox: true, keyword: 'lobe' })).resolves.toBe(
+      await expect(agentModel.countAgents({ includeInbox: true, keyword: 'chat' })).resolves.toBe(
         1,
       );
 
       // Without the opt-in the inbox stays out even when the keyword matches.
-      await expect(agentModel.queryAgents({ keyword: 'lobe' })).resolves.toEqual([]);
+      await expect(agentModel.queryAgents({ keyword: 'chat' })).resolves.toEqual([]);
     });
 
     it('counts the inbox in the shared total when the caller opts in, so pagination stays honest', async () => {
