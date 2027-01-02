@@ -1,10 +1,9 @@
 // @vitest-environment node
 import type * as VercelFunctions from '@vercel/functions';
-import { attachDatabasePool } from '@vercel/functions';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { enablePoolMetrics, getRegisteredPools, MAIN_DB_POOL_NAME } from './poolMetrics';
-import { buildPoolOptions, getDBInstance } from './web-server';
+import type * as PoolMetricsModule from './poolMetrics';
+import type * as WebServerModule from './web-server';
 
 const attachOrder = vi.hoisted(() => ({ errorListenersAtAttach: 0 }));
 
@@ -18,6 +17,29 @@ vi.mock('@vercel/functions', async (importOriginal) => {
       return actual.attachDatabasePool(pool);
     }),
   };
+});
+
+let attachDatabasePool: typeof VercelFunctions.attachDatabasePool;
+let buildPoolOptions: typeof WebServerModule.buildPoolOptions;
+let enablePoolMetrics: typeof PoolMetricsModule.enablePoolMetrics;
+let getDBInstance: typeof WebServerModule.getDBInstance;
+let getRegisteredPools: typeof PoolMetricsModule.getRegisteredPools;
+let MAIN_DB_POOL_NAME: typeof PoolMetricsModule.MAIN_DB_POOL_NAME;
+
+beforeAll(async () => {
+  // `vitest.config.server.mts` runs with `isolate: false`: an earlier test file
+  // on the same worker importing `db-adaptor` pre-caches `web-server.ts` bound
+  // to the unmocked `attachDatabasePool`. Resetting the module cache here
+  // guarantees `web-server.ts` evaluates against this suite's mock.
+  vi.resetModules();
+  ({ attachDatabasePool } = await import('@vercel/functions'));
+  ({ enablePoolMetrics, getRegisteredPools, MAIN_DB_POOL_NAME } = await import('./poolMetrics'));
+  ({ buildPoolOptions, getDBInstance } = await import('./web-server'));
+});
+
+afterAll(() => {
+  vi.doUnmock('@vercel/functions');
+  vi.resetModules();
 });
 
 afterEach(() => {
