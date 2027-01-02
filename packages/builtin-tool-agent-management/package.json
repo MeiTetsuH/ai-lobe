@@ -18,7 +18,7 @@
     "@lobechat/const": "workspace:*",
     "@lobechat/heterogeneous-agents": "workspace:*",
     "lucide-react": "^1.22.0",
-    "react-router": "^8.1.0"
+    "react-router": "^8.5.5"
   },
   "devDependencies": {
     "@lobechat/types": "workspace:*"

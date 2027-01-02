@@ -53,7 +53,7 @@ overrides:
   # The standalone CLI install relinks shared packages. Match the root workspace pins.
   react: 19.2.7
   react-dom: 19.2.7
-  'zod@^4': 4.6.5
+  'zod@^4': 4.6.7
 minimumReleaseAgeExclude:
   - '@boxide/protocol-rbep@0.1.11'
   - '@boxide/remote-exec@0.1.11'
