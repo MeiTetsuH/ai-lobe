@@ -849,6 +849,43 @@ describe('OpenRouter deployment alias and embedding cards', () => {
       type: 'embedding',
     });
   });
+
+  it.each([
+    ['openai/gpt-5.6-sol', 'GPT-5.6 Sol'],
+    ['openai/gpt-5.6-terra', 'GPT-5.6 Terra'],
+    ['openai/gpt-5.6-luna', 'GPT-5.6 Luna'],
+  ])(
+    'exposes opt-in OpenRouter %s card with 1.05M context and reasoning effort',
+    (id, displayName) => {
+      const model = LOBE_DEFAULT_MODEL_LIST.find(
+        (entry) => entry.providerId === 'openrouter' && entry.id === id,
+      );
+      expect(model).toMatchObject({
+        abilities: {
+          functionCall: true,
+          reasoning: true,
+          search: true,
+          structuredOutput: true,
+          vision: true,
+        },
+        contextWindowTokens: 1_050_000,
+        displayName,
+        enabled: false,
+        family: 'gpt',
+        generation: 'gpt-5.6',
+        maxOutput: 128_000,
+        settings: {
+          extendParams: ['reasoningMode', 'textVerbosity'],
+          reasoningEffort: {
+            default: 'medium',
+            levels: ['none', 'low', 'medium', 'high', 'xhigh', 'max'],
+          },
+          searchImpl: 'params',
+        },
+        type: 'chat',
+      });
+    },
+  );
 });
 
 describe('Vercel AI Gateway DeepSeek V4.1 Flash cards', () => {
