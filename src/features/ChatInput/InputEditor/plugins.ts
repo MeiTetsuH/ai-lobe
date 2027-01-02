@@ -13,6 +13,7 @@ import { Editor } from '@lobehub/editor/react';
 import { ReactActionTagPlugin } from './ActionTag';
 import { ReactImageRefTagPlugin } from './ImageRefTag';
 import { ReactLocalFileTagPlugin } from './LocalFileTag';
+import { ReactLineFeedPlugin } from './ReactLineFeedPlugin';
 import { ReactReferArtboardPlugin } from './ReferArtboard';
 import { ReactReferDocumentPlugin } from './ReferDocument';
 import { ReactReferTopicPlugin } from './ReferTopic';
@@ -22,6 +23,11 @@ type EditorPlugins = NonNullable<Parameters<typeof Editor>[0]['plugins']>;
 interface CreateChatInputRichPluginsOptions {
   linkPlugin?: EditorPlugins[number] | false;
   mathPlugin?: EditorPlugins[number] | false;
+  /**
+   * Also mend a document as it loads, e.g. a restored draft. For message editors only: a page or an
+   * agent profile saves what changes, so opening one would write it back.
+   */
+  mendLoadedDocument?: boolean;
 }
 
 export const CHAT_INPUT_EMBED_PLUGINS: EditorPlugins = [
@@ -46,6 +52,7 @@ export const CHAT_INPUT_MATH_PLUGIN_PROPS = { enableInlineMath: false } as const
 export const createChatInputRichPlugins = ({
   linkPlugin = ReactLinkHighlightPlugin,
   mathPlugin = Editor.withProps(ReactMathPlugin, CHAT_INPUT_MATH_PLUGIN_PROPS),
+  mendLoadedDocument = false,
 }: CreateChatInputRichPluginsOptions = {}): EditorPlugins => [
   ReactListPlugin,
   ReactCodePlugin,
@@ -55,4 +62,5 @@ export const createChatInputRichPlugins = ({
   ReactVirtualBlockPlugin,
   ...(mathPlugin ? [mathPlugin] : []),
   ...CHAT_INPUT_EMBED_PLUGINS,
+  Editor.withProps(ReactLineFeedPlugin, { mendLoadedDocument }),
 ];

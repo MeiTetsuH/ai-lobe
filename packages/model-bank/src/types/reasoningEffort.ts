@@ -122,7 +122,10 @@ export const resolveReasoningEffortSettings = (
   sameModelSettings: readonly (AiModelReasoningEffortSettings | undefined)[] = [],
 ): ResolvedReasoningEffortSettings | undefined => {
   const settings = own ?? sameModelSettings.find(Boolean);
-  if (!settings || settings.levels.length === 0) return undefined;
+  // A hand-written model row may declare the control without its levels; the
+  // slider has nothing to render then, so treat it as no control at all.
+  if (!settings || !Array.isArray(settings.levels) || settings.levels.length === 0)
+    return undefined;
 
   const inherited = [settings, ...sameModelSettings]
     .map((candidate) => candidate?.default)
