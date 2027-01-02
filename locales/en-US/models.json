@@ -1220,6 +1220,8 @@
   "openai/gpt-6-luna-decisions.description": "GPT-6 Luna served through the Decisions API: returns typed answers with probabilities for caller-defined questions, billed on input tokens only.",
   "openai/gpt-6-luna.description": "GPT-6 Luna is OpenAI’s most efficient model for focused, high-volume tasks.",
   "openai/gpt-6-sol.description": "GPT-6 Sol is built for complex coding and agentic workflows.",
+  "openai/gpt-6.1-sol.description": "GPT-6.1 Sol delivers near-Astra performance for complex coding, computer use, and professional work at a lower cost.",
+  "openai/gpt-6.1-terra.description": "GPT-6.1 Terra is a fast, efficient model for visual reasoning, precise computer use, and clear, natural writing.",
   "openai/gpt-6.2-astra.description": "GPT-6.2 Astra is built for demanding projects in software development, computer use, and professional documents.",
   "openai/gpt-6.2-sol.description": "GPT-6.2 Sol is an efficient model for everyday work, from coding to running agent workflows at scale.",
   "openai/gpt-oss-120b.description": "A highly capable general-purpose LLM with strong, controllable reasoning.",

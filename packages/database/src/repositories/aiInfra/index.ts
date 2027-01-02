@@ -70,6 +70,67 @@ const injectSearchSettings = (providerId: string, item: any) => {
   return item;
 };
 
+type ModelBankItem = Awaited<ReturnType<typeof loadModels>>[number];
+
+const findKnownModelBankCard = (
+  modelBankModels: ModelBankItem[],
+  providerId: string,
+  modelId: string,
+) =>
+  modelBankModels.find((m) => m.id === modelId && m.providerId === providerId) ??
+  modelBankModels.find((m) => m.id === modelId);
+
+const mergeUserModelWithKnownCard = <T extends Record<string, any>>(
+  providerId: string,
+  item: T,
+  knownModel: ModelBankItem,
+): T => {
+  const {
+    enabled: _knownEnabled,
+    isOfficial,
+    providerId: knownProviderId,
+    source: _knownSource,
+    visible: _knownVisible,
+    ...knownCardRest
+  } = knownModel as ModelBankItem & { source?: string; visible?: boolean };
+
+  return {
+    ...knownCardRest,
+    ...item,
+    ...(knownProviderId === providerId && isOfficial !== undefined ? { isOfficial } : {}),
+    abilities: !isEmpty(item.abilities) ? item.abilities : knownModel.abilities || {},
+    config: !isEmpty(item.config)
+      ? merge(knownModel.config || {}, item.config)
+      : (knownModel.config ?? item.config),
+    contextWindowTokens:
+      typeof item.contextWindowTokens === 'number'
+        ? item.contextWindowTokens
+        : knownModel.contextWindowTokens,
+    ...(item.description || knownModel.description
+      ? { description: item.description || knownModel.description }
+      : {}),
+    displayName: item.displayName || knownModel.displayName,
+    enabled: item.enabled,
+    id: item.id,
+    ...(item.parameters || knownModel.parameters
+      ? {
+          parameters: !isEmpty(item.parameters)
+            ? item.parameters
+            : (knownModel.parameters ?? item.parameters),
+        }
+      : {}),
+    pricing: item.pricing || knownModel.pricing,
+    ...('providerId' in item ? { providerId: item.providerId } : {}),
+    releasedAt: item.releasedAt || knownModel.releasedAt,
+    settings: !isEmpty(item.settings)
+      ? merge(knownModel.settings || {}, item.settings)
+      : (knownModel.settings ?? (item.settings || undefined)),
+    ...('sort' in item ? { sort: item.sort } : {}),
+    source: item.source,
+    type: normalizeAiModelType(item.type || knownModel.type),
+  } as unknown as T;
+};
+
 export class AiInfraRepos {
   private userId: string;
   private db: LobeChatDatabase;
@@ -198,15 +259,24 @@ export class AiInfraRepos {
     const enabledProviderIds = new Set(enabledProviders.map((item) => item.id));
     // User database models, check search settings
     // Exclude models already handled in builtinModelList to avoid duplicates
-    const appendedUserModels = allModels
-      .filter((item) => {
-        if (item.providerId === BRANDING_PROVIDER) return false;
-        if (builtinModelKeys.has(`${item.providerId}:${item.id}`)) return false;
-        return filterEnabled ? enabledProviderIds.has(item.providerId) && item.enabled : true;
-      })
-      .map((item) =>
-        injectSearchSettings(item.providerId, { ...item, type: normalizeAiModelType(item.type) }),
-      );
+    const appendedCandidates = allModels.filter((item) => {
+      if (item.providerId === BRANDING_PROVIDER) return false;
+      if (builtinModelKeys.has(`${item.providerId}:${item.id}`)) return false;
+      return filterEnabled ? enabledProviderIds.has(item.providerId) && item.enabled : true;
+    });
+
+    const modelBankModels =
+      appendedCandidates.length > 0 ? await this.getSafeModelBankModels() : [];
+
+    const appendedUserModels = appendedCandidates.map((item) => {
+      const knownModel = AiModelModel.isPreferenceOnlyRow(item)
+        ? undefined
+        : findKnownModelBankCard(modelBankModels, item.providerId, item.id);
+      const resolved = knownModel
+        ? mergeUserModelWithKnownCard(item.providerId, item, knownModel)
+        : { ...item, type: normalizeAiModelType(item.type) };
+      return injectSearchSettings(item.providerId, resolved);
+    });
 
     return [...builtinModels, ...appendedUserModels].sort(
       (a, b) => (a?.sort ?? Infinity) - (b?.sort ?? Infinity),
@@ -392,6 +462,15 @@ export class AiInfraRepos {
       (m) => builtinIds.has(m.id) || !AiModelModel.isPreferenceOnlyRow(m),
     );
 
+    if (mergedModel.some((m) => !builtinIds.has(m.id))) {
+      const modelBankModels = await this.getSafeModelBankModels();
+      mergedModel = mergedModel.map((m) => {
+        if (builtinIds.has(m.id)) return m;
+        const knownModel = findKnownModelBankCard(modelBankModels, providerId, m.id);
+        return knownModel ? mergeUserModelWithKnownCard(providerId, m, knownModel) : m;
+      });
+    }
+
     mergedModel = mergedModel.filter(isAiModelVisible);
 
     let list = mergedModel.map((m) =>
@@ -431,6 +510,15 @@ export class AiInfraRepos {
   private getModelBankModels = () => {
     this.modelBankModelsPromise ??= loadModels();
     return this.modelBankModelsPromise;
+  };
+
+  private getSafeModelBankModels = async (): Promise<ModelBankItem[]> => {
+    try {
+      return (await this.getModelBankModels()) || [];
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
   };
 
   private fetchBuiltinModels = async (

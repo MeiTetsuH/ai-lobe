@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AiModelModel } from '@/database/models/aiModel';
+import { AiProviderModel } from '@/database/models/aiProvider';
 import { AiInfraRepos } from '@/database/repositories/aiInfra';
 
 import { aiModelRouter } from '../aiModel';
@@ -12,6 +13,7 @@ vi.mock('@/business/server/aiProvider', () => ({
   getModelRedirects: vi.fn(async () => ({})),
 }));
 vi.mock('@/database/models/aiModel');
+vi.mock('@/database/models/aiProvider');
 vi.mock('@/database/models/user');
 vi.mock('@/database/repositories/aiInfra');
 vi.mock('@/server/globalConfig', () => ({
@@ -21,9 +23,10 @@ vi.mock('@/server/globalConfig', () => ({
 }));
 vi.mock('@/server/modules/KeyVaultsEncrypt', () => ({
   KeyVaultsGateKeeper: {
+    getUserKeyVaults: vi.fn().mockResolvedValue({}),
     initWithEnvKey: vi.fn().mockResolvedValue({
-      encrypt: vi.fn(),
       decrypt: vi.fn(),
+      encrypt: vi.fn(),
     }),
   },
 }));
@@ -479,6 +482,116 @@ describe('aiModelRouter', () => {
           settings: { reasoningEffort: { levels: ['low', 'medium', 'high'] } },
         },
       ]);
+    });
+  });
+
+  describe('platform <PROVIDER>_MODEL_LIST restriction on batchUpdateAiModels', () => {
+    it('filters remote batch updates to OPENAI_MODEL_LIST when caller has no BYOK credentials while keeping createAiModel unrestricted', async () => {
+      const originalEnv = process.env.OPENAI_MODEL_LIST;
+      process.env.OPENAI_MODEL_LIST = '-all,+google/gemini-helium,+text-embedding-3-small';
+
+      try {
+        const { getServerGlobalConfig } = await import('@/server/globalConfig');
+        vi.mocked(AiProviderModel).mockImplementation(function () {
+          return {
+            findById: vi.fn().mockResolvedValue({ id: 'openai', keyVaults: null }),
+          } as any;
+        });
+
+        vi.mocked(getServerGlobalConfig).mockResolvedValueOnce({
+          aiProvider: {
+            openai: {
+              enabled: true,
+              serverModelLists: [
+                { id: 'google/gemini-helium', type: 'chat' },
+                { id: 'text-embedding-3-small', type: 'embedding' },
+              ],
+            },
+          },
+        } as any);
+
+        const mockBatchUpdate = vi.fn().mockResolvedValue([]);
+        const mockCreate = vi.fn().mockResolvedValue({ id: 'openai/gpt-6.1-sol' });
+        vi.mocked(AiModelModel).mockImplementation(function () {
+          return {
+            batchUpdateAiModels: mockBatchUpdate,
+            create: mockCreate,
+            findByIdAndProvider: vi.fn().mockResolvedValue(null),
+          } as any;
+        });
+
+        const caller = aiModelRouter.createCaller({
+          serverDB: {} as any,
+          userId: 'test-user',
+        } as any);
+
+        await caller.batchUpdateAiModels({
+          id: 'openai',
+          models: [
+            { id: 'google/gemini-helium' },
+            { id: 'anthropic/claude-opus-5.6' },
+            { id: 'text-embedding-3-small' },
+          ],
+        });
+
+        expect(mockBatchUpdate).toHaveBeenCalledWith('openai', [
+          { id: 'google/gemini-helium' },
+          { id: 'text-embedding-3-small' },
+        ]);
+
+        const createdId = await caller.createAiModel({
+          id: 'openai/gpt-6.1-sol',
+          providerId: 'openai',
+        });
+        expect(createdId).toBe('openai/gpt-6.1-sol');
+        expect(mockCreate).toHaveBeenCalledWith({
+          id: 'openai/gpt-6.1-sol',
+          providerId: 'openai',
+        });
+      } finally {
+        if (originalEnv === undefined) delete process.env.OPENAI_MODEL_LIST;
+        else process.env.OPENAI_MODEL_LIST = originalEnv;
+      }
+    });
+
+    it('does not filter batchUpdateAiModels when caller supplies BYOK keyVaults.apiKey', async () => {
+      const originalEnv = process.env.OPENAI_MODEL_LIST;
+      process.env.OPENAI_MODEL_LIST = '-all,+google/gemini-helium';
+
+      try {
+        const { KeyVaultsGateKeeper } = await import('@/server/modules/KeyVaultsEncrypt');
+        vi.mocked(AiProviderModel).mockImplementation(function () {
+          return {
+            findById: vi.fn().mockResolvedValue({ id: 'openai', keyVaults: 'enc' }),
+          } as any;
+        });
+        vi.mocked(KeyVaultsGateKeeper.getUserKeyVaults).mockResolvedValueOnce({
+          apiKey: 'sk-byok',
+        } as any);
+
+        const mockBatchUpdate = vi.fn().mockResolvedValue([]);
+        vi.mocked(AiModelModel).mockImplementation(function () {
+          return { batchUpdateAiModels: mockBatchUpdate } as any;
+        });
+
+        const caller = aiModelRouter.createCaller({
+          serverDB: {} as any,
+          userId: 'test-user',
+        } as any);
+
+        await caller.batchUpdateAiModels({
+          id: 'openai',
+          models: [{ id: 'google/gemini-helium' }, { id: 'openai/gpt-6.3-astra' }],
+        });
+
+        expect(mockBatchUpdate).toHaveBeenCalledWith('openai', [
+          { id: 'google/gemini-helium' },
+          { id: 'openai/gpt-6.3-astra' },
+        ]);
+      } finally {
+        if (originalEnv === undefined) delete process.env.OPENAI_MODEL_LIST;
+        else process.env.OPENAI_MODEL_LIST = originalEnv;
+      }
     });
   });
 });

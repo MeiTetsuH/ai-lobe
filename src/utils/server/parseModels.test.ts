@@ -832,4 +832,61 @@ describe('transformToChatModelCards', () => {
       },
     ]);
   });
+
+  it('resolves opt-in OpenRouter openai/gpt-6.1-sol and openai/gpt-6.1-terra cards onto openai provider', async () => {
+    const data = await transformToAiModelList({
+      builtinModels: LOBE_DEFAULT_MODEL_LIST,
+      defaultModels: openaiChatModels,
+      modelString: '-all,+openai/gpt-6.1-sol,+openai/gpt-6.1-terra',
+      providerId: 'openai',
+    });
+
+    expect(data).toHaveLength(2);
+    expect(data?.[0]).toMatchObject({
+      abilities: {
+        functionCall: true,
+        reasoning: true,
+        search: true,
+        structuredOutput: true,
+        vision: true,
+      },
+      contextWindowTokens: 1_050_000,
+      displayName: 'GPT-6.1 Sol',
+      enabled: true,
+      family: 'gpt',
+      generation: 'gpt-6.1',
+      id: 'openai/gpt-6.1-sol',
+      knowledgeCutoff: '2026-04',
+      maxOutput: 128_000,
+      providerId: 'openai',
+      releasedAt: '2026-09-29',
+      settings: {
+        extendParams: ['textVerbosity'],
+        reasoningEffort: { default: 'medium', levels: ['low', 'medium', 'high', 'xhigh', 'max'] },
+        searchImpl: 'params',
+      },
+      type: 'chat',
+    });
+    expect(data?.[1]).toMatchObject({
+      contextWindowTokens: 1_050_000,
+      displayName: 'GPT-6.1 Terra',
+      enabled: true,
+      family: 'gpt',
+      generation: 'gpt-6.1',
+      id: 'openai/gpt-6.1-terra',
+      knowledgeCutoff: '2026-06',
+      maxOutput: 128_000,
+      providerId: 'openai',
+      releasedAt: '2026-10-26',
+      settings: {
+        extendParams: ['textVerbosity'],
+        reasoningEffort: {
+          default: 'medium',
+          levels: ['none', 'low', 'medium', 'high', 'xhigh', 'max'],
+        },
+        searchImpl: 'params',
+      },
+      type: 'chat',
+    });
+  });
 });

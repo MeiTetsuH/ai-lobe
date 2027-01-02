@@ -4,8 +4,8 @@ import { NextResponse } from 'next/server';
 
 import { checkAuth } from '@/app/(backend)/middleware/auth';
 import { withNoStore } from '@/app/(backend)/middleware/cacheControl';
-import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
 import { runRouteWithLlmRelayRequest } from '@/server/modules/AgentRuntime/llmRelay/requestScope';
+import { fetchProviderModelsForRequest } from '@/server/services/aiModel/platformModelListGuard';
 import { createErrorResponse } from '@/utils/errorResponse';
 
 import { resolveValidWorkspaceIdFromRequest } from '../../_utils/workspace';
@@ -65,12 +65,12 @@ const getProviderModels = checkAuth(async (req, { params, userId, serverDB }) =>
     // A provider only the user's device reaches lists its models through the
     // requesting tab (one-shot relay).
     return await runRouteWithLlmRelayRequest(req, userId, async () => {
-      // Read user's provider config from database
-      const agentRuntime = await initModelRuntimeForRequest(serverDB, userId, provider, {
+      const list = await fetchProviderModelsForRequest({
+        db: serverDB,
+        provider,
+        userId,
         workspaceId,
       });
-
-      const list = await agentRuntime.models();
 
       return NextResponse.json(list);
     });

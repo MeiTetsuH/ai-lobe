@@ -3,6 +3,7 @@ import { openrouterCnVendorModels } from './cnVendors';
 import { openrouterDecisionModels } from './decision';
 import { openrouterGoogleEmbeddingModels, openrouterGoogleModels } from './google';
 import { openrouterGpt56Models } from './gpt56';
+import { openrouterGpt61Models } from './gpt61';
 import { openrouterGpt62Models } from './gpt62';
 import { openrouterGpt63Models } from './gpt63';
 import { openrouterLegacyChatModels } from './legacyChat';
@@ -176,6 +177,7 @@ const openrouterChatModels: AIChatModelCard[] = [
   },
   ...openrouterGpt63Models,
   ...openrouterGpt62Models,
+  ...openrouterGpt61Models,
   ...openrouterGpt56Models,
   ...openrouterCnVendorModels,
   {

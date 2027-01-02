@@ -26,6 +26,7 @@ import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { getServerGlobalConfig } from '@/server/globalConfig';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
+import { filterBatchRemoteModelsForPlatformConfig } from '@/server/services/aiModel/platformModelListGuard';
 import { getUserScopedAiProviderModelList } from '@/server/services/aiProviderAccess';
 import { type ProviderConfig } from '@/types/user/settings';
 
@@ -112,16 +113,13 @@ const aiModelProcedure = wsCompatProcedure.use(serverDatabase).use(async (opts) 
 
   const gateKeeper = await KeyVaultsGateKeeper.initWithEnvKey();
   const { aiProvider } = await getServerGlobalConfig();
+  const aiProviderConfigs = aiProvider as Record<string, ProviderConfig>;
 
   return opts.next({
     ctx: {
-      aiInfraRepos: new AiInfraRepos(
-        ctx.serverDB,
-        ctx.userId,
-        aiProvider as Record<string, ProviderConfig>,
-        wsId,
-      ),
+      aiInfraRepos: new AiInfraRepos(ctx.serverDB, ctx.userId, aiProviderConfigs, wsId),
       aiModelModel: new AiModelModel(ctx.serverDB, ctx.userId, wsId),
+      aiProviderConfigs,
       gateKeeper,
       userModel: new UserModel(ctx.serverDB, ctx.userId),
     },
@@ -150,7 +148,15 @@ export const aiModelRouter = router({
       }),
     )
     .mutation(async ({ input, ctx }) => {
-      const models = input.models.map((model) => {
+      const allowedModels = await filterBatchRemoteModelsForPlatformConfig({
+        db: ctx.serverDB,
+        models: input.models,
+        provider: input.id,
+        serverModelLists: ctx.aiProviderConfigs?.[input.id]?.serverModelLists,
+        userId: ctx.userId,
+        workspaceId: ctx.workspaceId ?? undefined,
+      });
+      const models = allowedModels.map((model) => {
         const settings = translateLegacyModelSettings(
           (model.settings ?? undefined) as AiModelSettingsWrite | undefined,
           { cardDeclaresEffort: providerCardDeclaresEffort(input.id, model.id) },

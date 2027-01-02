@@ -886,6 +886,63 @@ describe('OpenRouter deployment alias and embedding cards', () => {
       });
     },
   );
+
+  it.each([
+    [
+      'openai/gpt-6.1-sol',
+      'gpt-6.1-sol',
+      'GPT-6.1 Sol',
+      '2026-04',
+      '2026-09-29',
+      ['low', 'medium', 'high', 'xhigh', 'max'],
+    ],
+    [
+      'openai/gpt-6.1-terra',
+      'gpt-6.1-terra',
+      'GPT-6.1 Terra',
+      '2026-06',
+      '2026-10-26',
+      ['none', 'low', 'medium', 'high', 'xhigh', 'max'],
+    ],
+  ])(
+    'exposes opt-in OpenRouter %s card matching official OpenAI pricing and reasoning effort',
+    (id, officialId, displayName, knowledgeCutoff, releasedAt, effortLevels) => {
+      const official = LOBE_DEFAULT_MODEL_LIST.find(
+        (entry) => entry.providerId === 'openai' && entry.id === officialId,
+      );
+      const model = LOBE_DEFAULT_MODEL_LIST.find(
+        (entry) => entry.providerId === 'openrouter' && entry.id === id,
+      );
+      expect(model).toMatchObject({
+        abilities: {
+          functionCall: true,
+          reasoning: true,
+          search: true,
+          structuredOutput: true,
+          vision: true,
+        },
+        contextWindowTokens: 1_050_000,
+        displayName,
+        enabled: false,
+        family: 'gpt',
+        generation: 'gpt-6.1',
+        knowledgeCutoff,
+        maxOutput: 128_000,
+        releasedAt,
+        settings: {
+          extendParams: ['textVerbosity'],
+          reasoningEffort: {
+            default: 'medium',
+            levels: effortLevels,
+          },
+          searchImpl: 'params',
+        },
+        type: 'chat',
+      });
+      expect(model?.isOfficial).toBeUndefined();
+      expect(model?.pricing).toEqual(official?.pricing);
+    },
+  );
 });
 
 describe('Vercel AI Gateway DeepSeek V4.1 Flash cards', () => {

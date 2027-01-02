@@ -1220,6 +1220,8 @@
   "openai/gpt-6-luna-decisions.description": "通过 Decisions API 提供的 GPT-6 Luna：返回带有概率的类型化答案，用于调用方定义的问题，仅按输入令牌计费。",
   "openai/gpt-6-luna.description": "GPT-6 Luna 是 OpenAI 最高效的模型，适用于专注的高容量任务。",
   "openai/gpt-6-sol.description": "GPT-6 Sol 专为复杂的编码和代理工作流而设计。",
+  "openai/gpt-6.1-sol.description": "GPT-6.1 Sol 以更低的成本提供接近 Astra 的性能，用于复杂编码、计算机使用和专业工作。",
+  "openai/gpt-6.1-terra.description": "GPT-6.1 Terra 是一款快速、高效的模型，擅长视觉推理、精准的计算机操作以及清晰自然的写作。",
   "openai/gpt-6.2-astra.description": "GPT-6.2 Astra 面向高难度项目，擅长软件开发、计算机操作和专业文档编写。",
   "openai/gpt-6.2-sol.description": "GPT-6.2 Sol 是一款面向日常工作的高效模型，适用于编程和大规模运行智能体工作流。",
   "openai/gpt-oss-120b.description": "一款功能强大的通用大语言模型，具备强大且可控的推理能力。",
